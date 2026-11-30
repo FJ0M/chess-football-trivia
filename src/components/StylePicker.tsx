@@ -3,7 +3,7 @@
 import { useEffect, type KeyboardEvent } from "react";
 import { loadAllFonts } from "../theme/fonts";
 import { STYLES, type GameStyle, type StyleId } from "../theme/themes";
-import { MarkerArrow } from "./GameScreen";
+import { MarkerArrow } from "./BoardArt";
 
 // A capture has just happened: the white knight took a pawn, b1 to c3.
 const SCENE: Array<Array<[string, "w" | "b"] | null>> = [

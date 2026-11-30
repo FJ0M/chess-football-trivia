@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { sameApartFromClocks } from "./GameScreen";
+import { sameApartFromClocks } from "./matchHooks";
 import { newGame, setClock, usePowerUp } from "../game/rules";
 
 const g = newGame({ mode: "local", trivia: true, timed: true, minutes: 10, chess960: false, position: 518 },
