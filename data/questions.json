@@ -27101,6 +27101,2165 @@
       "source": "https://en.wikipedia.org/wiki/2013_Football_League_Cup_final"
     },
     {
+      "id": "man-0193",
+      "question": "What nationality is Arsène Wenger?",
+      "options": [
+        "French",
+        "Swiss",
+        "Belgian",
+        "German"
+      ],
+      "answer": 0,
+      "difficulty": "easy",
+      "topic": "Managers",
+      "club": null,
+      "verified": true,
+      "explanation": "He was born in Strasbourg in 1949.",
+      "source": "https://en.wikipedia.org/wiki/Ars%C3%A8ne_Wenger"
+    },
+    {
+      "id": "man-0194",
+      "question": "Which nickname was Arsène Wenger known by?",
+      "options": [
+        "Il Mister",
+        "The Special One",
+        "The Tinkerman",
+        "Le Professeur"
+      ],
+      "answer": 3,
+      "difficulty": "easy",
+      "topic": "Managers",
+      "club": null,
+      "verified": true,
+      "explanation": "He managed Arsenal from 1996 to 2018.",
+      "source": "https://en.wikipedia.org/wiki/Ars%C3%A8ne_Wenger"
+    },
+    {
+      "id": "man-0195",
+      "question": "Which club did Arsène Wenger manage immediately before Arsenal?",
+      "options": [
+        "Nancy",
+        "Monaco",
+        "Nagoya Grampus Eight",
+        "Strasbourg"
+      ],
+      "answer": 2,
+      "difficulty": "medium",
+      "topic": "Managers",
+      "club": null,
+      "verified": true,
+      "explanation": "He won the Emperor's Cup in Japan.",
+      "source": "https://en.wikipedia.org/wiki/Ars%C3%A8ne_Wenger"
+    },
+    {
+      "id": "man-0196",
+      "question": "How many times did Arsène Wenger win the FA Cup, a record for a manager?",
+      "options": [
+        "Eight",
+        "Five",
+        "Seven",
+        "Six"
+      ],
+      "answer": 2,
+      "difficulty": "medium",
+      "topic": "Managers",
+      "club": null,
+      "verified": true,
+      "explanation": "He managed Arsenal for 22 years.",
+      "source": "https://en.wikipedia.org/wiki/Ars%C3%A8ne_Wenger"
+    },
+    {
+      "id": "man-0197",
+      "question": "Which French club did Arsène Wenger lead to the league title in his first season there?",
+      "options": [
+        "Marseille",
+        "Bordeaux",
+        "Nancy",
+        "Monaco"
+      ],
+      "answer": 3,
+      "difficulty": "hard",
+      "topic": "Managers",
+      "club": null,
+      "verified": true,
+      "explanation": "They finished six points ahead of Bordeaux.",
+      "source": "https://en.wikipedia.org/wiki/Ars%C3%A8ne_Wenger"
+    },
+    {
+      "id": "man-0198",
+      "question": "What role has Arsène Wenger held at FIFA since November 2019?",
+      "options": [
+        "Chief of Global Football Development",
+        "Head of Refereeing",
+        "Technical Director",
+        "Vice-President"
+      ],
+      "answer": 0,
+      "difficulty": "hard",
+      "topic": "Managers",
+      "club": null,
+      "verified": true,
+      "explanation": "He left Arsenal in 2018.",
+      "source": "https://en.wikipedia.org/wiki/Ars%C3%A8ne_Wenger"
+    },
+    {
+      "id": "man-0199",
+      "question": "Which club did Pep Guardiola captain as a player?",
+      "options": [
+        "Brescia",
+        "Barcelona",
+        "Roma",
+        "Real Madrid"
+      ],
+      "answer": 1,
+      "difficulty": "easy",
+      "topic": "Managers",
+      "club": null,
+      "verified": true,
+      "explanation": "He was captain from 1997 to 2001.",
+      "source": "https://en.wikipedia.org/wiki/Pep_Guardiola"
+    },
+    {
+      "id": "man-0200",
+      "question": "Pep Guardiola won the Bundesliga in each of his three seasons with which club?",
+      "options": [
+        "RB Leipzig",
+        "Bayern Munich",
+        "Borussia Dortmund",
+        "Bayer Leverkusen"
+      ],
+      "answer": 1,
+      "difficulty": "medium",
+      "topic": "Managers",
+      "club": null,
+      "verified": true,
+      "explanation": "He was there from 2013 to 2016.",
+      "source": "https://en.wikipedia.org/wiki/Pep_Guardiola"
+    },
+    {
+      "id": "man-0201",
+      "question": "How old was Pep Guardiola when he won the 2009 Champions League, the youngest manager to do so?",
+      "options": [
+        "37",
+        "41",
+        "39",
+        "35"
+      ],
+      "answer": 0,
+      "difficulty": "medium",
+      "topic": "Managers",
+      "club": null,
+      "verified": true,
+      "explanation": "Barcelona won the cup, league and Champions League that season.",
+      "source": "https://en.wikipedia.org/wiki/Pep_Guardiola"
+    },
+    {
+      "id": "man-0202",
+      "question": "How many Premier League titles did Pep Guardiola win at Manchester City?",
+      "options": [
+        "Five",
+        "Seven",
+        "Six",
+        "Four"
+      ],
+      "answer": 2,
+      "difficulty": "hard",
+      "topic": "Managers",
+      "club": null,
+      "verified": true,
+      "explanation": "He won 20 major trophies in ten years at the club.",
+      "source": "https://en.wikipedia.org/wiki/Pep_Guardiola"
+    },
+    {
+      "id": "man-0203",
+      "question": "Which of these clubs did Pep Guardiola play for after leaving Barcelona?",
+      "options": [
+        "Valencia",
+        "Roma",
+        "Juventus",
+        "Lazio"
+      ],
+      "answer": 1,
+      "difficulty": "hard",
+      "topic": "Managers",
+      "club": null,
+      "verified": true,
+      "explanation": "He also played for Brescia, Al-Ahli and Dorados.",
+      "source": "https://en.wikipedia.org/wiki/Pep_Guardiola"
+    },
+    {
+      "id": "pla-0131",
+      "question": "Which club signed Jamie Vardy from Fleetwood Town in 2012?",
+      "options": [
+        "Burnley",
+        "Sheffield United",
+        "Sheffield Wednesday",
+        "Leicester City"
+      ],
+      "answer": 3,
+      "difficulty": "easy",
+      "topic": "Legends",
+      "club": null,
+      "verified": true,
+      "explanation": "The reported £1 million fee was a non-League record.",
+      "source": "https://en.wikipedia.org/wiki/Jamie_Vardy"
+    },
+    {
+      "id": "pla-0132",
+      "question": "Which club released Jamie Vardy at the age of 16?",
+      "options": [
+        "Leeds United",
+        "Sheffield Wednesday",
+        "Sheffield United",
+        "Rotherham United"
+      ],
+      "answer": 1,
+      "difficulty": "medium",
+      "topic": "Legends",
+      "club": null,
+      "verified": true,
+      "explanation": "He later played non-League football.",
+      "source": "https://en.wikipedia.org/wiki/Jamie_Vardy"
+    },
+    {
+      "id": "pla-0133",
+      "question": "How old was Jamie Vardy when he won the 2019-20 Golden Boot, the oldest winner?",
+      "options": [
+        "33",
+        "31",
+        "32",
+        "35"
+      ],
+      "answer": 0,
+      "difficulty": "medium",
+      "topic": "Legends",
+      "club": null,
+      "verified": true,
+      "explanation": "He scored 23 goals.",
+      "source": "https://en.wikipedia.org/wiki/Jamie_Vardy"
+    },
+    {
+      "id": "pla-0134",
+      "question": "Which non-League club did Jamie Vardy play for from 2006 to 2010?",
+      "options": [
+        "FC Halifax Town",
+        "Kidderminster Harriers",
+        "Fleetwood Town",
+        "Stocksbridge Park Steels"
+      ],
+      "answer": 3,
+      "difficulty": "hard",
+      "topic": "Legends",
+      "club": null,
+      "verified": true,
+      "explanation": "Halifax then signed him for £15,000.",
+      "source": "https://en.wikipedia.org/wiki/Jamie_Vardy"
+    },
+    {
+      "id": "pla-0135",
+      "question": "Jamie Vardy scored England's equaliser against which country at Euro 2016?",
+      "options": [
+        "Slovakia",
+        "Russia",
+        "Iceland",
+        "Wales"
+      ],
+      "answer": 3,
+      "difficulty": "hard",
+      "topic": "Legends",
+      "club": null,
+      "verified": true,
+      "explanation": "He won 26 England caps.",
+      "source": "https://en.wikipedia.org/wiki/Jamie_Vardy"
+    },
+    {
+      "id": "pla-0136",
+      "question": "Which nickname was Fernando Torres known by?",
+      "options": [
+        "El Niño",
+        "El Mago",
+        "El Tren",
+        "El Pistolero"
+      ],
+      "answer": 0,
+      "difficulty": "easy",
+      "topic": "Legends",
+      "club": null,
+      "verified": true,
+      "explanation": "It means 'The Kid'.",
+      "source": "https://en.wikipedia.org/wiki/Fernando_Torres"
+    },
+    {
+      "id": "tra-0046",
+      "question": "Which club signed Fernando Torres from Liverpool in January 2011 for a British record £50 million?",
+      "options": [
+        "Barcelona",
+        "Manchester City",
+        "Real Madrid",
+        "Chelsea"
+      ],
+      "answer": 3,
+      "difficulty": "easy",
+      "topic": "Transfers",
+      "club": null,
+      "verified": true,
+      "explanation": "He won the Champions League there in 2012.",
+      "source": "https://en.wikipedia.org/wiki/Fernando_Torres"
+    },
+    {
+      "id": "pla-0137",
+      "question": "Fernando Torres won the Golden Boot at which tournament?",
+      "options": [
+        "2010 World Cup",
+        "Euro 2008",
+        "2014 World Cup",
+        "Euro 2012"
+      ],
+      "answer": 3,
+      "difficulty": "medium",
+      "topic": "Legends",
+      "club": null,
+      "verified": true,
+      "explanation": "Spain won it.",
+      "source": "https://en.wikipedia.org/wiki/Fernando_Torres"
+    },
+    {
+      "id": "pla-0138",
+      "question": "Which Japanese club did Fernando Torres finish his career at?",
+      "options": [
+        "Sagan Tosu",
+        "Urawa Red Diamonds",
+        "Nagoya Grampus",
+        "Vissel Kobe"
+      ],
+      "answer": 0,
+      "difficulty": "hard",
+      "topic": "Legends",
+      "club": null,
+      "verified": true,
+      "explanation": "He retired after the 2019 season.",
+      "source": "https://en.wikipedia.org/wiki/Fernando_Torres"
+    },
+    {
+      "id": "pla-0139",
+      "question": "What nationality is Sergio Agüero?",
+      "options": [
+        "Argentine",
+        "Chilean",
+        "Spanish",
+        "Uruguayan"
+      ],
+      "answer": 0,
+      "difficulty": "easy",
+      "topic": "Legends",
+      "club": null,
+      "verified": true,
+      "explanation": "He was born in Buenos Aires in 1988.",
+      "source": "https://en.wikipedia.org/wiki/Sergio_Ag%C3%BCero"
+    },
+    {
+      "id": "rec-0162",
+      "question": "Who holds the record for most Premier League hat-tricks, with 12?",
+      "options": [
+        "Robbie Fowler",
+        "Alan Shearer",
+        "Harry Kane",
+        "Sergio Agüero"
+      ],
+      "answer": 3,
+      "difficulty": "medium",
+      "topic": "Record books",
+      "club": null,
+      "verified": true,
+      "explanation": "He scored 184 Premier League goals.",
+      "source": "https://en.wikipedia.org/wiki/Sergio_Ag%C3%BCero"
+    },
+    {
+      "id": "pla-0140",
+      "question": "Which club did Sergio Agüero join on a free transfer in 2021, the year he retired?",
+      "options": [
+        "Barcelona",
+        "Atlético Madrid",
+        "Inter Miami",
+        "Independiente"
+      ],
+      "answer": 0,
+      "difficulty": "medium",
+      "topic": "Legends",
+      "club": null,
+      "verified": true,
+      "explanation": "Heart problems ended his career at 33.",
+      "source": "https://en.wikipedia.org/wiki/Sergio_Ag%C3%BCero"
+    },
+    {
+      "id": "pla-0141",
+      "question": "What shirt number did Sergio Agüero wear in his first season at Manchester City?",
+      "options": [
+        "9",
+        "10",
+        "16",
+        "19"
+      ],
+      "answer": 2,
+      "difficulty": "hard",
+      "topic": "Legends",
+      "club": null,
+      "verified": true,
+      "explanation": "City won the title that season.",
+      "source": "https://en.wikipedia.org/wiki/Sergio_Ag%C3%BCero"
+    },
+    {
+      "id": "pla-0142",
+      "question": "Which Argentine club gave Sergio Agüero his debut at 15?",
+      "options": [
+        "River Plate",
+        "Boca Juniors",
+        "Racing Club",
+        "Independiente"
+      ],
+      "answer": 3,
+      "difficulty": "hard",
+      "topic": "Legends",
+      "club": null,
+      "verified": true,
+      "explanation": "He was the youngest player in Argentine Primera División history.",
+      "source": "https://en.wikipedia.org/wiki/Sergio_Ag%C3%BCero"
+    },
+    {
+      "id": "pla-0143",
+      "question": "What nationality is Virgil van Dijk?",
+      "options": [
+        "German",
+        "Belgian",
+        "Dutch",
+        "Danish"
+      ],
+      "answer": 2,
+      "difficulty": "easy",
+      "topic": "Legends",
+      "club": null,
+      "verified": true,
+      "explanation": "He was born in Breda in 1991.",
+      "source": "https://en.wikipedia.org/wiki/Virgil_van_Dijk"
+    },
+    {
+      "id": "pla-0144",
+      "question": "Virgil van Dijk scored the winner on his Liverpool debut against which club?",
+      "options": [
+        "Everton",
+        "Burnley",
+        "Manchester United",
+        "Manchester City"
+      ],
+      "answer": 0,
+      "difficulty": "medium",
+      "topic": "Legends",
+      "club": null,
+      "verified": true,
+      "explanation": "It was an FA Cup tie in January 2018.",
+      "source": "https://en.wikipedia.org/wiki/Virgil_van_Dijk"
+    },
+    {
+      "id": "pla-0145",
+      "question": "Which Scottish club did Virgil van Dijk play for before Southampton?",
+      "options": [
+        "Aberdeen",
+        "Celtic",
+        "Hearts",
+        "Rangers"
+      ],
+      "answer": 1,
+      "difficulty": "medium",
+      "topic": "Legends",
+      "club": null,
+      "verified": true,
+      "explanation": "He won the Scottish Premiership there.",
+      "source": "https://en.wikipedia.org/wiki/Virgil_van_Dijk"
+    },
+    {
+      "id": "cup-0097",
+      "question": "Virgil van Dijk headed the only goal of the 2024 League Cup final against which club?",
+      "options": [
+        "Manchester City",
+        "Chelsea",
+        "Newcastle United",
+        "Arsenal"
+      ],
+      "answer": 1,
+      "difficulty": "medium",
+      "topic": "Cups & Europe",
+      "club": null,
+      "verified": true,
+      "explanation": "It was his first trophy as Liverpool captain.",
+      "source": "https://en.wikipedia.org/wiki/Virgil_van_Dijk"
+    },
+    {
+      "id": "pla-0146",
+      "question": "Virgil van Dijk is the only defender to win which award, in 2019?",
+      "options": [
+        "Ballon d'Or",
+        "FIFA World Player of the Year",
+        "UEFA Men's Player of the Year",
+        "Golden Foot"
+      ],
+      "answer": 2,
+      "difficulty": "hard",
+      "topic": "Legends",
+      "club": null,
+      "verified": true,
+      "explanation": "He was runner-up for the 2019 Ballon d'Or.",
+      "source": "https://en.wikipedia.org/wiki/Virgil_van_Dijk"
+    },
+    {
+      "id": "pla-0147",
+      "question": "Which country did Petr Čech play for?",
+      "options": [
+        "Slovakia",
+        "Poland",
+        "Czech Republic",
+        "Croatia"
+      ],
+      "answer": 2,
+      "difficulty": "easy",
+      "topic": "Legends",
+      "club": null,
+      "verified": true,
+      "explanation": "He won a national record 124 caps.",
+      "source": "https://en.wikipedia.org/wiki/Petr_%C4%8Cech"
+    },
+    {
+      "id": "pla-0148",
+      "question": "What did Petr Čech wear on his head after fracturing his skull in 2006?",
+      "options": [
+        "A face mask",
+        "A bandana",
+        "A cap",
+        "A rugby-style headguard"
+      ],
+      "answer": 3,
+      "difficulty": "medium",
+      "topic": "Legends",
+      "club": null,
+      "verified": true,
+      "explanation": "He collided with Reading's Stephen Hunt.",
+      "source": "https://en.wikipedia.org/wiki/Petr_%C4%8Cech"
+    },
+    {
+      "id": "rec-0163",
+      "question": "How many clean sheets did Petr Čech keep in 2004-05, a Golden Glove record?",
+      "options": [
+        "20",
+        "26",
+        "24",
+        "21"
+      ],
+      "answer": 2,
+      "difficulty": "medium",
+      "topic": "Record books",
+      "club": null,
+      "verified": true,
+      "explanation": "He won it in his first Chelsea season.",
+      "source": "https://en.wikipedia.org/wiki/Petr_%C4%8Cech"
+    },
+    {
+      "id": "tra-0047",
+      "question": "Which club did Petr Čech join from Chelsea in 2015?",
+      "options": [
+        "Real Madrid",
+        "Sparta Prague",
+        "Arsenal",
+        "Tottenham Hotspur"
+      ],
+      "answer": 2,
+      "difficulty": "medium",
+      "topic": "Transfers",
+      "club": null,
+      "verified": true,
+      "explanation": "He won the Golden Glove with both clubs.",
+      "source": "https://en.wikipedia.org/wiki/Petr_%C4%8Cech"
+    },
+    {
+      "id": "pla-0149",
+      "question": "Which sport did Petr Čech take up as a goaltender after football?",
+      "options": [
+        "Ice hockey",
+        "Handball",
+        "Water polo",
+        "Lacrosse"
+      ],
+      "answer": 0,
+      "difficulty": "hard",
+      "topic": "Legends",
+      "club": null,
+      "verified": true,
+      "explanation": "He kept a Premier League record 202 clean sheets.",
+      "source": "https://en.wikipedia.org/wiki/Petr_%C4%8Cech"
+    },
+    {
+      "id": "pla-0150",
+      "question": "In which country was Patrick Vieira born?",
+      "options": [
+        "France",
+        "Mali",
+        "Senegal",
+        "Ivory Coast"
+      ],
+      "answer": 2,
+      "difficulty": "medium",
+      "topic": "Legends",
+      "club": null,
+      "verified": true,
+      "explanation": "He was born in Dakar but played for France.",
+      "source": "https://en.wikipedia.org/wiki/Patrick_Vieira"
+    },
+    {
+      "id": "tra-0048",
+      "question": "Which club did Arsenal sign Patrick Vieira from in 1996?",
+      "options": [
+        "AC Milan",
+        "Juventus",
+        "Cannes",
+        "Monaco"
+      ],
+      "answer": 0,
+      "difficulty": "medium",
+      "topic": "Transfers",
+      "club": null,
+      "verified": true,
+      "explanation": "He played only five first-team games for Milan.",
+      "source": "https://en.wikipedia.org/wiki/Patrick_Vieira"
+    },
+    {
+      "id": "cup-0098",
+      "question": "Patrick Vieira's last kick for Arsenal won which trophy?",
+      "options": [
+        "The 2005 FA Cup",
+        "The 2005 Community Shield",
+        "The 2003 FA Cup",
+        "The 2004 Premier League"
+      ],
+      "answer": 0,
+      "difficulty": "medium",
+      "topic": "Cups & Europe",
+      "club": null,
+      "verified": true,
+      "explanation": "It was the winning penalty in the shoot-out against Manchester United.",
+      "source": "https://en.wikipedia.org/wiki/Patrick_Vieira"
+    },
+    {
+      "id": "tra-0049",
+      "question": "Which club did Patrick Vieira join from Arsenal in 2005?",
+      "options": [
+        "Real Madrid",
+        "Manchester City",
+        "Inter Milan",
+        "Juventus"
+      ],
+      "answer": 3,
+      "difficulty": "hard",
+      "topic": "Transfers",
+      "club": null,
+      "verified": true,
+      "explanation": "He later won three Serie A titles with Inter.",
+      "source": "https://en.wikipedia.org/wiki/Patrick_Vieira"
+    },
+    {
+      "id": "pla-0151",
+      "question": "Which club did Patrick Vieira finish his playing career at, in 2011?",
+      "options": [
+        "Inter Milan",
+        "Nice",
+        "Manchester City",
+        "New York City FC"
+      ],
+      "answer": 2,
+      "difficulty": "hard",
+      "topic": "Legends",
+      "club": null,
+      "verified": true,
+      "explanation": "He came on in their 2011 FA Cup final win.",
+      "source": "https://en.wikipedia.org/wiki/Patrick_Vieira"
+    },
+    {
+      "id": "pla-0152",
+      "question": "Who is Arsenal's all-time leading scorer, with 228 goals?",
+      "options": [
+        "Ian Wright",
+        "Thierry Henry",
+        "Robin van Persie",
+        "Dennis Bergkamp"
+      ],
+      "answer": 1,
+      "difficulty": "easy",
+      "topic": "Legends",
+      "club": null,
+      "verified": true,
+      "explanation": "175 of them came in the Premier League.",
+      "source": "https://en.wikipedia.org/wiki/Thierry_Henry"
+    },
+    {
+      "id": "pla-0153",
+      "question": "What shirt number did Thierry Henry wear at Arsenal?",
+      "options": [
+        "10",
+        "12",
+        "14",
+        "9"
+      ],
+      "answer": 2,
+      "difficulty": "medium",
+      "topic": "Legends",
+      "club": null,
+      "verified": true,
+      "explanation": "He wore 12 on his 2012 loan return.",
+      "source": "https://en.wikipedia.org/wiki/Thierry_Henry"
+    },
+    {
+      "id": "pla-0154",
+      "question": "Which American club did Thierry Henry join in 2010?",
+      "options": [
+        "Toronto FC",
+        "LA Galaxy",
+        "Seattle Sounders",
+        "New York Red Bulls"
+      ],
+      "answer": 3,
+      "difficulty": "medium",
+      "topic": "Legends",
+      "club": null,
+      "verified": true,
+      "explanation": "He had left Barcelona.",
+      "source": "https://en.wikipedia.org/wiki/Thierry_Henry"
+    },
+    {
+      "id": "pla-0155",
+      "question": "Which French club gave Thierry Henry his professional debut in 1994?",
+      "options": [
+        "Monaco",
+        "Marseille",
+        "Lyon",
+        "Paris Saint-Germain"
+      ],
+      "answer": 0,
+      "difficulty": "hard",
+      "topic": "Legends",
+      "club": null,
+      "verified": true,
+      "explanation": "He won Ligue 1 with them in 1996-97.",
+      "source": "https://en.wikipedia.org/wiki/Thierry_Henry"
+    },
+    {
+      "id": "pla-0156",
+      "question": "Who is the Premier League's all-time record goalscorer, with 260 goals?",
+      "options": [
+        "Alan Shearer",
+        "Wayne Rooney",
+        "Andy Cole",
+        "Harry Kane"
+      ],
+      "answer": 0,
+      "difficulty": "easy",
+      "topic": "Legends",
+      "club": null,
+      "verified": true,
+      "explanation": "He played for Blackburn and Newcastle.",
+      "source": "https://en.wikipedia.org/wiki/Alan_Shearer"
+    },
+    {
+      "id": "tra-0050",
+      "question": "Which club signed Alan Shearer from Blackburn for a world-record £15 million in 1996?",
+      "options": [
+        "Liverpool",
+        "Arsenal",
+        "Manchester United",
+        "Newcastle United"
+      ],
+      "answer": 3,
+      "difficulty": "easy",
+      "topic": "Transfers",
+      "club": null,
+      "verified": true,
+      "explanation": "He was born in Newcastle.",
+      "source": "https://en.wikipedia.org/wiki/Alan_Shearer"
+    },
+    {
+      "id": "tit-0128",
+      "question": "Alan Shearer won the Premier League with which club?",
+      "options": [
+        "Southampton",
+        "Manchester United",
+        "Blackburn Rovers",
+        "Newcastle United"
+      ],
+      "answer": 2,
+      "difficulty": "medium",
+      "topic": "Title races",
+      "club": null,
+      "verified": true,
+      "explanation": "They won it in 1994-95.",
+      "source": "https://en.wikipedia.org/wiki/Alan_Shearer"
+    },
+    {
+      "id": "pla-0157",
+      "question": "Which Blackburn strike partner formed the 'SAS' with Alan Shearer?",
+      "options": [
+        "Kevin Gallacher",
+        "Stuart Ripley",
+        "Mike Newell",
+        "Chris Sutton"
+      ],
+      "answer": 3,
+      "difficulty": "medium",
+      "topic": "Legends",
+      "club": null,
+      "verified": true,
+      "explanation": "Blackburn won the 1994-95 title.",
+      "source": "https://en.wikipedia.org/wiki/Alan_Shearer"
+    },
+    {
+      "id": "pla-0158",
+      "question": "Whose 49-year-old Newcastle scoring record did Alan Shearer break in 2006?",
+      "options": [
+        "Peter Beardsley",
+        "Malcolm Macdonald",
+        "Jackie Milburn",
+        "Hughie Gallacher"
+      ],
+      "answer": 2,
+      "difficulty": "hard",
+      "topic": "Legends",
+      "club": null,
+      "verified": true,
+      "explanation": "He finished on 206 goals for the club.",
+      "source": "https://en.wikipedia.org/wiki/Alan_Shearer"
+    },
+    {
+      "id": "pla-0159",
+      "question": "Alan Shearer scored a hat-trick on his full Southampton debut, aged 17, against which club?",
+      "options": [
+        "Everton",
+        "Liverpool",
+        "Chelsea",
+        "Arsenal"
+      ],
+      "answer": 3,
+      "difficulty": "hard",
+      "topic": "Legends",
+      "club": null,
+      "verified": true,
+      "explanation": "Southampton won 4-2.",
+      "source": "https://en.wikipedia.org/wiki/Alan_Shearer"
+    },
+    {
+      "id": "pla-0160",
+      "question": "Who is Manchester United's all-time top scorer, with 253 goals?",
+      "options": [
+        "Bobby Charlton",
+        "Ryan Giggs",
+        "Cristiano Ronaldo",
+        "Wayne Rooney"
+      ],
+      "answer": 3,
+      "difficulty": "easy",
+      "topic": "Legends",
+      "club": null,
+      "verified": true,
+      "explanation": "He won five Premier League titles with the club.",
+      "source": "https://en.wikipedia.org/wiki/Wayne_Rooney"
+    },
+    {
+      "id": "goa-0167",
+      "question": "Wayne Rooney's first Premier League goal, a last-minute winner in 2002, came against which club?",
+      "options": [
+        "Arsenal",
+        "Liverpool",
+        "Tottenham Hotspur",
+        "Leeds United"
+      ],
+      "answer": 0,
+      "difficulty": "medium",
+      "topic": "Goals & records",
+      "club": null,
+      "verified": true,
+      "explanation": "It made him the youngest Premier League scorer at the time.",
+      "source": "https://en.wikipedia.org/wiki/Wayne_Rooney"
+    },
+    {
+      "id": "goa-0168",
+      "question": "Wayne Rooney's famous bicycle kick in February 2011 came against which club?",
+      "options": [
+        "Chelsea",
+        "Manchester City",
+        "Liverpool",
+        "Arsenal"
+      ],
+      "answer": 1,
+      "difficulty": "medium",
+      "topic": "Goals & records",
+      "club": null,
+      "verified": true,
+      "explanation": "It won BBC Goal of the Season.",
+      "source": "https://en.wikipedia.org/wiki/Wayne_Rooney"
+    },
+    {
+      "id": "pla-0161",
+      "question": "Wayne Rooney scored a hat-trick on his Manchester United debut against which club?",
+      "options": [
+        "Celtic",
+        "Galatasaray",
+        "Fenerbahçe",
+        "Porto"
+      ],
+      "answer": 2,
+      "difficulty": "medium",
+      "topic": "Legends",
+      "club": null,
+      "verified": true,
+      "explanation": "United won the Champions League game 6-2.",
+      "source": "https://en.wikipedia.org/wiki/Wayne_Rooney"
+    },
+    {
+      "id": "pla-0162",
+      "question": "Which club was Wayne Rooney playing for when he retired in January 2021?",
+      "options": [
+        "D.C. United",
+        "Everton",
+        "Birmingham City",
+        "Derby County"
+      ],
+      "answer": 3,
+      "difficulty": "hard",
+      "topic": "Legends",
+      "club": null,
+      "verified": true,
+      "explanation": "He became Derby's manager.",
+      "source": "https://en.wikipedia.org/wiki/Wayne_Rooney"
+    },
+    {
+      "id": "rec-0164",
+      "question": "Who is the only player with both 200 Premier League goals and 100 assists?",
+      "options": [
+        "Wayne Rooney",
+        "Alan Shearer",
+        "Harry Kane",
+        "Frank Lampard"
+      ],
+      "answer": 0,
+      "difficulty": "hard",
+      "topic": "Record books",
+      "club": null,
+      "verified": true,
+      "explanation": "He played for Everton and Manchester United.",
+      "source": "https://en.wikipedia.org/wiki/Wayne_Rooney"
+    },
+    {
+      "id": "pla-0163",
+      "question": "Who is Chelsea's all-time leading goalscorer, with 211 goals?",
+      "options": [
+        "Kerry Dixon",
+        "Frank Lampard",
+        "Didier Drogba",
+        "Bobby Tambling"
+      ],
+      "answer": 1,
+      "difficulty": "easy",
+      "topic": "Legends",
+      "club": null,
+      "verified": true,
+      "explanation": "He joined from West Ham in 2001.",
+      "source": "https://en.wikipedia.org/wiki/Frank_Lampard"
+    },
+    {
+      "id": "whu-0234",
+      "question": "Frank Lampard's father also played for which club?",
+      "options": [
+        "Chelsea",
+        "Millwall",
+        "West Ham United",
+        "Tottenham Hotspur"
+      ],
+      "answer": 2,
+      "difficulty": "easy",
+      "topic": "West Ham moments",
+      "club": "west-ham",
+      "verified": true,
+      "explanation": "Frank Lampard Sr. was assistant coach when his son joined.",
+      "source": "https://en.wikipedia.org/wiki/Frank_Lampard"
+    },
+    {
+      "id": "tra-0051",
+      "question": "How much did Chelsea pay West Ham for Frank Lampard in 2001?",
+      "options": [
+        "£15 million",
+        "£11 million",
+        "£6 million",
+        "£18 million"
+      ],
+      "answer": 1,
+      "difficulty": "medium",
+      "topic": "Transfers",
+      "club": null,
+      "verified": true,
+      "explanation": "He made his Chelsea debut against Newcastle.",
+      "source": "https://en.wikipedia.org/wiki/Frank_Lampard"
+    },
+    {
+      "id": "cup-0099",
+      "question": "Frank Lampard scored the winner in the 2010 FA Cup final against which club?",
+      "options": [
+        "Everton",
+        "Aston Villa",
+        "Portsmouth",
+        "Manchester United"
+      ],
+      "answer": 2,
+      "difficulty": "medium",
+      "topic": "Cups & Europe",
+      "club": null,
+      "verified": true,
+      "explanation": "Chelsea won 1-0 to complete the double.",
+      "source": "https://en.wikipedia.org/wiki/Frank_Lampard"
+    },
+    {
+      "id": "rec-0165",
+      "question": "Who holds the record for most Premier League goals by a midfielder, with 177?",
+      "options": [
+        "Kevin De Bruyne",
+        "Steven Gerrard",
+        "Paul Scholes",
+        "Frank Lampard"
+      ],
+      "answer": 3,
+      "difficulty": "medium",
+      "topic": "Record books",
+      "club": null,
+      "verified": true,
+      "explanation": "He also has 102 Premier League assists.",
+      "source": "https://en.wikipedia.org/wiki/Frank_Lampard"
+    },
+    {
+      "id": "whu-0235",
+      "question": "Which club did Frank Lampard spend a loan spell at in 1995 while at West Ham?",
+      "options": [
+        "Bournemouth",
+        "Cardiff City",
+        "Swansea City",
+        "Brentford"
+      ],
+      "answer": 2,
+      "difficulty": "hard",
+      "topic": "West Ham moments",
+      "club": "west-ham",
+      "verified": true,
+      "explanation": "He made his West Ham debut in January 1996.",
+      "source": "https://en.wikipedia.org/wiki/Frank_Lampard"
+    },
+    {
+      "id": "man-0204",
+      "question": "Frank Lampard won the 2025-26 Championship as manager of which club?",
+      "options": [
+        "Derby County",
+        "Leeds United",
+        "Coventry City",
+        "Sunderland"
+      ],
+      "answer": 2,
+      "difficulty": "hard",
+      "topic": "Managers",
+      "club": null,
+      "verified": true,
+      "explanation": "He took the job in 2024.",
+      "source": "https://en.wikipedia.org/wiki/Frank_Lampard"
+    },
+    {
+      "id": "pla-0164",
+      "question": "Which nickname is Mohamed Salah known by?",
+      "options": [
+        "The Pharaoh",
+        "Mo Magic",
+        "The Prince of Cairo",
+        "The Egyptian King"
+      ],
+      "answer": 3,
+      "difficulty": "easy",
+      "topic": "Legends",
+      "club": null,
+      "verified": true,
+      "explanation": "He joined Liverpool in 2017.",
+      "source": "https://en.wikipedia.org/wiki/Mohamed_Salah"
+    },
+    {
+      "id": "pla-0165",
+      "question": "Which Premier League club did Mohamed Salah play for before Liverpool?",
+      "options": [
+        "Tottenham Hotspur",
+        "West Ham United",
+        "Arsenal",
+        "Chelsea"
+      ],
+      "answer": 3,
+      "difficulty": "medium",
+      "topic": "Legends",
+      "club": null,
+      "verified": true,
+      "explanation": "He was the first Egyptian to sign for them, in 2014.",
+      "source": "https://en.wikipedia.org/wiki/Mohamed_Salah"
+    },
+    {
+      "id": "pla-0166",
+      "question": "Which Swiss club did Mohamed Salah join in 2012?",
+      "options": [
+        "Zürich",
+        "Basel",
+        "Grasshoppers",
+        "Young Boys"
+      ],
+      "answer": 1,
+      "difficulty": "medium",
+      "topic": "Legends",
+      "club": null,
+      "verified": true,
+      "explanation": "He won the Swiss Super League there.",
+      "source": "https://en.wikipedia.org/wiki/Mohamed_Salah"
+    },
+    {
+      "id": "pla-0167",
+      "question": "What shirt number did Mohamed Salah wear at Fiorentina, in honour of the Port Said riot victims?",
+      "options": [
+        "17",
+        "11",
+        "19",
+        "74"
+      ],
+      "answer": 3,
+      "difficulty": "hard",
+      "topic": "Legends",
+      "club": null,
+      "verified": true,
+      "explanation": "He later wore 11 at Roma.",
+      "source": "https://en.wikipedia.org/wiki/Mohamed_Salah"
+    },
+    {
+      "id": "pla-0168",
+      "question": "Which Real Madrid defender's challenge injured Mohamed Salah in the 2018 Champions League final?",
+      "options": [
+        "Raphaël Varane",
+        "Dani Carvajal",
+        "Sergio Ramos",
+        "Marcelo"
+      ],
+      "answer": 2,
+      "difficulty": "hard",
+      "topic": "Legends",
+      "club": null,
+      "verified": true,
+      "explanation": "Liverpool lost 3-1.",
+      "source": "https://en.wikipedia.org/wiki/Mohamed_Salah"
+    },
+    {
+      "id": "pla-0169",
+      "question": "What nationality is Kevin De Bruyne?",
+      "options": [
+        "Belgian",
+        "German",
+        "Danish",
+        "Dutch"
+      ],
+      "answer": 0,
+      "difficulty": "easy",
+      "topic": "Legends",
+      "club": null,
+      "verified": true,
+      "explanation": "He was born in Drongen in 1991.",
+      "source": "https://en.wikipedia.org/wiki/Kevin_De_Bruyne"
+    },
+    {
+      "id": "tra-0052",
+      "question": "Which German club did Manchester City sign Kevin De Bruyne from in 2015?",
+      "options": [
+        "Bayer Leverkusen",
+        "Borussia Dortmund",
+        "VfL Wolfsburg",
+        "Werder Bremen"
+      ],
+      "answer": 2,
+      "difficulty": "medium",
+      "topic": "Transfers",
+      "club": null,
+      "verified": true,
+      "explanation": "The fee was a club record.",
+      "source": "https://en.wikipedia.org/wiki/Kevin_De_Bruyne"
+    },
+    {
+      "id": "pla-0170",
+      "question": "Which Premier League club did Kevin De Bruyne sign for in 2012, before Manchester City?",
+      "options": [
+        "Tottenham Hotspur",
+        "Chelsea",
+        "Everton",
+        "Liverpool"
+      ],
+      "answer": 1,
+      "difficulty": "medium",
+      "topic": "Legends",
+      "club": null,
+      "verified": true,
+      "explanation": "He stayed at Genk on loan for the rest of that season.",
+      "source": "https://en.wikipedia.org/wiki/Kevin_De_Bruyne"
+    },
+    {
+      "id": "rec-0166",
+      "question": "In 2019-20 Kevin De Bruyne's 20 assists equalled whose Premier League season record?",
+      "options": [
+        "Ryan Giggs",
+        "Cesc Fàbregas",
+        "Frank Lampard",
+        "Thierry Henry"
+      ],
+      "answer": 3,
+      "difficulty": "medium",
+      "topic": "Record books",
+      "club": null,
+      "verified": true,
+      "explanation": "He was Player of the Season.",
+      "source": "https://en.wikipedia.org/wiki/Kevin_De_Bruyne"
+    },
+    {
+      "id": "pla-0171",
+      "question": "Which Italian club did Kevin De Bruyne join on a free transfer in 2025?",
+      "options": [
+        "Napoli",
+        "Juventus",
+        "Inter Milan",
+        "AC Milan"
+      ],
+      "answer": 0,
+      "difficulty": "hard",
+      "topic": "Legends",
+      "club": null,
+      "verified": true,
+      "explanation": "He had spent ten years at Manchester City.",
+      "source": "https://en.wikipedia.org/wiki/Kevin_De_Bruyne"
+    },
+    {
+      "id": "pla-0172",
+      "question": "Kevin De Bruyne set a Bundesliga record in 2014-15 with how many assists?",
+      "options": [
+        "18",
+        "21",
+        "24",
+        "16"
+      ],
+      "answer": 1,
+      "difficulty": "hard",
+      "topic": "Legends",
+      "club": null,
+      "verified": true,
+      "explanation": "He played for Wolfsburg.",
+      "source": "https://en.wikipedia.org/wiki/Kevin_De_Bruyne"
+    },
+    {
+      "id": "pla-0173",
+      "question": "Which club did Harry Kane join in 2023 for a Bundesliga-record fee?",
+      "options": [
+        "Manchester United",
+        "Real Madrid",
+        "Borussia Dortmund",
+        "Bayern Munich"
+      ],
+      "answer": 3,
+      "difficulty": "easy",
+      "topic": "Legends",
+      "club": null,
+      "verified": true,
+      "explanation": "He left Tottenham as their all-time top scorer.",
+      "source": "https://en.wikipedia.org/wiki/Harry_Kane"
+    },
+    {
+      "id": "pla-0174",
+      "question": "Which club's academy released Harry Kane as a boy?",
+      "options": [
+        "Chelsea",
+        "Arsenal",
+        "West Ham United",
+        "Watford"
+      ],
+      "answer": 1,
+      "difficulty": "medium",
+      "topic": "Legends",
+      "club": null,
+      "verified": true,
+      "explanation": "He went on to star for Tottenham.",
+      "source": "https://en.wikipedia.org/wiki/Harry_Kane"
+    },
+    {
+      "id": "pla-0175",
+      "question": "Which of these clubs did Harry Kane NOT go on loan to?",
+      "options": [
+        "Brentford",
+        "Millwall",
+        "Leicester City",
+        "Leyton Orient"
+      ],
+      "answer": 0,
+      "difficulty": "medium",
+      "topic": "Legends",
+      "club": null,
+      "verified": true,
+      "explanation": "His first loan was at Leyton Orient in 2011.",
+      "source": "https://en.wikipedia.org/wiki/Harry_Kane"
+    },
+    {
+      "id": "pla-0176",
+      "question": "Who was Harry Kane's childhood idol?",
+      "options": [
+        "Jermain Defoe",
+        "Alan Shearer",
+        "Teddy Sheringham",
+        "Michael Owen"
+      ],
+      "answer": 2,
+      "difficulty": "hard",
+      "topic": "Legends",
+      "club": null,
+      "verified": true,
+      "explanation": "Both played for Tottenham.",
+      "source": "https://en.wikipedia.org/wiki/Harry_Kane"
+    },
+    {
+      "id": "pla-0177",
+      "question": "What nationality is Erling Haaland?",
+      "options": [
+        "Swedish",
+        "Norwegian",
+        "Danish",
+        "English"
+      ],
+      "answer": 1,
+      "difficulty": "easy",
+      "topic": "Legends",
+      "club": null,
+      "verified": true,
+      "explanation": "He was born in Leeds while his father played there.",
+      "source": "https://en.wikipedia.org/wiki/Erling_Haaland"
+    },
+    {
+      "id": "pla-0178",
+      "question": "Erling Haaland's father played for which English club when Erling was born?",
+      "options": [
+        "Nottingham Forest",
+        "Manchester City",
+        "Leeds United",
+        "Leicester City"
+      ],
+      "answer": 2,
+      "difficulty": "medium",
+      "topic": "Legends",
+      "club": null,
+      "verified": true,
+      "explanation": "He was born in Leeds in 2000.",
+      "source": "https://en.wikipedia.org/wiki/Erling_Haaland"
+    },
+    {
+      "id": "pla-0179",
+      "question": "Erling Haaland scored twice on his Premier League debut, away at which club?",
+      "options": [
+        "Crystal Palace",
+        "Newcastle United",
+        "Bournemouth",
+        "West Ham United"
+      ],
+      "answer": 3,
+      "difficulty": "medium",
+      "topic": "Legends",
+      "club": null,
+      "verified": true,
+      "explanation": "City won 2-0 in August 2022.",
+      "source": "https://en.wikipedia.org/wiki/Erling_Haaland"
+    },
+    {
+      "id": "pla-0180",
+      "question": "Which Austrian club did Erling Haaland play for before Dortmund?",
+      "options": [
+        "Rapid Vienna",
+        "Sturm Graz",
+        "Austria Vienna",
+        "Red Bull Salzburg"
+      ],
+      "answer": 3,
+      "difficulty": "hard",
+      "topic": "Legends",
+      "club": null,
+      "verified": true,
+      "explanation": "He scored a first-half hat-trick on his Champions League debut.",
+      "source": "https://en.wikipedia.org/wiki/Erling_Haaland"
+    },
+    {
+      "id": "rec-0167",
+      "question": "How many goals in all competitions did Erling Haaland score in 2022-23, a Premier League player record?",
+      "options": [
+        "48",
+        "44",
+        "52",
+        "56"
+      ],
+      "answer": 2,
+      "difficulty": "hard",
+      "topic": "Record books",
+      "club": null,
+      "verified": true,
+      "explanation": "36 came in the league.",
+      "source": "https://en.wikipedia.org/wiki/Erling_Haaland"
+    },
+    {
+      "id": "pla-0181",
+      "question": "Which major trophy did Steven Gerrard never win with Liverpool?",
+      "options": [
+        "FA Cup",
+        "League Cup",
+        "Premier League",
+        "Champions League"
+      ],
+      "answer": 2,
+      "difficulty": "easy",
+      "topic": "Legends",
+      "club": null,
+      "verified": true,
+      "explanation": "He won nine trophies at the club.",
+      "source": "https://en.wikipedia.org/wiki/Steven_Gerrard"
+    },
+    {
+      "id": "pla-0182",
+      "question": "Who did Steven Gerrard replace as Liverpool captain in October 2003?",
+      "options": [
+        "Sami Hyypiä",
+        "Robbie Fowler",
+        "Jamie Carragher",
+        "Michael Owen"
+      ],
+      "answer": 0,
+      "difficulty": "medium",
+      "topic": "Legends",
+      "club": null,
+      "verified": true,
+      "explanation": "He captained Liverpool until 2015.",
+      "source": "https://en.wikipedia.org/wiki/Steven_Gerrard"
+    },
+    {
+      "id": "pla-0183",
+      "question": "Which American club did Steven Gerrard join after leaving Liverpool in 2015?",
+      "options": [
+        "New York Red Bulls",
+        "Chicago Fire",
+        "Orlando City",
+        "LA Galaxy"
+      ],
+      "answer": 3,
+      "difficulty": "medium",
+      "topic": "Legends",
+      "club": null,
+      "verified": true,
+      "explanation": "He played there until 2016.",
+      "source": "https://en.wikipedia.org/wiki/Steven_Gerrard"
+    },
+    {
+      "id": "man-0205",
+      "question": "Steven Gerrard won a league title as manager of which club?",
+      "options": [
+        "Al-Ettifaq",
+        "Rangers",
+        "Celtic",
+        "Aston Villa"
+      ],
+      "answer": 1,
+      "difficulty": "medium",
+      "topic": "Managers",
+      "club": null,
+      "verified": true,
+      "explanation": "They went unbeaten in the league.",
+      "source": "https://en.wikipedia.org/wiki/Steven_Gerrard"
+    },
+    {
+      "id": "pla-0184",
+      "question": "How many England caps did Steven Gerrard win?",
+      "options": [
+        "114",
+        "125",
+        "106",
+        "98"
+      ],
+      "answer": 0,
+      "difficulty": "hard",
+      "topic": "Legends",
+      "club": null,
+      "verified": true,
+      "explanation": "He captained England 38 times.",
+      "source": "https://en.wikipedia.org/wiki/Steven_Gerrard"
+    },
+    {
+      "id": "pla-0185",
+      "question": "Which country did Didier Drogba captain?",
+      "options": [
+        "Senegal",
+        "Cameroon",
+        "Ghana",
+        "Ivory Coast"
+      ],
+      "answer": 3,
+      "difficulty": "easy",
+      "topic": "Legends",
+      "club": null,
+      "verified": true,
+      "explanation": "He is their all-time top scorer.",
+      "source": "https://en.wikipedia.org/wiki/Didier_Drogba"
+    },
+    {
+      "id": "rec-0168",
+      "question": "Who became the first African player to score 100 Premier League goals, in 2012?",
+      "options": [
+        "Didier Drogba",
+        "Yaya Touré",
+        "Sadio Mané",
+        "Emmanuel Adebayor"
+      ],
+      "answer": 0,
+      "difficulty": "medium",
+      "topic": "Record books",
+      "club": null,
+      "verified": true,
+      "explanation": "He won two Golden Boots with Chelsea.",
+      "source": "https://en.wikipedia.org/wiki/Didier_Drogba"
+    },
+    {
+      "id": "rec-0169",
+      "question": "Didier Drogba was the first player to score in how many FA Cup finals?",
+      "options": [
+        "Five",
+        "Three",
+        "Four",
+        "Six"
+      ],
+      "answer": 2,
+      "difficulty": "hard",
+      "topic": "Record books",
+      "club": null,
+      "verified": true,
+      "explanation": "His fourth came in 2012.",
+      "source": "https://en.wikipedia.org/wiki/Didier_Drogba"
+    },
+    {
+      "id": "pla-0186",
+      "question": "Which club did Didier Drogba play for and part-own in 2017?",
+      "options": [
+        "Phoenix Rising",
+        "Galatasaray",
+        "Montreal Impact",
+        "Shanghai Shenhua"
+      ],
+      "answer": 0,
+      "difficulty": "hard",
+      "topic": "Legends",
+      "club": null,
+      "verified": true,
+      "explanation": "He retired in 2018 aged 40.",
+      "source": "https://en.wikipedia.org/wiki/Didier_Drogba"
+    },
+    {
+      "id": "pla-0187",
+      "question": "Which shirt number was Cristiano Ronaldo given at Manchester United?",
+      "options": [
+        "7",
+        "9",
+        "28",
+        "10"
+      ],
+      "answer": 0,
+      "difficulty": "easy",
+      "topic": "Legends",
+      "club": null,
+      "verified": true,
+      "explanation": "He asked for 28, his Sporting number.",
+      "source": "https://en.wikipedia.org/wiki/Cristiano_Ronaldo"
+    },
+    {
+      "id": "pla-0188",
+      "question": "In which year did Cristiano Ronaldo win his first Ballon d'Or, at Manchester United?",
+      "options": [
+        "2009",
+        "2006",
+        "2008",
+        "2007"
+      ],
+      "answer": 2,
+      "difficulty": "medium",
+      "topic": "Legends",
+      "club": null,
+      "verified": true,
+      "explanation": "He was the first United winner since George Best.",
+      "source": "https://en.wikipedia.org/wiki/Cristiano_Ronaldo"
+    },
+    {
+      "id": "cup-0100",
+      "question": "Cristiano Ronaldo opened the scoring in the 2004 FA Cup final against which club?",
+      "options": [
+        "Millwall",
+        "Southampton",
+        "Chelsea",
+        "Arsenal"
+      ],
+      "answer": 0,
+      "difficulty": "medium",
+      "topic": "Cups & Europe",
+      "club": null,
+      "verified": true,
+      "explanation": "United won 3-0.",
+      "source": "https://en.wikipedia.org/wiki/Cristiano_Ronaldo"
+    },
+    {
+      "id": "pla-0189",
+      "question": "Cristiano Ronaldo made his Manchester United debut as a substitute against which club?",
+      "options": [
+        "Portsmouth",
+        "Bolton Wanderers",
+        "Newcastle United",
+        "Leicester City"
+      ],
+      "answer": 1,
+      "difficulty": "hard",
+      "topic": "Legends",
+      "club": null,
+      "verified": true,
+      "explanation": "United won 4-0 in August 2003.",
+      "source": "https://en.wikipedia.org/wiki/Cristiano_Ronaldo"
+    },
+    {
+      "id": "pla-0190",
+      "question": "Which country did Ryan Giggs play for?",
+      "options": [
+        "England",
+        "Scotland",
+        "Wales",
+        "Republic of Ireland"
+      ],
+      "answer": 2,
+      "difficulty": "easy",
+      "topic": "Legends",
+      "club": null,
+      "verified": true,
+      "explanation": "He won 64 caps and later managed them.",
+      "source": "https://en.wikipedia.org/wiki/Ryan_Giggs"
+    },
+    {
+      "id": "pla-0191",
+      "question": "Which club was Ryan Giggs at before joining Manchester United at 14?",
+      "options": [
+        "Cardiff City",
+        "Everton",
+        "Swansea City",
+        "Manchester City"
+      ],
+      "answer": 3,
+      "difficulty": "medium",
+      "topic": "Legends",
+      "club": null,
+      "verified": true,
+      "explanation": "He signed for United on his 14th birthday.",
+      "source": "https://en.wikipedia.org/wiki/Ryan_Giggs"
+    },
+    {
+      "id": "pla-0192",
+      "question": "Ryan Giggs scored a famous solo goal in the 1999 FA Cup semi-final replay against which club?",
+      "options": [
+        "Tottenham Hotspur",
+        "Newcastle United",
+        "Chelsea",
+        "Arsenal"
+      ],
+      "answer": 3,
+      "difficulty": "medium",
+      "topic": "Legends",
+      "club": null,
+      "verified": true,
+      "explanation": "He celebrated by whipping off his shirt.",
+      "source": "https://en.wikipedia.org/wiki/Ryan_Giggs"
+    },
+    {
+      "id": "pla-0193",
+      "question": "How many competitive appearances did Ryan Giggs make for Manchester United, a club record?",
+      "options": [
+        "842",
+        "1,012",
+        "963",
+        "758"
+      ],
+      "answer": 2,
+      "difficulty": "hard",
+      "topic": "Legends",
+      "club": null,
+      "verified": true,
+      "explanation": "He played for them from 1990 to 2014.",
+      "source": "https://en.wikipedia.org/wiki/Ryan_Giggs"
+    },
+    {
+      "id": "whu-0236",
+      "question": "In which part of London was Mark Noble born?",
+      "options": [
+        "Stratford",
+        "Barking",
+        "Romford",
+        "Canning Town"
+      ],
+      "answer": 3,
+      "difficulty": "easy",
+      "topic": "West Ham moments",
+      "club": "west-ham",
+      "verified": true,
+      "explanation": "He joined West Ham's youth set-up in 2000.",
+      "source": "https://en.wikipedia.org/wiki/Mark_Noble"
+    },
+    {
+      "id": "whu-0237",
+      "question": "How many appearances did Mark Noble make for West Ham?",
+      "options": [
+        "550",
+        "412",
+        "488",
+        "617"
+      ],
+      "answer": 0,
+      "difficulty": "medium",
+      "topic": "West Ham moments",
+      "club": "west-ham",
+      "verified": true,
+      "explanation": "414 of them were in the Premier League.",
+      "source": "https://en.wikipedia.org/wiki/Mark_Noble"
+    },
+    {
+      "id": "whu-0238",
+      "question": "What title did West Ham fans vote Mark Noble for the 2010s?",
+      "options": [
+        "Mr West Ham",
+        "Hammer of the Decade",
+        "Hammer of the Century",
+        "Iron of the Era"
+      ],
+      "answer": 1,
+      "difficulty": "medium",
+      "topic": "West Ham moments",
+      "club": "west-ham",
+      "verified": true,
+      "explanation": "He also won Hammer of the Year twice.",
+      "source": "https://en.wikipedia.org/wiki/Mark_Noble"
+    },
+    {
+      "id": "whu-0239",
+      "question": "Which club did Mark Noble score his first professional goal for, on loan?",
+      "options": [
+        "Hull City",
+        "Ipswich Town",
+        "Southend United",
+        "Norwich City"
+      ],
+      "answer": 1,
+      "difficulty": "hard",
+      "topic": "West Ham moments",
+      "club": "west-ham",
+      "verified": true,
+      "explanation": "He also had a loan spell at Hull in 2006.",
+      "source": "https://en.wikipedia.org/wiki/Mark_Noble"
+    },
+    {
+      "id": "whu-0240",
+      "question": "Whose departure in 2015 led to Mark Noble being named West Ham club captain?",
+      "options": [
+        "Matthew Upson",
+        "Scott Parker",
+        "Carlton Cole",
+        "Kevin Nolan"
+      ],
+      "answer": 3,
+      "difficulty": "hard",
+      "topic": "West Ham moments",
+      "club": "west-ham",
+      "verified": true,
+      "explanation": "He was captain for seven years.",
+      "source": "https://en.wikipedia.org/wiki/Mark_Noble"
+    },
+    {
+      "id": "whu-0241",
+      "question": "Which club's academy did Mark Noble join at 11, before West Ham?",
+      "options": [
+        "Millwall",
+        "Arsenal",
+        "Chelsea",
+        "Tottenham Hotspur"
+      ],
+      "answer": 1,
+      "difficulty": "hard",
+      "topic": "West Ham players",
+      "club": "west-ham",
+      "verified": true,
+      "explanation": "He moved from Barking Colts.",
+      "source": "https://en.wikipedia.org/wiki/Mark_Noble"
+    },
+    {
+      "id": "whu-0242",
+      "question": "Which club's academy released Declan Rice at 14 before he joined West Ham?",
+      "options": [
+        "Arsenal",
+        "Tottenham Hotspur",
+        "Chelsea",
+        "Fulham"
+      ],
+      "answer": 2,
+      "difficulty": "easy",
+      "topic": "West Ham players",
+      "club": "west-ham",
+      "verified": true,
+      "explanation": "He joined West Ham's academy in 2013.",
+      "source": "https://en.wikipedia.org/wiki/Declan_Rice"
+    },
+    {
+      "id": "whu-0243",
+      "question": "Which country did Declan Rice play for before switching to England?",
+      "options": [
+        "Northern Ireland",
+        "Republic of Ireland",
+        "Wales",
+        "Scotland"
+      ],
+      "answer": 1,
+      "difficulty": "medium",
+      "topic": "West Ham moments",
+      "club": "west-ham",
+      "verified": true,
+      "explanation": "His Ireland debut was against Turkey in 2018.",
+      "source": "https://en.wikipedia.org/wiki/Declan_Rice"
+    },
+    {
+      "id": "whu-0244",
+      "question": "Declan Rice's first West Ham goal won a game 1-0 against which club?",
+      "options": [
+        "Tottenham Hotspur",
+        "Liverpool",
+        "Arsenal",
+        "Chelsea"
+      ],
+      "answer": 2,
+      "difficulty": "medium",
+      "topic": "West Ham moments",
+      "club": "west-ham",
+      "verified": true,
+      "explanation": "It came in January 2019.",
+      "source": "https://en.wikipedia.org/wiki/Declan_Rice"
+    },
+    {
+      "id": "whu-0245",
+      "question": "How much did Arsenal pay West Ham for Declan Rice in 2023?",
+      "options": [
+        "An initial £120 million",
+        "An initial £85 million",
+        "An initial £75 million",
+        "An initial £100 million"
+      ],
+      "answer": 3,
+      "difficulty": "medium",
+      "topic": "West Ham moments",
+      "club": "west-ham",
+      "verified": true,
+      "explanation": "It could rise by £5 million.",
+      "source": "https://en.wikipedia.org/wiki/Declan_Rice"
+    },
+    {
+      "id": "whu-0246",
+      "question": "How many times did Declan Rice win Hammer of the Year?",
+      "options": [
+        "Two",
+        "Four",
+        "Three",
+        "One"
+      ],
+      "answer": 2,
+      "difficulty": "hard",
+      "topic": "West Ham moments",
+      "club": "west-ham",
+      "verified": true,
+      "explanation": "He won it in 2019-20, 2021-22 and 2022-23.",
+      "source": "https://en.wikipedia.org/wiki/Declan_Rice"
+    },
+    {
+      "id": "whu-0247",
+      "question": "Declan Rice's famous run and finish in April 2023 came against which club?",
+      "options": [
+        "AZ Alkmaar",
+        "Fiorentina",
+        "AEK Larnaca",
+        "Gent"
+      ],
+      "answer": 3,
+      "difficulty": "hard",
+      "topic": "West Ham moments",
+      "club": "west-ham",
+      "verified": true,
+      "explanation": "He carried the ball more than 50 metres.",
+      "source": "https://en.wikipedia.org/wiki/Declan_Rice"
+    },
+    {
+      "id": "whu-0248",
+      "question": "Which non-League club gave Jarrod Bowen his start?",
+      "options": [
+        "Kidderminster Harriers",
+        "Hereford United",
+        "Forest Green Rovers",
+        "Barnet"
+      ],
+      "answer": 1,
+      "difficulty": "medium",
+      "topic": "West Ham moments",
+      "club": "west-ham",
+      "verified": true,
+      "explanation": "He joined Hull after Hereford were expelled from the Conference.",
+      "source": "https://en.wikipedia.org/wiki/Jarrod_Bowen"
+    },
+    {
+      "id": "whu-0249",
+      "question": "Jarrod Bowen scored West Ham's first Premier League hat-trick at the London Stadium, against which club?",
+      "options": [
+        "Burnley",
+        "Brentford",
+        "Fulham",
+        "Wolverhampton Wanderers"
+      ],
+      "answer": 1,
+      "difficulty": "medium",
+      "topic": "West Ham moments",
+      "club": "west-ham",
+      "verified": true,
+      "explanation": "West Ham won 4-2 in February 2024.",
+      "source": "https://en.wikipedia.org/wiki/Jarrod_Bowen"
+    },
+    {
+      "id": "whu-0250",
+      "question": "Who was the last West Ham player before Jarrod Bowen to record ten goals and ten assists in a season?",
+      "options": [
+        "Felipe Anderson",
+        "Manuel Lanzini",
+        "Marko Arnautović",
+        "Dimitri Payet"
+      ],
+      "answer": 3,
+      "difficulty": "hard",
+      "topic": "West Ham moments",
+      "club": "west-ham",
+      "verified": true,
+      "explanation": "Bowen did it in 2021-22.",
+      "source": "https://en.wikipedia.org/wiki/Jarrod_Bowen"
+    },
+    {
+      "id": "whu-0251",
+      "question": "Whose West Ham record for goal involvements did Jarrod Bowen break in January 2026?",
+      "options": [
+        "Mark Noble",
+        "Paolo Di Canio",
+        "Carlton Cole",
+        "Michail Antonio"
+      ],
+      "answer": 3,
+      "difficulty": "hard",
+      "topic": "West Ham moments",
+      "club": "west-ham",
+      "verified": true,
+      "explanation": "Bowen reached 103.",
+      "source": "https://en.wikipedia.org/wiki/Jarrod_Bowen"
+    },
+    {
+      "id": "whu-0252",
+      "question": "Who did Jarrod Bowen succeed as West Ham captain in August 2024?",
+      "options": [
+        "Kurt Zouma",
+        "Tomáš Souček",
+        "Aaron Cresswell",
+        "Declan Rice"
+      ],
+      "answer": 0,
+      "difficulty": "hard",
+      "topic": "West Ham moments",
+      "club": "west-ham",
+      "verified": true,
+      "explanation": "He was Hammer of the Year for 2023-24.",
+      "source": "https://en.wikipedia.org/wiki/Jarrod_Bowen"
+    },
+    {
+      "id": "whu-0253",
+      "question": "Michail Antonio became the first West Ham player to score four in a Premier League game, against which club?",
+      "options": [
+        "Southampton",
+        "Leicester City",
+        "Burnley",
+        "Norwich City"
+      ],
+      "answer": 3,
+      "difficulty": "medium",
+      "topic": "West Ham moments",
+      "club": "west-ham",
+      "verified": true,
+      "explanation": "West Ham won 4-0 in July 2020.",
+      "source": "https://en.wikipedia.org/wiki/Michail_Antonio"
+    },
+    {
+      "id": "whu-0254",
+      "question": "Whose club record for Premier League goals did Michail Antonio pass in August 2021?",
+      "options": [
+        "Carlton Cole",
+        "Paolo Di Canio",
+        "Marko Arnautović",
+        "Frédéric Kanouté"
+      ],
+      "answer": 1,
+      "difficulty": "medium",
+      "topic": "West Ham moments",
+      "club": "west-ham",
+      "verified": true,
+      "explanation": "He scored twice against Leicester.",
+      "source": "https://en.wikipedia.org/wiki/Michail_Antonio"
+    },
+    {
+      "id": "whu-0255",
+      "question": "Michail Antonio's West Ham debut was a 2-1 win at which ground in September 2015?",
+      "options": [
+        "Emirates Stadium",
+        "Etihad Stadium",
+        "Anfield",
+        "Old Trafford"
+      ],
+      "answer": 1,
+      "difficulty": "hard",
+      "topic": "West Ham moments",
+      "club": "west-ham",
+      "verified": true,
+      "explanation": "He replaced Victor Moses.",
+      "source": "https://en.wikipedia.org/wiki/Michail_Antonio"
+    },
+    {
+      "id": "whu-0256",
+      "question": "Which club did Michail Antonio sign for in September 2026?",
+      "options": [
+        "Nottingham Forest",
+        "Reading",
+        "Watford",
+        "Sheffield Wednesday"
+      ],
+      "answer": 2,
+      "difficulty": "hard",
+      "topic": "West Ham players",
+      "club": "west-ham",
+      "verified": true,
+      "explanation": "He left West Ham in 2025.",
+      "source": "https://en.wikipedia.org/wiki/Michail_Antonio"
+    },
+    {
+      "id": "whu-0257",
+      "question": "In which season was Michail Antonio Hammer of the Year?",
+      "options": [
+        "2015-16",
+        "2016-17",
+        "2019-20",
+        "2020-21"
+      ],
+      "answer": 1,
+      "difficulty": "hard",
+      "topic": "West Ham moments",
+      "club": "west-ham",
+      "verified": true,
+      "explanation": "He had joined from Nottingham Forest.",
+      "source": "https://en.wikipedia.org/wiki/Michail_Antonio"
+    },
+    {
+      "id": "whu-0258",
+      "question": "What nationality is Paolo Di Canio?",
+      "options": [
+        "Italian",
+        "Argentine",
+        "Portuguese",
+        "Spanish"
+      ],
+      "answer": 0,
+      "difficulty": "easy",
+      "topic": "West Ham moments",
+      "club": "west-ham",
+      "verified": true,
+      "explanation": "He was born in Rome in 1968.",
+      "source": "https://en.wikipedia.org/wiki/Paolo_Di_Canio"
+    },
+    {
+      "id": "whu-0259",
+      "question": "Which club did West Ham sign Paolo Di Canio from in January 1999?",
+      "options": [
+        "Juventus",
+        "Celtic",
+        "Lazio",
+        "Sheffield Wednesday"
+      ],
+      "answer": 3,
+      "difficulty": "medium",
+      "topic": "West Ham players",
+      "club": "west-ham",
+      "verified": true,
+      "explanation": "Harry Redknapp signed him for £1.5 million.",
+      "source": "https://en.wikipedia.org/wiki/Paolo_Di_Canio"
+    },
+    {
+      "id": "whu-0260",
+      "question": "Paolo Di Canio won which award for stopping play when Everton's goalkeeper was injured?",
+      "options": [
+        "Ballon d'Or",
+        "FIFA Fair Play Award",
+        "PFA Merit Award",
+        "UEFA President's Award"
+      ],
+      "answer": 1,
+      "difficulty": "medium",
+      "topic": "West Ham moments",
+      "club": "west-ham",
+      "verified": true,
+      "explanation": "It happened in December 2000.",
+      "source": "https://en.wikipedia.org/wiki/Paolo_Di_Canio"
+    },
+    {
+      "id": "whu-0261",
+      "question": "Which club did Paolo Di Canio manage from 2011 to 2013?",
+      "options": [
+        "Sheffield Wednesday",
+        "Swindon Town",
+        "Lazio",
+        "Sunderland"
+      ],
+      "answer": 1,
+      "difficulty": "hard",
+      "topic": "West Ham moments",
+      "club": "west-ham",
+      "verified": true,
+      "explanation": "He then went to Sunderland.",
+      "source": "https://en.wikipedia.org/wiki/Paolo_Di_Canio"
+    },
+    {
+      "id": "whu-0262",
+      "question": "Which Scottish club did Paolo Di Canio play for in 1996-97?",
+      "options": [
+        "Rangers",
+        "Hearts",
+        "Aberdeen",
+        "Celtic"
+      ],
+      "answer": 3,
+      "difficulty": "hard",
+      "topic": "West Ham moments",
+      "club": "west-ham",
+      "verified": true,
+      "explanation": "He won the SPFA Player of the Year.",
+      "source": "https://en.wikipedia.org/wiki/Paolo_Di_Canio"
+    },
+    {
       "id": "brighton-0001",
       "question": "What is Brighton's nickname?",
       "options": [

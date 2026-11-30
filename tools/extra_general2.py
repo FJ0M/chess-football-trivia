@@ -408,3 +408,160 @@ Q3 += [
 ("cups",3,"Who was man of the match as Swansea beat Bradford 5-0 in the 2013 League Cup final?","Nathan Dyer",["Michu","Jonathan de Guzmán","Ashley Williams"],"Swansea were the first non-English club to win it.",L13),
 ("cups",3,"Which Premier League club did fourth-tier Bradford beat on penalties on the way to the 2013 League Cup final?","Arsenal",["Chelsea","Wigan Athletic","Aston Villa"],"They also beat Wigan on penalties.",L13),
 ]
+
+# ---------- Managers and players: Wenger, Guardiola, Vardy, Torres ----------
+AW, PG, JV, FT = W+"Ars%C3%A8ne_Wenger", W+"Pep_Guardiola", W+"Jamie_Vardy", W+"Fernando_Torres"
+Q3 += [
+("managers",1,"What nationality is Arsène Wenger?","French",["Swiss","Belgian","German"],"He was born in Strasbourg in 1949.",AW),
+("managers",1,"Which nickname was Arsène Wenger known by?","Le Professeur",["The Special One","Il Mister","The Tinkerman"],"He managed Arsenal from 1996 to 2018.",AW),
+("managers",2,"Which club did Arsène Wenger manage immediately before Arsenal?","Nagoya Grampus Eight",["Monaco","Nancy","Strasbourg"],"He won the Emperor's Cup in Japan.",AW),
+("managers",2,"How many times did Arsène Wenger win the FA Cup, a record for a manager?","Seven",["Five","Six","Eight"],"He managed Arsenal for 22 years.",AW),
+("managers",3,"Which French club did Arsène Wenger lead to the league title in his first season there?","Monaco",["Nancy","Bordeaux","Marseille"],"They finished six points ahead of Bordeaux.",AW),
+("managers",3,"What role has Arsène Wenger held at FIFA since November 2019?","Chief of Global Football Development",["Head of Refereeing","Technical Director","Vice-President"],"He left Arsenal in 2018.",AW),
+("managers",1,"Which club did Pep Guardiola captain as a player?","Barcelona",["Roma","Brescia","Real Madrid"],"He was captain from 1997 to 2001.",PG),
+("managers",2,"Pep Guardiola won the Bundesliga in each of his three seasons with which club?","Bayern Munich",["Borussia Dortmund","Bayer Leverkusen","RB Leipzig"],"He was there from 2013 to 2016.",PG),
+("managers",2,"How old was Pep Guardiola when he won the 2009 Champions League, the youngest manager to do so?","37",["35","39","41"],"Barcelona won the cup, league and Champions League that season.",PG),
+("managers",3,"How many Premier League titles did Pep Guardiola win at Manchester City?","Six",["Four","Five","Seven"],"He won 20 major trophies in ten years at the club.",PG),
+("managers",3,"Which of these clubs did Pep Guardiola play for after leaving Barcelona?","Roma",["Juventus","Lazio","Valencia"],"He also played for Brescia, Al-Ahli and Dorados.",PG),
+("players",1,"Which club signed Jamie Vardy from Fleetwood Town in 2012?","Leicester City",["Sheffield Wednesday","Sheffield United","Burnley"],"The reported £1 million fee was a non-League record.",JV),
+("players",2,"Which club released Jamie Vardy at the age of 16?","Sheffield Wednesday",["Sheffield United","Leeds United","Rotherham United"],"He later played non-League football.",JV),
+("players",2,"How old was Jamie Vardy when he won the 2019-20 Golden Boot, the oldest winner?","33",["31","32","35"],"He scored 23 goals.",JV),
+("players",3,"Which non-League club did Jamie Vardy play for from 2006 to 2010?","Stocksbridge Park Steels",["FC Halifax Town","Fleetwood Town","Kidderminster Harriers"],"Halifax then signed him for £15,000.",JV),
+("players",3,"Jamie Vardy scored England's equaliser against which country at Euro 2016?","Wales",["Russia","Slovakia","Iceland"],"He won 26 England caps.",JV),
+("players",1,"Which nickname was Fernando Torres known by?","El Niño",["El Pistolero","El Mago","El Tren"],"It means 'The Kid'.",FT),
+("transfers",1,"Which club signed Fernando Torres from Liverpool in January 2011 for a British record £50 million?","Chelsea",["Real Madrid","Manchester City","Barcelona"],"He won the Champions League there in 2012.",FT),
+("players",2,"Fernando Torres won the Golden Boot at which tournament?","Euro 2012",["Euro 2008","2010 World Cup","2014 World Cup"],"Spain won it.",FT),
+("players",3,"Which Japanese club did Fernando Torres finish his career at?","Sagan Tosu",["Vissel Kobe","Nagoya Grampus","Urawa Red Diamonds"],"He retired after the 2019 season.",FT),
+]
+
+# ---------- Players: Agüero, Van Dijk, Čech, Vieira ----------
+SA, VD, PC, PV = W+"Sergio_Ag%C3%BCero", W+"Virgil_van_Dijk", W+"Petr_%C4%8Cech", W+"Patrick_Vieira"
+Q3 += [
+("players",1,"What nationality is Sergio Agüero?","Argentine",["Uruguayan","Spanish","Chilean"],"He was born in Buenos Aires in 1988.",SA),
+("records",2,"Who holds the record for most Premier League hat-tricks, with 12?","Sergio Agüero",["Alan Shearer","Harry Kane","Robbie Fowler"],"He scored 184 Premier League goals.",SA),
+("players",2,"Which club did Sergio Agüero join on a free transfer in 2021, the year he retired?","Barcelona",["Independiente","Atlético Madrid","Inter Miami"],"Heart problems ended his career at 33.",SA),
+("players",3,"What shirt number did Sergio Agüero wear in his first season at Manchester City?","16",["10","9","19"],"City won the title that season.",SA),
+("players",3,"Which Argentine club gave Sergio Agüero his debut at 15?","Independiente",["River Plate","Boca Juniors","Racing Club"],"He was the youngest player in Argentine Primera División history.",SA),
+("players",1,"What nationality is Virgil van Dijk?","Dutch",["Belgian","German","Danish"],"He was born in Breda in 1991.",VD),
+("players",2,"Virgil van Dijk scored the winner on his Liverpool debut against which club?","Everton",["Manchester United","Manchester City","Burnley"],"It was an FA Cup tie in January 2018.",VD),
+("players",2,"Which Scottish club did Virgil van Dijk play for before Southampton?","Celtic",["Rangers","Aberdeen","Hearts"],"He won the Scottish Premiership there.",VD),
+("cups",2,"Virgil van Dijk headed the only goal of the 2024 League Cup final against which club?","Chelsea",["Arsenal","Manchester City","Newcastle United"],"It was his first trophy as Liverpool captain.",VD),
+("players",3,"Virgil van Dijk is the only defender to win which award, in 2019?","UEFA Men's Player of the Year",["Ballon d'Or","FIFA World Player of the Year","Golden Foot"],"He was runner-up for the 2019 Ballon d'Or.",VD),
+("players",1,"Which country did Petr Čech play for?","Czech Republic",["Slovakia","Poland","Croatia"],"He won a national record 124 caps.",PC),
+("players",2,"What did Petr Čech wear on his head after fracturing his skull in 2006?","A rugby-style headguard",["A face mask","A cap","A bandana"],"He collided with Reading's Stephen Hunt.",PC),
+("records",2,"How many clean sheets did Petr Čech keep in 2004-05, a Golden Glove record?","24",["20","21","26"],"He won it in his first Chelsea season.",PC),
+("transfers",2,"Which club did Petr Čech join from Chelsea in 2015?","Arsenal",["Tottenham Hotspur","Real Madrid","Sparta Prague"],"He won the Golden Glove with both clubs.",PC),
+("players",3,"Which sport did Petr Čech take up as a goaltender after football?","Ice hockey",["Handball","Water polo","Lacrosse"],"He kept a Premier League record 202 clean sheets.",PC),
+("players",2,"In which country was Patrick Vieira born?","Senegal",["France","Mali","Ivory Coast"],"He was born in Dakar but played for France.",PV),
+("transfers",2,"Which club did Arsenal sign Patrick Vieira from in 1996?","AC Milan",["Cannes","Juventus","Monaco"],"He played only five first-team games for Milan.",PV),
+("cups",2,"Patrick Vieira's last kick for Arsenal won which trophy?","The 2005 FA Cup",["The 2004 Premier League","The 2003 FA Cup","The 2005 Community Shield"],"It was the winning penalty in the shoot-out against Manchester United.",PV),
+("transfers",3,"Which club did Patrick Vieira join from Arsenal in 2005?","Juventus",["Inter Milan","Real Madrid","Manchester City"],"He later won three Serie A titles with Inter.",PV),
+("players",3,"Which club did Patrick Vieira finish his playing career at, in 2011?","Manchester City",["Inter Milan","New York City FC","Nice"],"He came on in their 2011 FA Cup final win.",PV),
+]
+
+# ---------- Players: Henry, Shearer, Rooney, Lampard ----------
+TH, AS, WR, FL = W+"Thierry_Henry", W+"Alan_Shearer", W+"Wayne_Rooney", W+"Frank_Lampard"
+Q3 += [
+("players",1,"Who is Arsenal's all-time leading scorer, with 228 goals?","Thierry Henry",["Ian Wright","Robin van Persie","Dennis Bergkamp"],"175 of them came in the Premier League.",TH),
+("players",2,"What shirt number did Thierry Henry wear at Arsenal?","14",["9","10","12"],"He wore 12 on his 2012 loan return.",TH),
+("players",2,"Which American club did Thierry Henry join in 2010?","New York Red Bulls",["LA Galaxy","Seattle Sounders","Toronto FC"],"He had left Barcelona.",TH),
+("players",3,"Which French club gave Thierry Henry his professional debut in 1994?","Monaco",["Paris Saint-Germain","Lyon","Marseille"],"He won Ligue 1 with them in 1996-97.",TH),
+("players",1,"Who is the Premier League's all-time record goalscorer, with 260 goals?","Alan Shearer",["Wayne Rooney","Harry Kane","Andy Cole"],"He played for Blackburn and Newcastle.",AS),
+("transfers",1,"Which club signed Alan Shearer from Blackburn for a world-record £15 million in 1996?","Newcastle United",["Manchester United","Liverpool","Arsenal"],"He was born in Newcastle.",AS),
+("titles",2,"Alan Shearer won the Premier League with which club?","Blackburn Rovers",["Newcastle United","Southampton","Manchester United"],"They won it in 1994-95.",AS),
+("players",2,"Which Blackburn strike partner formed the 'SAS' with Alan Shearer?","Chris Sutton",["Mike Newell","Kevin Gallacher","Stuart Ripley"],"Blackburn won the 1994-95 title.",AS),
+("players",3,"Whose 49-year-old Newcastle scoring record did Alan Shearer break in 2006?","Jackie Milburn",["Malcolm Macdonald","Peter Beardsley","Hughie Gallacher"],"He finished on 206 goals for the club.",AS),
+("players",3,"Alan Shearer scored a hat-trick on his full Southampton debut, aged 17, against which club?","Arsenal",["Chelsea","Liverpool","Everton"],"Southampton won 4-2.",AS),
+("players",1,"Who is Manchester United's all-time top scorer, with 253 goals?","Wayne Rooney",["Bobby Charlton","Ryan Giggs","Cristiano Ronaldo"],"He won five Premier League titles with the club.",WR),
+("goals",2,"Wayne Rooney's first Premier League goal, a last-minute winner in 2002, came against which club?","Arsenal",["Tottenham Hotspur","Leeds United","Liverpool"],"It made him the youngest Premier League scorer at the time.",WR),
+("goals",2,"Wayne Rooney's famous bicycle kick in February 2011 came against which club?","Manchester City",["Liverpool","Arsenal","Chelsea"],"It won BBC Goal of the Season.",WR),
+("players",2,"Wayne Rooney scored a hat-trick on his Manchester United debut against which club?","Fenerbahçe",["Galatasaray","Porto","Celtic"],"United won the Champions League game 6-2.",WR),
+("players",3,"Which club was Wayne Rooney playing for when he retired in January 2021?","Derby County",["Everton","D.C. United","Birmingham City"],"He became Derby's manager.",WR),
+("records",3,"Who is the only player with both 200 Premier League goals and 100 assists?","Wayne Rooney",["Alan Shearer","Frank Lampard","Harry Kane"],"He played for Everton and Manchester United.",WR),
+("players",1,"Who is Chelsea's all-time leading goalscorer, with 211 goals?","Frank Lampard",["Didier Drogba","Kerry Dixon","Bobby Tambling"],"He joined from West Ham in 2001.",FL),
+("west-ham",1,"Frank Lampard's father also played for which club?","West Ham United",["Chelsea","Tottenham Hotspur","Millwall"],"Frank Lampard Sr. was assistant coach when his son joined.",FL),
+("transfers",2,"How much did Chelsea pay West Ham for Frank Lampard in 2001?","£11 million",["£6 million","£15 million","£18 million"],"He made his Chelsea debut against Newcastle.",FL),
+("cups",2,"Frank Lampard scored the winner in the 2010 FA Cup final against which club?","Portsmouth",["Everton","Manchester United","Aston Villa"],"Chelsea won 1-0 to complete the double.",FL),
+("records",2,"Who holds the record for most Premier League goals by a midfielder, with 177?","Frank Lampard",["Steven Gerrard","Paul Scholes","Kevin De Bruyne"],"He also has 102 Premier League assists.",FL),
+("west-ham",3,"Which club did Frank Lampard spend a loan spell at in 1995 while at West Ham?","Swansea City",["Cardiff City","Bournemouth","Brentford"],"He made his West Ham debut in January 1996.",FL),
+("managers",3,"Frank Lampard won the 2025-26 Championship as manager of which club?","Coventry City",["Derby County","Leeds United","Sunderland"],"He took the job in 2024.",FL),
+]
+
+# ---------- Players: Salah, De Bruyne, Kane, Haaland ----------
+MS, KD, HK, EH = W+"Mohamed_Salah", W+"Kevin_De_Bruyne", W+"Harry_Kane", W+"Erling_Haaland"
+Q3 += [
+("players",1,"Which nickname is Mohamed Salah known by?","The Egyptian King",["The Pharaoh","The Prince of Cairo","Mo Magic"],"He joined Liverpool in 2017.",MS),
+("players",2,"Which Premier League club did Mohamed Salah play for before Liverpool?","Chelsea",["Tottenham Hotspur","West Ham United","Arsenal"],"He was the first Egyptian to sign for them, in 2014.",MS),
+("players",2,"Which Swiss club did Mohamed Salah join in 2012?","Basel",["Young Boys","Grasshoppers","Zürich"],"He won the Swiss Super League there.",MS),
+("players",3,"What shirt number did Mohamed Salah wear at Fiorentina, in honour of the Port Said riot victims?","74",["17","11","19"],"He later wore 11 at Roma.",MS),
+("players",3,"Which Real Madrid defender's challenge injured Mohamed Salah in the 2018 Champions League final?","Sergio Ramos",["Raphaël Varane","Marcelo","Dani Carvajal"],"Liverpool lost 3-1.",MS),
+("players",1,"What nationality is Kevin De Bruyne?","Belgian",["Dutch","German","Danish"],"He was born in Drongen in 1991.",KD),
+("transfers",2,"Which German club did Manchester City sign Kevin De Bruyne from in 2015?","VfL Wolfsburg",["Bayer Leverkusen","Borussia Dortmund","Werder Bremen"],"The fee was a club record.",KD),
+("players",2,"Which Premier League club did Kevin De Bruyne sign for in 2012, before Manchester City?","Chelsea",["Tottenham Hotspur","Liverpool","Everton"],"He stayed at Genk on loan for the rest of that season.",KD),
+("records",2,"In 2019-20 Kevin De Bruyne's 20 assists equalled whose Premier League season record?","Thierry Henry",["Cesc Fàbregas","Frank Lampard","Ryan Giggs"],"He was Player of the Season.",KD),
+("players",3,"Which Italian club did Kevin De Bruyne join on a free transfer in 2025?","Napoli",["Inter Milan","Juventus","AC Milan"],"He had spent ten years at Manchester City.",KD),
+("players",3,"Kevin De Bruyne set a Bundesliga record in 2014-15 with how many assists?","21",["16","18","24"],"He played for Wolfsburg.",KD),
+("players",1,"Which club did Harry Kane join in 2023 for a Bundesliga-record fee?","Bayern Munich",["Real Madrid","Manchester United","Borussia Dortmund"],"He left Tottenham as their all-time top scorer.",HK),
+("players",2,"Which club's academy released Harry Kane as a boy?","Arsenal",["West Ham United","Chelsea","Watford"],"He went on to star for Tottenham.",HK),
+("players",2,"Which of these clubs did Harry Kane NOT go on loan to?","Brentford",["Leyton Orient","Millwall","Leicester City"],"His first loan was at Leyton Orient in 2011.",HK),
+("players",3,"Who was Harry Kane's childhood idol?","Teddy Sheringham",["Alan Shearer","Jermain Defoe","Michael Owen"],"Both played for Tottenham.",HK),
+("players",1,"What nationality is Erling Haaland?","Norwegian",["Danish","Swedish","English"],"He was born in Leeds while his father played there.",EH),
+("players",2,"Erling Haaland's father played for which English club when Erling was born?","Leeds United",["Manchester City","Nottingham Forest","Leicester City"],"He was born in Leeds in 2000.",EH),
+("players",2,"Erling Haaland scored twice on his Premier League debut, away at which club?","West Ham United",["Bournemouth","Newcastle United","Crystal Palace"],"City won 2-0 in August 2022.",EH),
+("players",3,"Which Austrian club did Erling Haaland play for before Dortmund?","Red Bull Salzburg",["Rapid Vienna","Austria Vienna","Sturm Graz"],"He scored a first-half hat-trick on his Champions League debut.",EH),
+("records",3,"How many goals in all competitions did Erling Haaland score in 2022-23, a Premier League player record?","52",["44","48","56"],"36 came in the league.",EH),
+]
+
+# ---------- Players: Gerrard, Drogba, Ronaldo, Giggs ----------
+SG, DD, CR, RG = W+"Steven_Gerrard", W+"Didier_Drogba", W+"Cristiano_Ronaldo", W+"Ryan_Giggs"
+Q3 += [
+("players",1,"Which major trophy did Steven Gerrard never win with Liverpool?","Premier League",["Champions League","FA Cup","League Cup"],"He won nine trophies at the club.",SG),
+("players",2,"Who did Steven Gerrard replace as Liverpool captain in October 2003?","Sami Hyypiä",["Jamie Carragher","Robbie Fowler","Michael Owen"],"He captained Liverpool until 2015.",SG),
+("players",2,"Which American club did Steven Gerrard join after leaving Liverpool in 2015?","LA Galaxy",["New York Red Bulls","Chicago Fire","Orlando City"],"He played there until 2016.",SG),
+("managers",2,"Steven Gerrard won a league title as manager of which club?","Rangers",["Aston Villa","Celtic","Al-Ettifaq"],"They went unbeaten in the league.",SG),
+("players",3,"How many England caps did Steven Gerrard win?","114",["98","106","125"],"He captained England 38 times.",SG),
+("players",1,"Which country did Didier Drogba captain?","Ivory Coast",["Ghana","Cameroon","Senegal"],"He is their all-time top scorer.",DD),
+("records",2,"Who became the first African player to score 100 Premier League goals, in 2012?","Didier Drogba",["Yaya Touré","Emmanuel Adebayor","Sadio Mané"],"He won two Golden Boots with Chelsea.",DD),
+("records",3,"Didier Drogba was the first player to score in how many FA Cup finals?","Four",["Three","Five","Six"],"His fourth came in 2012.",DD),
+("players",3,"Which club did Didier Drogba play for and part-own in 2017?","Phoenix Rising",["Montreal Impact","Galatasaray","Shanghai Shenhua"],"He retired in 2018 aged 40.",DD),
+("players",1,"Which shirt number was Cristiano Ronaldo given at Manchester United?","7",["9","10","28"],"He asked for 28, his Sporting number.",CR),
+("players",2,"In which year did Cristiano Ronaldo win his first Ballon d'Or, at Manchester United?","2008",["2006","2007","2009"],"He was the first United winner since George Best.",CR),
+("cups",2,"Cristiano Ronaldo opened the scoring in the 2004 FA Cup final against which club?","Millwall",["Arsenal","Southampton","Chelsea"],"United won 3-0.",CR),
+("players",3,"Cristiano Ronaldo made his Manchester United debut as a substitute against which club?","Bolton Wanderers",["Portsmouth","Newcastle United","Leicester City"],"United won 4-0 in August 2003.",CR),
+("players",1,"Which country did Ryan Giggs play for?","Wales",["England","Scotland","Republic of Ireland"],"He won 64 caps and later managed them.",RG),
+("players",2,"Which club was Ryan Giggs at before joining Manchester United at 14?","Manchester City",["Cardiff City","Swansea City","Everton"],"He signed for United on his 14th birthday.",RG),
+("players",2,"Ryan Giggs scored a famous solo goal in the 1999 FA Cup semi-final replay against which club?","Arsenal",["Chelsea","Newcastle United","Tottenham Hotspur"],"He celebrated by whipping off his shirt.",RG),
+("players",3,"How many competitive appearances did Ryan Giggs make for Manchester United, a club record?","963",["758","842","1,012"],"He played for them from 1990 to 2014.",RG),
+]
+
+# ---------- West Ham players: Noble, Rice, Bowen, Antonio, Di Canio ----------
+MN, DR, JB, MA, PD = W+"Mark_Noble", W+"Declan_Rice", W+"Jarrod_Bowen", W+"Michail_Antonio", W+"Paolo_Di_Canio"
+Q3 += [
+("west-ham",1,"In which part of London was Mark Noble born?","Canning Town",["Stratford","Barking","Romford"],"He joined West Ham's youth set-up in 2000.",MN),
+("west-ham",2,"How many appearances did Mark Noble make for West Ham?","550",["412","488","617"],"414 of them were in the Premier League.",MN),
+("west-ham",2,"What title did West Ham fans vote Mark Noble for the 2010s?","Hammer of the Decade",["Hammer of the Century","Mr West Ham","Iron of the Era"],"He also won Hammer of the Year twice.",MN),
+("west-ham",3,"Which club did Mark Noble score his first professional goal for, on loan?","Ipswich Town",["Hull City","Southend United","Norwich City"],"He also had a loan spell at Hull in 2006.",MN),
+("west-ham",3,"Whose departure in 2015 led to Mark Noble being named West Ham club captain?","Kevin Nolan",["Matthew Upson","Scott Parker","Carlton Cole"],"He was captain for seven years.",MN),
+("west-ham",3,"Which club's academy did Mark Noble join at 11, before West Ham?","Arsenal",["Tottenham Hotspur","Chelsea","Millwall"],"He moved from Barking Colts.",MN),
+("west-ham",1,"Which club's academy released Declan Rice at 14 before he joined West Ham?","Chelsea",["Arsenal","Fulham","Tottenham Hotspur"],"He joined West Ham's academy in 2013.",DR),
+("west-ham",2,"Which country did Declan Rice play for before switching to England?","Republic of Ireland",["Scotland","Wales","Northern Ireland"],"His Ireland debut was against Turkey in 2018.",DR),
+("west-ham",2,"Declan Rice's first West Ham goal won a game 1-0 against which club?","Arsenal",["Tottenham Hotspur","Chelsea","Liverpool"],"It came in January 2019.",DR),
+("west-ham",2,"How much did Arsenal pay West Ham for Declan Rice in 2023?","An initial £100 million",["An initial £75 million","An initial £85 million","An initial £120 million"],"It could rise by £5 million.",DR),
+("west-ham",3,"How many times did Declan Rice win Hammer of the Year?","Three",["Two","Four","One"],"He won it in 2019-20, 2021-22 and 2022-23.",DR),
+("west-ham",3,"Declan Rice's famous run and finish in April 2023 came against which club?","Gent",["AZ Alkmaar","Fiorentina","AEK Larnaca"],"He carried the ball more than 50 metres.",DR),
+("west-ham",2,"Which non-League club gave Jarrod Bowen his start?","Hereford United",["Kidderminster Harriers","Forest Green Rovers","Barnet"],"He joined Hull after Hereford were expelled from the Conference.",JB),
+("west-ham",2,"Jarrod Bowen scored West Ham's first Premier League hat-trick at the London Stadium, against which club?","Brentford",["Fulham","Burnley","Wolverhampton Wanderers"],"West Ham won 4-2 in February 2024.",JB),
+("west-ham",3,"Who was the last West Ham player before Jarrod Bowen to record ten goals and ten assists in a season?","Dimitri Payet",["Manuel Lanzini","Marko Arnautović","Felipe Anderson"],"Bowen did it in 2021-22.",JB),
+("west-ham",3,"Whose West Ham record for goal involvements did Jarrod Bowen break in January 2026?","Michail Antonio",["Mark Noble","Paolo Di Canio","Carlton Cole"],"Bowen reached 103.",JB),
+("west-ham",3,"Who did Jarrod Bowen succeed as West Ham captain in August 2024?","Kurt Zouma",["Declan Rice","Aaron Cresswell","Tomáš Souček"],"He was Hammer of the Year for 2023-24.",JB),
+("west-ham",2,"Michail Antonio became the first West Ham player to score four in a Premier League game, against which club?","Norwich City",["Southampton","Leicester City","Burnley"],"West Ham won 4-0 in July 2020.",MA),
+("west-ham",2,"Whose club record for Premier League goals did Michail Antonio pass in August 2021?","Paolo Di Canio",["Carlton Cole","Frédéric Kanouté","Marko Arnautović"],"He scored twice against Leicester.",MA),
+("west-ham",3,"Michail Antonio's West Ham debut was a 2-1 win at which ground in September 2015?","Etihad Stadium",["Anfield","Old Trafford","Emirates Stadium"],"He replaced Victor Moses.",MA),
+("west-ham",3,"Which club did Michail Antonio sign for in September 2026?","Watford",["Nottingham Forest","Reading","Sheffield Wednesday"],"He left West Ham in 2025.",MA),
+("west-ham",3,"In which season was Michail Antonio Hammer of the Year?","2016-17",["2015-16","2019-20","2020-21"],"He had joined from Nottingham Forest.",MA),
+("west-ham",1,"What nationality is Paolo Di Canio?","Italian",["Spanish","Argentine","Portuguese"],"He was born in Rome in 1968.",PD),
+("west-ham",2,"Which club did West Ham sign Paolo Di Canio from in January 1999?","Sheffield Wednesday",["Celtic","Lazio","Juventus"],"Harry Redknapp signed him for £1.5 million.",PD),
+("west-ham",2,"Paolo Di Canio won which award for stopping play when Everton's goalkeeper was injured?","FIFA Fair Play Award",["Ballon d'Or","PFA Merit Award","UEFA President's Award"],"It happened in December 2000.",PD),
+("west-ham",3,"Which club did Paolo Di Canio manage from 2011 to 2013?","Swindon Town",["Sunderland","Lazio","Sheffield Wednesday"],"He then went to Sunderland.",PD),
+("west-ham",3,"Which Scottish club did Paolo Di Canio play for in 1996-97?","Celtic",["Rangers","Hearts","Aberdeen"],"He won the SPFA Player of the Year.",PD),
+]
