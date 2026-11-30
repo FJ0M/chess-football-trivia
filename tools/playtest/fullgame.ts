@@ -17,6 +17,7 @@ import { makeFen, parseFen } from "chessops/fen";
 import type { Color, Square } from "chessops/types";
 import { opposite, parseSquare, parseUci, squareRank } from "chessops/util";
 import { createBotWith, type Bot } from "../../src/bots/bot";
+import { choosePowerUp } from "./powerUps";
 import type { UciEngine } from "../../src/bots/engine";
 import { legalMoves, moveFeatures, normaliseUci } from "../../src/bots/movePicker";
 import { BOT_PROFILES } from "../../src/bots/profiles";
@@ -87,7 +88,7 @@ async function makeFullPlayer(name: string, seed: number): Promise<FullPlayer> {
     club: "test-club",
     trivia,
   };
-  const bot = createBotWith(id, engine, mulberry32(seed), profile);
+  const bot = createBotWith(id, engine, mulberry32(seed), profile, choosePowerUp);
   return { name, bot, sf, engine, club: "test-club" };
 }
 
