@@ -28682,32 +28682,15 @@
       "source": "https://en.wikipedia.org/wiki/Cristiano_Ronaldo"
     },
     {
-      "id": "pla-0188",
-      "question": "In which year did Cristiano Ronaldo win his first Ballon d'Or, at Manchester United?",
-      "options": [
-        "2009",
-        "2006",
-        "2008",
-        "2007"
-      ],
-      "answer": 2,
-      "difficulty": "medium",
-      "topic": "Legends",
-      "club": null,
-      "verified": true,
-      "explanation": "He was the first United winner since George Best.",
-      "source": "https://en.wikipedia.org/wiki/Cristiano_Ronaldo"
-    },
-    {
       "id": "cup-0100",
       "question": "Cristiano Ronaldo opened the scoring in the 2004 FA Cup final against which club?",
       "options": [
-        "Millwall",
-        "Southampton",
         "Chelsea",
-        "Arsenal"
+        "Arsenal",
+        "Millwall",
+        "Southampton"
       ],
-      "answer": 0,
+      "answer": 2,
       "difficulty": "medium",
       "topic": "Cups & Europe",
       "club": null,
@@ -28716,15 +28699,15 @@
       "source": "https://en.wikipedia.org/wiki/Cristiano_Ronaldo"
     },
     {
-      "id": "pla-0189",
+      "id": "pla-0188",
       "question": "Cristiano Ronaldo made his Manchester United debut as a substitute against which club?",
       "options": [
-        "Portsmouth",
         "Bolton Wanderers",
         "Newcastle United",
-        "Leicester City"
+        "Leicester City",
+        "Portsmouth"
       ],
-      "answer": 1,
+      "answer": 0,
       "difficulty": "hard",
       "topic": "Legends",
       "club": null,
@@ -28733,15 +28716,15 @@
       "source": "https://en.wikipedia.org/wiki/Cristiano_Ronaldo"
     },
     {
-      "id": "pla-0190",
+      "id": "pla-0189",
       "question": "Which country did Ryan Giggs play for?",
       "options": [
         "England",
-        "Scotland",
         "Wales",
+        "Scotland",
         "Republic of Ireland"
       ],
-      "answer": 2,
+      "answer": 1,
       "difficulty": "easy",
       "topic": "Legends",
       "club": null,
@@ -28750,15 +28733,15 @@
       "source": "https://en.wikipedia.org/wiki/Ryan_Giggs"
     },
     {
-      "id": "pla-0191",
+      "id": "pla-0190",
       "question": "Which club was Ryan Giggs at before joining Manchester United at 14?",
       "options": [
         "Cardiff City",
-        "Everton",
         "Swansea City",
-        "Manchester City"
+        "Manchester City",
+        "Everton"
       ],
-      "answer": 3,
+      "answer": 2,
       "difficulty": "medium",
       "topic": "Legends",
       "club": null,
@@ -28767,12 +28750,12 @@
       "source": "https://en.wikipedia.org/wiki/Ryan_Giggs"
     },
     {
-      "id": "pla-0192",
+      "id": "pla-0191",
       "question": "Ryan Giggs scored a famous solo goal in the 1999 FA Cup semi-final replay against which club?",
       "options": [
+        "Chelsea",
         "Tottenham Hotspur",
         "Newcastle United",
-        "Chelsea",
         "Arsenal"
       ],
       "answer": 3,
@@ -28784,15 +28767,15 @@
       "source": "https://en.wikipedia.org/wiki/Ryan_Giggs"
     },
     {
-      "id": "pla-0193",
+      "id": "pla-0192",
       "question": "How many competitive appearances did Ryan Giggs make for Manchester United, a club record?",
       "options": [
-        "842",
         "1,012",
-        "963",
-        "758"
+        "842",
+        "758",
+        "963"
       ],
-      "answer": 2,
+      "answer": 3,
       "difficulty": "hard",
       "topic": "Legends",
       "club": null,
@@ -28804,12 +28787,12 @@
       "id": "whu-0236",
       "question": "In which part of London was Mark Noble born?",
       "options": [
-        "Stratford",
         "Barking",
         "Romford",
-        "Canning Town"
+        "Canning Town",
+        "Stratford"
       ],
-      "answer": 3,
+      "answer": 2,
       "difficulty": "easy",
       "topic": "West Ham moments",
       "club": "west-ham",
@@ -28821,12 +28804,12 @@
       "id": "whu-0237",
       "question": "How many appearances did Mark Noble make for West Ham?",
       "options": [
-        "550",
         "412",
         "488",
-        "617"
+        "617",
+        "550"
       ],
-      "answer": 0,
+      "answer": 3,
       "difficulty": "medium",
       "topic": "West Ham moments",
       "club": "west-ham",
@@ -28838,12 +28821,12 @@
       "id": "whu-0238",
       "question": "What title did West Ham fans vote Mark Noble for the 2010s?",
       "options": [
-        "Mr West Ham",
         "Hammer of the Decade",
         "Hammer of the Century",
+        "Mr West Ham",
         "Iron of the Era"
       ],
-      "answer": 1,
+      "answer": 0,
       "difficulty": "medium",
       "topic": "West Ham moments",
       "club": "west-ham",
@@ -28855,9 +28838,9 @@
       "id": "whu-0239",
       "question": "Which club did Mark Noble score his first professional goal for, on loan?",
       "options": [
-        "Hull City",
-        "Ipswich Town",
         "Southend United",
+        "Ipswich Town",
+        "Hull City",
         "Norwich City"
       ],
       "answer": 1,
@@ -28873,11 +28856,11 @@
       "question": "Whose departure in 2015 led to Mark Noble being named West Ham club captain?",
       "options": [
         "Matthew Upson",
+        "Kevin Nolan",
         "Scott Parker",
-        "Carlton Cole",
-        "Kevin Nolan"
+        "Carlton Cole"
       ],
-      "answer": 3,
+      "answer": 1,
       "difficulty": "hard",
       "topic": "West Ham moments",
       "club": "west-ham",
@@ -28889,12 +28872,12 @@
       "id": "whu-0241",
       "question": "Which club's academy did Mark Noble join at 11, before West Ham?",
       "options": [
-        "Millwall",
-        "Arsenal",
+        "Tottenham Hotspur",
         "Chelsea",
-        "Tottenham Hotspur"
+        "Millwall",
+        "Arsenal"
       ],
-      "answer": 1,
+      "answer": 3,
       "difficulty": "hard",
       "topic": "West Ham players",
       "club": "west-ham",
@@ -28906,12 +28889,12 @@
       "id": "whu-0242",
       "question": "Which club's academy released Declan Rice at 14 before he joined West Ham?",
       "options": [
-        "Arsenal",
         "Tottenham Hotspur",
         "Chelsea",
-        "Fulham"
+        "Fulham",
+        "Arsenal"
       ],
-      "answer": 2,
+      "answer": 1,
       "difficulty": "easy",
       "topic": "West Ham players",
       "club": "west-ham",
@@ -28923,12 +28906,12 @@
       "id": "whu-0243",
       "question": "Which country did Declan Rice play for before switching to England?",
       "options": [
+        "Scotland",
         "Northern Ireland",
         "Republic of Ireland",
-        "Wales",
-        "Scotland"
+        "Wales"
       ],
-      "answer": 1,
+      "answer": 2,
       "difficulty": "medium",
       "topic": "West Ham moments",
       "club": "west-ham",
@@ -28940,12 +28923,12 @@
       "id": "whu-0244",
       "question": "Declan Rice's first West Ham goal won a game 1-0 against which club?",
       "options": [
-        "Tottenham Hotspur",
         "Liverpool",
         "Arsenal",
-        "Chelsea"
+        "Chelsea",
+        "Tottenham Hotspur"
       ],
-      "answer": 2,
+      "answer": 1,
       "difficulty": "medium",
       "topic": "West Ham moments",
       "club": "west-ham",
@@ -28957,12 +28940,12 @@
       "id": "whu-0245",
       "question": "How much did Arsenal pay West Ham for Declan Rice in 2023?",
       "options": [
-        "An initial £120 million",
-        "An initial £85 million",
         "An initial £75 million",
-        "An initial £100 million"
+        "An initial £120 million",
+        "An initial £100 million",
+        "An initial £85 million"
       ],
-      "answer": 3,
+      "answer": 2,
       "difficulty": "medium",
       "topic": "West Ham moments",
       "club": "west-ham",
@@ -28974,12 +28957,12 @@
       "id": "whu-0246",
       "question": "How many times did Declan Rice win Hammer of the Year?",
       "options": [
-        "Two",
+        "One",
         "Four",
-        "Three",
-        "One"
+        "Two",
+        "Three"
       ],
-      "answer": 2,
+      "answer": 3,
       "difficulty": "hard",
       "topic": "West Ham moments",
       "club": "west-ham",
@@ -28993,10 +28976,10 @@
       "options": [
         "AZ Alkmaar",
         "Fiorentina",
-        "AEK Larnaca",
-        "Gent"
+        "Gent",
+        "AEK Larnaca"
       ],
-      "answer": 3,
+      "answer": 2,
       "difficulty": "hard",
       "topic": "West Ham moments",
       "club": "west-ham",
@@ -29009,11 +28992,11 @@
       "question": "Which non-League club gave Jarrod Bowen his start?",
       "options": [
         "Kidderminster Harriers",
-        "Hereford United",
         "Forest Green Rovers",
-        "Barnet"
+        "Barnet",
+        "Hereford United"
       ],
-      "answer": 1,
+      "answer": 3,
       "difficulty": "medium",
       "topic": "West Ham moments",
       "club": "west-ham",
@@ -29025,9 +29008,9 @@
       "id": "whu-0249",
       "question": "Jarrod Bowen scored West Ham's first Premier League hat-trick at the London Stadium, against which club?",
       "options": [
-        "Burnley",
-        "Brentford",
         "Fulham",
+        "Brentford",
+        "Burnley",
         "Wolverhampton Wanderers"
       ],
       "answer": 1,
@@ -29042,12 +29025,12 @@
       "id": "whu-0250",
       "question": "Who was the last West Ham player before Jarrod Bowen to record ten goals and ten assists in a season?",
       "options": [
-        "Felipe Anderson",
-        "Manuel Lanzini",
         "Marko Arnautović",
-        "Dimitri Payet"
+        "Dimitri Payet",
+        "Manuel Lanzini",
+        "Felipe Anderson"
       ],
-      "answer": 3,
+      "answer": 1,
       "difficulty": "hard",
       "topic": "West Ham moments",
       "club": "west-ham",
@@ -29059,9 +29042,9 @@
       "id": "whu-0251",
       "question": "Whose West Ham record for goal involvements did Jarrod Bowen break in January 2026?",
       "options": [
+        "Carlton Cole",
         "Mark Noble",
         "Paolo Di Canio",
-        "Carlton Cole",
         "Michail Antonio"
       ],
       "answer": 3,
@@ -29076,12 +29059,12 @@
       "id": "whu-0252",
       "question": "Who did Jarrod Bowen succeed as West Ham captain in August 2024?",
       "options": [
-        "Kurt Zouma",
-        "Tomáš Souček",
+        "Declan Rice",
         "Aaron Cresswell",
-        "Declan Rice"
+        "Tomáš Souček",
+        "Kurt Zouma"
       ],
-      "answer": 0,
+      "answer": 3,
       "difficulty": "hard",
       "topic": "West Ham moments",
       "club": "west-ham",
@@ -29093,12 +29076,12 @@
       "id": "whu-0253",
       "question": "Michail Antonio became the first West Ham player to score four in a Premier League game, against which club?",
       "options": [
-        "Southampton",
-        "Leicester City",
+        "Norwich City",
         "Burnley",
-        "Norwich City"
+        "Leicester City",
+        "Southampton"
       ],
-      "answer": 3,
+      "answer": 0,
       "difficulty": "medium",
       "topic": "West Ham moments",
       "club": "west-ham",
@@ -29111,11 +29094,11 @@
       "question": "Whose club record for Premier League goals did Michail Antonio pass in August 2021?",
       "options": [
         "Carlton Cole",
-        "Paolo Di Canio",
+        "Frédéric Kanouté",
         "Marko Arnautović",
-        "Frédéric Kanouté"
+        "Paolo Di Canio"
       ],
-      "answer": 1,
+      "answer": 3,
       "difficulty": "medium",
       "topic": "West Ham moments",
       "club": "west-ham",
@@ -29127,9 +29110,9 @@
       "id": "whu-0255",
       "question": "Michail Antonio's West Ham debut was a 2-1 win at which ground in September 2015?",
       "options": [
-        "Emirates Stadium",
-        "Etihad Stadium",
         "Anfield",
+        "Etihad Stadium",
+        "Emirates Stadium",
         "Old Trafford"
       ],
       "answer": 1,
@@ -29144,12 +29127,12 @@
       "id": "whu-0256",
       "question": "Which club did Michail Antonio sign for in September 2026?",
       "options": [
-        "Nottingham Forest",
-        "Reading",
+        "Sheffield Wednesday",
         "Watford",
-        "Sheffield Wednesday"
+        "Nottingham Forest",
+        "Reading"
       ],
-      "answer": 2,
+      "answer": 1,
       "difficulty": "hard",
       "topic": "West Ham players",
       "club": "west-ham",
@@ -29162,11 +29145,11 @@
       "question": "In which season was Michail Antonio Hammer of the Year?",
       "options": [
         "2015-16",
-        "2016-17",
         "2019-20",
+        "2016-17",
         "2020-21"
       ],
-      "answer": 1,
+      "answer": 2,
       "difficulty": "hard",
       "topic": "West Ham moments",
       "club": "west-ham",
@@ -29178,12 +29161,12 @@
       "id": "whu-0258",
       "question": "What nationality is Paolo Di Canio?",
       "options": [
+        "Spanish",
         "Italian",
         "Argentine",
-        "Portuguese",
-        "Spanish"
+        "Portuguese"
       ],
-      "answer": 0,
+      "answer": 1,
       "difficulty": "easy",
       "topic": "West Ham moments",
       "club": "west-ham",
@@ -29195,12 +29178,12 @@
       "id": "whu-0259",
       "question": "Which club did West Ham sign Paolo Di Canio from in January 1999?",
       "options": [
-        "Juventus",
-        "Celtic",
+        "Sheffield Wednesday",
         "Lazio",
-        "Sheffield Wednesday"
+        "Juventus",
+        "Celtic"
       ],
-      "answer": 3,
+      "answer": 0,
       "difficulty": "medium",
       "topic": "West Ham players",
       "club": "west-ham",
@@ -29212,12 +29195,12 @@
       "id": "whu-0260",
       "question": "Paolo Di Canio won which award for stopping play when Everton's goalkeeper was injured?",
       "options": [
+        "UEFA President's Award",
         "Ballon d'Or",
-        "FIFA Fair Play Award",
         "PFA Merit Award",
-        "UEFA President's Award"
+        "FIFA Fair Play Award"
       ],
-      "answer": 1,
+      "answer": 3,
       "difficulty": "medium",
       "topic": "West Ham moments",
       "club": "west-ham",
@@ -29229,10 +29212,10 @@
       "id": "whu-0261",
       "question": "Which club did Paolo Di Canio manage from 2011 to 2013?",
       "options": [
-        "Sheffield Wednesday",
+        "Sunderland",
         "Swindon Town",
         "Lazio",
-        "Sunderland"
+        "Sheffield Wednesday"
       ],
       "answer": 1,
       "difficulty": "hard",
@@ -29246,18 +29229,1310 @@
       "id": "whu-0262",
       "question": "Which Scottish club did Paolo Di Canio play for in 1996-97?",
       "options": [
-        "Rangers",
-        "Hearts",
         "Aberdeen",
-        "Celtic"
+        "Celtic",
+        "Hearts",
+        "Rangers"
       ],
-      "answer": 3,
+      "answer": 1,
       "difficulty": "hard",
       "topic": "West Ham moments",
       "club": "west-ham",
       "verified": true,
       "explanation": "He won the SPFA Player of the Year.",
       "source": "https://en.wikipedia.org/wiki/Paolo_Di_Canio"
+    },
+    {
+      "id": "tit-0129",
+      "question": "Which club won the 2005-06 Premier League, retaining their title?",
+      "options": [
+        "Manchester United",
+        "Liverpool",
+        "Arsenal",
+        "Chelsea"
+      ],
+      "answer": 3,
+      "difficulty": "easy",
+      "topic": "Title races",
+      "club": null,
+      "verified": true,
+      "explanation": "It was their second Premier League title.",
+      "source": "https://en.wikipedia.org/wiki/2005%E2%80%9306_FA_Premier_League"
+    },
+    {
+      "id": "goa-0169",
+      "question": "Who won the 2005-06 Golden Boot with 27 goals?",
+      "options": [
+        "Ruud van Nistelrooy",
+        "Wayne Rooney",
+        "Thierry Henry",
+        "Darren Bent"
+      ],
+      "answer": 2,
+      "difficulty": "easy",
+      "topic": "Goals & records",
+      "club": null,
+      "verified": true,
+      "explanation": "It was presented at Arsenal's last game at Highbury.",
+      "source": "https://en.wikipedia.org/wiki/2005%E2%80%9306_FA_Premier_League"
+    },
+    {
+      "id": "clu-0091",
+      "question": "Which stadium did Arsenal leave at the end of 2005-06?",
+      "options": [
+        "Highbury",
+        "White Hart Lane",
+        "Upton Park",
+        "Maine Road"
+      ],
+      "answer": 0,
+      "difficulty": "easy",
+      "topic": "Clubs & grounds",
+      "club": null,
+      "verified": true,
+      "explanation": "They moved to the Emirates Stadium.",
+      "source": "https://en.wikipedia.org/wiki/2005%E2%80%9306_FA_Premier_League"
+    },
+    {
+      "id": "whu-0263",
+      "question": "Which club were promoted to the Premier League with Sunderland and Wigan for 2005-06?",
+      "options": [
+        "West Ham United",
+        "Crystal Palace",
+        "Ipswich Town",
+        "Leicester City"
+      ],
+      "answer": 0,
+      "difficulty": "easy",
+      "topic": "West Ham moments",
+      "club": "west-ham",
+      "verified": true,
+      "explanation": "West Ham reached the FA Cup final that season.",
+      "source": "https://en.wikipedia.org/wiki/2005%E2%80%9306_FA_Premier_League"
+    },
+    {
+      "id": "tit-0130",
+      "question": "Where did Liverpool finish in 2005-06?",
+      "options": [
+        "5th",
+        "4th",
+        "2nd",
+        "3rd"
+      ],
+      "answer": 3,
+      "difficulty": "medium",
+      "topic": "Title races",
+      "club": null,
+      "verified": true,
+      "explanation": "They had 82 points, one behind Manchester United.",
+      "source": "https://en.wikipedia.org/wiki/2005%E2%80%9306_FA_Premier_League"
+    },
+    {
+      "id": "clu-0092",
+      "question": "Which three clubs were relegated in 2005-06?",
+      "options": [
+        "Birmingham, West Brom and Sunderland",
+        "Birmingham, Portsmouth and Sunderland",
+        "West Brom, Wigan and Sunderland",
+        "Charlton, West Brom and Sunderland"
+      ],
+      "answer": 0,
+      "difficulty": "medium",
+      "topic": "Clubs & grounds",
+      "club": null,
+      "verified": true,
+      "explanation": "Sunderland finished bottom on 15 points.",
+      "source": "https://en.wikipedia.org/wiki/2005%E2%80%9306_FA_Premier_League"
+    },
+    {
+      "id": "whu-0264",
+      "question": "How did West Ham qualify for the UEFA Cup in 2006?",
+      "options": [
+        "As FA Cup runners-up",
+        "By finishing 6th",
+        "By winning the Intertoto Cup",
+        "Through the Fair Play ranking"
+      ],
+      "answer": 0,
+      "difficulty": "medium",
+      "topic": "West Ham moments",
+      "club": "west-ham",
+      "verified": true,
+      "explanation": "FA Cup winners Liverpool had already qualified for the Champions League.",
+      "source": "https://en.wikipedia.org/wiki/2005%E2%80%9306_FA_Premier_League"
+    },
+    {
+      "id": "rec-0170",
+      "question": "How many points did bottom club Sunderland get in 2005-06?",
+      "options": [
+        "23",
+        "19",
+        "11",
+        "15"
+      ],
+      "answer": 3,
+      "difficulty": "medium",
+      "topic": "Record books",
+      "club": null,
+      "verified": true,
+      "explanation": "They won only three games.",
+      "source": "https://en.wikipedia.org/wiki/2005%E2%80%9306_FA_Premier_League"
+    },
+    {
+      "id": "tit-0131",
+      "question": "How many of their first 16 games did Chelsea win in 2005-06?",
+      "options": [
+        "12",
+        "14",
+        "16",
+        "10"
+      ],
+      "answer": 1,
+      "difficulty": "medium",
+      "topic": "Title races",
+      "club": null,
+      "verified": true,
+      "explanation": "They won the title by eight points.",
+      "source": "https://en.wikipedia.org/wiki/2005%E2%80%9306_FA_Premier_League"
+    },
+    {
+      "id": "pla-0193",
+      "question": "Which Charlton striker was the first Player of the Month of 2005-06?",
+      "options": [
+        "Marcus Bent",
+        "Darren Bent",
+        "Jason Euell",
+        "Dennis Rommedahl"
+      ],
+      "answer": 1,
+      "difficulty": "hard",
+      "topic": "Legends",
+      "club": null,
+      "verified": true,
+      "explanation": "Stuart Pearce was Manager of the Month.",
+      "source": "https://en.wikipedia.org/wiki/2005%E2%80%9306_FA_Premier_League"
+    },
+    {
+      "id": "mom-0100",
+      "question": "Bottom club Sunderland drew 1-1 at Old Trafford in April 2006, ending whose title hopes?",
+      "options": [
+        "Manchester United",
+        "Arsenal",
+        "Liverpool",
+        "Chelsea"
+      ],
+      "answer": 0,
+      "difficulty": "hard",
+      "topic": "Big moments",
+      "club": null,
+      "verified": true,
+      "explanation": "Chelsea retained the title.",
+      "source": "https://en.wikipedia.org/wiki/2005%E2%80%9306_FA_Premier_League"
+    },
+    {
+      "id": "clu-0093",
+      "question": "Which club won the 2005-06 Fair Play League?",
+      "options": [
+        "Arsenal",
+        "Charlton Athletic",
+        "Everton",
+        "Fulham"
+      ],
+      "answer": 1,
+      "difficulty": "hard",
+      "topic": "Clubs & grounds",
+      "club": null,
+      "verified": true,
+      "explanation": "Blackburn were the least sporting side.",
+      "source": "https://en.wikipedia.org/wiki/2005%E2%80%9306_FA_Premier_League"
+    },
+    {
+      "id": "clu-0094",
+      "question": "Which club had the lowest average home attendance in 2005-06, 19,840?",
+      "options": [
+        "Portsmouth",
+        "Charlton Athletic",
+        "Fulham",
+        "Wigan Athletic"
+      ],
+      "answer": 0,
+      "difficulty": "hard",
+      "topic": "Clubs & grounds",
+      "club": null,
+      "verified": true,
+      "explanation": "Manchester United had the highest, 68,765.",
+      "source": "https://en.wikipedia.org/wiki/2005%E2%80%9306_FA_Premier_League"
+    },
+    {
+      "id": "man-0206",
+      "question": "Which Liverpool manager was Manager of the Month for November and December 2005?",
+      "options": [
+        "Roy Hodgson",
+        "Gérard Houllier",
+        "Kenny Dalglish",
+        "Rafael Benítez"
+      ],
+      "answer": 3,
+      "difficulty": "hard",
+      "topic": "Managers",
+      "club": null,
+      "verified": true,
+      "explanation": "Liverpool won the FA Cup that season.",
+      "source": "https://en.wikipedia.org/wiki/2005%E2%80%9306_FA_Premier_League"
+    },
+    {
+      "id": "pla-0194",
+      "question": "Who was Premier League Player of the Month for April 2006?",
+      "options": [
+        "Wayne Rooney",
+        "John Terry",
+        "Thierry Henry",
+        "Steven Gerrard"
+      ],
+      "answer": 3,
+      "difficulty": "hard",
+      "topic": "Legends",
+      "club": null,
+      "verified": true,
+      "explanation": "Harry Redknapp was Manager of the Month.",
+      "source": "https://en.wikipedia.org/wiki/2005%E2%80%9306_FA_Premier_League"
+    },
+    {
+      "id": "pla-0195",
+      "question": "Who was the Premier League Player of the Season for 2006-07?",
+      "options": [
+        "Cesc Fàbregas",
+        "Steven Gerrard",
+        "Didier Drogba",
+        "Cristiano Ronaldo"
+      ],
+      "answer": 3,
+      "difficulty": "easy",
+      "topic": "Legends",
+      "club": null,
+      "verified": true,
+      "explanation": "He also won four other individual awards that season.",
+      "source": "https://en.wikipedia.org/wiki/2006%E2%80%9307_FA_Premier_League"
+    },
+    {
+      "id": "whu-0265",
+      "question": "How much were West Ham fined by the Premier League over the Carlos Tevez affair?",
+      "options": [
+        "£1 million",
+        "£25 million",
+        "£10 million",
+        "£5.5 million"
+      ],
+      "answer": 3,
+      "difficulty": "medium",
+      "topic": "West Ham moments",
+      "club": "west-ham",
+      "verified": true,
+      "explanation": "Tevez was found to have been ineligible.",
+      "source": "https://en.wikipedia.org/wiki/2006%E2%80%9307_FA_Premier_League"
+    },
+    {
+      "id": "clu-0095",
+      "question": "Which three clubs were relegated in 2006-07?",
+      "options": [
+        "Sheffield United, West Ham and Watford",
+        "Charlton, Wigan and Watford",
+        "Sheffield United, Charlton and Fulham",
+        "Sheffield United, Charlton and Watford"
+      ],
+      "answer": 3,
+      "difficulty": "medium",
+      "topic": "Clubs & grounds",
+      "club": null,
+      "verified": true,
+      "explanation": "Watford finished bottom on 28 points.",
+      "source": "https://en.wikipedia.org/wiki/2006%E2%80%9307_FA_Premier_League"
+    },
+    {
+      "id": "rec-0171",
+      "question": "In February 2007 the league dropped which name and became simply the Premier League?",
+      "options": [
+        "Premiership",
+        "First Division",
+        "FA Carling Premiership",
+        "Premier Division"
+      ],
+      "answer": 0,
+      "difficulty": "medium",
+      "topic": "Record books",
+      "club": null,
+      "verified": true,
+      "explanation": "It also got a new logo and typeface.",
+      "source": "https://en.wikipedia.org/wiki/2006%E2%80%9307_FA_Premier_League"
+    },
+    {
+      "id": "tit-0132",
+      "question": "How many points did Manchester United finish with in 2006-07?",
+      "options": [
+        "83",
+        "86",
+        "91",
+        "89"
+      ],
+      "answer": 3,
+      "difficulty": "medium",
+      "topic": "Title races",
+      "club": null,
+      "verified": true,
+      "explanation": "Chelsea were second on 83.",
+      "source": "https://en.wikipedia.org/wiki/2006%E2%80%9307_FA_Premier_League"
+    },
+    {
+      "id": "man-0207",
+      "question": "Who did Charlton appoint as manager on Christmas Eve 2006?",
+      "options": [
+        "Iain Dowie",
+        "Alan Pardew",
+        "Les Reed",
+        "Alan Curbishley"
+      ],
+      "answer": 1,
+      "difficulty": "medium",
+      "topic": "Managers",
+      "club": null,
+      "verified": true,
+      "explanation": "Charlton were relegated.",
+      "source": "https://en.wikipedia.org/wiki/2006%E2%80%9307_FA_Premier_League"
+    },
+    {
+      "id": "pla-0196",
+      "question": "Who kept the most clean sheets in 2006-07, with 19?",
+      "options": [
+        "Edwin van der Sar",
+        "Paul Robinson",
+        "Pepe Reina",
+        "Petr Čech"
+      ],
+      "answer": 2,
+      "difficulty": "hard",
+      "topic": "Legends",
+      "club": null,
+      "verified": true,
+      "explanation": "He played for Liverpool.",
+      "source": "https://en.wikipedia.org/wiki/2006%E2%80%9307_FA_Premier_League"
+    },
+    {
+      "id": "pla-0197",
+      "question": "Who scored the last goal of 2006-07, a penalty for Liverpool against Charlton?",
+      "options": [
+        "Peter Crouch",
+        "Steven Gerrard",
+        "Harry Kewell",
+        "Dirk Kuyt"
+      ],
+      "answer": 2,
+      "difficulty": "hard",
+      "topic": "Legends",
+      "club": null,
+      "verified": true,
+      "explanation": "It was on 13 May 2007.",
+      "source": "https://en.wikipedia.org/wiki/2006%E2%80%9307_FA_Premier_League"
+    },
+    {
+      "id": "man-0208",
+      "question": "Which Reading manager was Manager of the Month twice in 2006-07?",
+      "options": [
+        "Brian McDermott",
+        "Steve Coppell",
+        "Alan Pardew",
+        "Brendan Rodgers"
+      ],
+      "answer": 1,
+      "difficulty": "hard",
+      "topic": "Managers",
+      "club": null,
+      "verified": true,
+      "explanation": "Reading finished 8th in their first top-flight season.",
+      "source": "https://en.wikipedia.org/wiki/2006%E2%80%9307_FA_Premier_League"
+    },
+    {
+      "id": "pla-0198",
+      "question": "Which two Tottenham strikers shared Player of the Month for April 2007?",
+      "options": [
+        "Jermain Defoe and Robbie Keane",
+        "Mido and Jermain Defoe",
+        "Robbie Keane and Dimitar Berbatov",
+        "Dimitar Berbatov and Darren Bent"
+      ],
+      "answer": 2,
+      "difficulty": "hard",
+      "topic": "Legends",
+      "club": null,
+      "verified": true,
+      "explanation": "Martin O'Neill was Manager of the Month.",
+      "source": "https://en.wikipedia.org/wiki/2006%E2%80%9307_FA_Premier_League"
+    },
+    {
+      "id": "clu-0096",
+      "question": "Which club had the most defeats in 2006-07, 21, but still stayed up?",
+      "options": [
+        "Charlton Athletic",
+        "Wigan Athletic",
+        "West Ham United",
+        "Fulham"
+      ],
+      "answer": 2,
+      "difficulty": "hard",
+      "topic": "Clubs & grounds",
+      "club": null,
+      "verified": true,
+      "explanation": "They won seven of their last nine games.",
+      "source": "https://en.wikipedia.org/wiki/2006%E2%80%9307_FA_Premier_League"
+    },
+    {
+      "id": "tit-0133",
+      "question": "Which club won the 2007-08 Premier League?",
+      "options": [
+        "Liverpool",
+        "Manchester United",
+        "Arsenal",
+        "Chelsea"
+      ],
+      "answer": 1,
+      "difficulty": "easy",
+      "topic": "Title races",
+      "club": null,
+      "verified": true,
+      "explanation": "They beat Wigan 2-0 on the final day.",
+      "source": "https://en.wikipedia.org/wiki/2007%E2%80%9308_Premier_League"
+    },
+    {
+      "id": "clu-0097",
+      "question": "Which club won just one league game in 2007-08 and finished on 11 points?",
+      "options": [
+        "Reading",
+        "Birmingham City",
+        "Sunderland",
+        "Derby County"
+      ],
+      "answer": 3,
+      "difficulty": "easy",
+      "topic": "Clubs & grounds",
+      "club": null,
+      "verified": true,
+      "explanation": "It is the lowest total in top-flight history.",
+      "source": "https://en.wikipedia.org/wiki/2007%E2%80%9308_Premier_League"
+    },
+    {
+      "id": "pla-0199",
+      "question": "Who won the PFA Players' Player and FWA Footballer of the Year awards in 2008?",
+      "options": [
+        "Cristiano Ronaldo",
+        "Fernando Torres",
+        "Frank Lampard",
+        "Cesc Fàbregas"
+      ],
+      "answer": 0,
+      "difficulty": "easy",
+      "topic": "Legends",
+      "club": null,
+      "verified": true,
+      "explanation": "He won both for a second season in a row.",
+      "source": "https://en.wikipedia.org/wiki/2007%E2%80%9308_Premier_League"
+    },
+    {
+      "id": "clu-0098",
+      "question": "Which three clubs were relegated in 2007-08?",
+      "options": [
+        "Reading, Fulham and Derby",
+        "Sunderland, Birmingham and Derby",
+        "Bolton, Birmingham and Derby",
+        "Reading, Birmingham and Derby"
+      ],
+      "answer": 3,
+      "difficulty": "medium",
+      "topic": "Clubs & grounds",
+      "club": null,
+      "verified": true,
+      "explanation": "Derby went down in March.",
+      "source": "https://en.wikipedia.org/wiki/2007%E2%80%9308_Premier_League"
+    },
+    {
+      "id": "goa-0170",
+      "question": "Which two players were joint second in the 2007-08 scoring charts with 24?",
+      "options": [
+        "Fernando Torres and Wayne Rooney",
+        "Emmanuel Adebayor and Roque Santa Cruz",
+        "Emmanuel Adebayor and Fernando Torres",
+        "Frank Lampard and Fernando Torres"
+      ],
+      "answer": 2,
+      "difficulty": "medium",
+      "topic": "Goals & records",
+      "club": null,
+      "verified": true,
+      "explanation": "Cristiano Ronaldo won the Golden Boot with 31.",
+      "source": "https://en.wikipedia.org/wiki/2007%E2%80%9308_Premier_League"
+    },
+    {
+      "id": "goa-0171",
+      "question": "Which Blackburn striker scored 19 league goals in 2007-08?",
+      "options": [
+        "Roque Santa Cruz",
+        "David Bentley",
+        "Jason Roberts",
+        "Benni McCarthy"
+      ],
+      "answer": 0,
+      "difficulty": "medium",
+      "topic": "Goals & records",
+      "club": null,
+      "verified": true,
+      "explanation": "He was Player of the Month for December.",
+      "source": "https://en.wikipedia.org/wiki/2007%E2%80%9308_Premier_League"
+    },
+    {
+      "id": "pla-0200",
+      "question": "Who won the 2008 PFA Young Player of the Year?",
+      "options": [
+        "Ashley Young",
+        "Micah Richards",
+        "Gabriel Agbonlahor",
+        "Cesc Fàbregas"
+      ],
+      "answer": 3,
+      "difficulty": "medium",
+      "topic": "Legends",
+      "club": null,
+      "verified": true,
+      "explanation": "He played for Arsenal.",
+      "source": "https://en.wikipedia.org/wiki/2007%E2%80%9308_Premier_League"
+    },
+    {
+      "id": "goa-0172",
+      "question": "Which Portsmouth striker scored two hat-tricks in 2007-08?",
+      "options": [
+        "Jermain Defoe",
+        "Kanu",
+        "David Nugent",
+        "Benjani"
+      ],
+      "answer": 3,
+      "difficulty": "hard",
+      "topic": "Goals & records",
+      "club": null,
+      "verified": true,
+      "explanation": "Torres and Adebayor also scored two each.",
+      "source": "https://en.wikipedia.org/wiki/2007%E2%80%9308_Premier_League"
+    },
+    {
+      "id": "pla-0201",
+      "question": "Which Manchester City defender was the first Player of the Month of 2007-08?",
+      "options": [
+        "Richard Dunne",
+        "Vedran Ćorluka",
+        "Nedum Onuoha",
+        "Micah Richards"
+      ],
+      "answer": 3,
+      "difficulty": "hard",
+      "topic": "Legends",
+      "club": null,
+      "verified": true,
+      "explanation": "Sven-Göran Eriksson was Manager of the Month.",
+      "source": "https://en.wikipedia.org/wiki/2007%E2%80%9308_Premier_League"
+    },
+    {
+      "id": "pla-0202",
+      "question": "Which Aston Villa winger was Player of the Month for April 2008?",
+      "options": [
+        "Gabriel Agbonlahor",
+        "Stewart Downing",
+        "Ashley Young",
+        "Gareth Barry"
+      ],
+      "answer": 2,
+      "difficulty": "hard",
+      "topic": "Legends",
+      "club": null,
+      "verified": true,
+      "explanation": "Avram Grant was Manager of the Month.",
+      "source": "https://en.wikipedia.org/wiki/2007%E2%80%9308_Premier_League"
+    },
+    {
+      "id": "rec-0172",
+      "question": "Which club got the most yellow cards in 2007-08, 85?",
+      "options": [
+        "Chelsea",
+        "Bolton Wanderers",
+        "Middlesbrough",
+        "Blackburn Rovers"
+      ],
+      "answer": 2,
+      "difficulty": "hard",
+      "topic": "Record books",
+      "club": null,
+      "verified": true,
+      "explanation": "Everton got the fewest, 40.",
+      "source": "https://en.wikipedia.org/wiki/2007%E2%80%9308_Premier_League"
+    },
+    {
+      "id": "man-0209",
+      "question": "Who did Derby appoint in November 2007 after Billy Davies left?",
+      "options": [
+        "Steve McClaren",
+        "Paul Jewell",
+        "Gary Megson",
+        "Nigel Clough"
+      ],
+      "answer": 1,
+      "difficulty": "hard",
+      "topic": "Managers",
+      "club": null,
+      "verified": true,
+      "explanation": "Derby still finished bottom.",
+      "source": "https://en.wikipedia.org/wiki/2007%E2%80%9308_Premier_League"
+    },
+    {
+      "id": "man-0210",
+      "question": "Who replaced Sammy Lee as Bolton manager in October 2007?",
+      "options": [
+        "Sam Allardyce",
+        "Owen Coyle",
+        "Gary Megson",
+        "Phil Brown"
+      ],
+      "answer": 2,
+      "difficulty": "hard",
+      "topic": "Managers",
+      "club": null,
+      "verified": true,
+      "explanation": "Bolton stayed up.",
+      "source": "https://en.wikipedia.org/wiki/2007%E2%80%9308_Premier_League"
+    },
+    {
+      "id": "tit-0134",
+      "question": "Which club won the 2009-10 Premier League?",
+      "options": [
+        "Manchester United",
+        "Chelsea",
+        "Tottenham Hotspur",
+        "Arsenal"
+      ],
+      "answer": 1,
+      "difficulty": "easy",
+      "topic": "Title races",
+      "club": null,
+      "verified": true,
+      "explanation": "They won it by one point.",
+      "source": "https://en.wikipedia.org/wiki/2009%E2%80%9310_Premier_League"
+    },
+    {
+      "id": "clu-0099",
+      "question": "Which three clubs were relegated in 2009-10?",
+      "options": [
+        "Portsmouth, Wigan and Burnley",
+        "Portsmouth, Hull and Burnley",
+        "Portsmouth, Hull and West Ham",
+        "Hull, Wolves and Burnley"
+      ],
+      "answer": 1,
+      "difficulty": "medium",
+      "topic": "Clubs & grounds",
+      "club": null,
+      "verified": true,
+      "explanation": "Portsmouth went down first.",
+      "source": "https://en.wikipedia.org/wiki/2009%E2%80%9310_Premier_League"
+    },
+    {
+      "id": "clu-0100",
+      "question": "How many points were Portsmouth docked in 2009-10 for entering administration?",
+      "options": [
+        "10",
+        "15",
+        "3",
+        "9"
+      ],
+      "answer": 3,
+      "difficulty": "medium",
+      "topic": "Clubs & grounds",
+      "club": null,
+      "verified": true,
+      "explanation": "They finished bottom.",
+      "source": "https://en.wikipedia.org/wiki/2009%E2%80%9310_Premier_League"
+    },
+    {
+      "id": "man-0211",
+      "question": "Who replaced Mark Hughes as Manchester City manager in December 2009?",
+      "options": [
+        "Sven-Göran Eriksson",
+        "Roberto Mancini",
+        "Stuart Pearce",
+        "Manuel Pellegrini"
+      ],
+      "answer": 1,
+      "difficulty": "medium",
+      "topic": "Managers",
+      "club": null,
+      "verified": true,
+      "explanation": "City finished 5th.",
+      "source": "https://en.wikipedia.org/wiki/2009%E2%80%9310_Premier_League"
+    },
+    {
+      "id": "man-0212",
+      "question": "Who replaced Gary Megson as Bolton manager in January 2010?",
+      "options": [
+        "Steve Bruce",
+        "Owen Coyle",
+        "Phil Brown",
+        "Sam Allardyce"
+      ],
+      "answer": 1,
+      "difficulty": "medium",
+      "topic": "Managers",
+      "club": null,
+      "verified": true,
+      "explanation": "Coyle left Burnley to take the job.",
+      "source": "https://en.wikipedia.org/wiki/2009%E2%80%9310_Premier_League"
+    },
+    {
+      "id": "tit-0135",
+      "question": "Where did Liverpool finish in 2009-10?",
+      "options": [
+        "5th",
+        "4th",
+        "6th",
+        "7th"
+      ],
+      "answer": 3,
+      "difficulty": "medium",
+      "topic": "Title races",
+      "club": null,
+      "verified": true,
+      "explanation": "They missed the Champions League for the first time since 2003-04.",
+      "source": "https://en.wikipedia.org/wiki/2009%E2%80%9310_Premier_League"
+    },
+    {
+      "id": "tit-0136",
+      "question": "Which club finished 6th in 2009-10?",
+      "options": [
+        "Aston Villa",
+        "Manchester City",
+        "Liverpool",
+        "Everton"
+      ],
+      "answer": 0,
+      "difficulty": "hard",
+      "topic": "Title races",
+      "club": null,
+      "verified": true,
+      "explanation": "Villa had 64 points.",
+      "source": "https://en.wikipedia.org/wiki/2009%E2%80%9310_Premier_League"
+    },
+    {
+      "id": "pla-0203",
+      "question": "Which Fulham goalkeeper was Player of the Month for February 2010?",
+      "options": [
+        "David Stockdale",
+        "Tony Warner",
+        "Mark Schwarzer",
+        "Edwin van der Sar"
+      ],
+      "answer": 2,
+      "difficulty": "hard",
+      "topic": "Legends",
+      "club": null,
+      "verified": true,
+      "explanation": "Roy Hodgson was Manager of the Month.",
+      "source": "https://en.wikipedia.org/wiki/2009%E2%80%9310_Premier_League"
+    },
+    {
+      "id": "pla-0204",
+      "question": "Which Hull midfielder was Player of the Month for November 2009?",
+      "options": [
+        "Jimmy Bullard",
+        "Stephen Hunt",
+        "George Boateng",
+        "Geovanni"
+      ],
+      "answer": 0,
+      "difficulty": "hard",
+      "topic": "Legends",
+      "club": null,
+      "verified": true,
+      "explanation": "Ancelotti was Manager of the Month.",
+      "source": "https://en.wikipedia.org/wiki/2009%E2%80%9310_Premier_League"
+    },
+    {
+      "id": "man-0213",
+      "question": "Who replaced Paul Hart as Portsmouth manager in November 2009?",
+      "options": [
+        "Tony Adams",
+        "Avram Grant",
+        "Harry Redknapp",
+        "Steve Cotterill"
+      ],
+      "answer": 1,
+      "difficulty": "hard",
+      "topic": "Managers",
+      "club": null,
+      "verified": true,
+      "explanation": "Portsmouth were relegated.",
+      "source": "https://en.wikipedia.org/wiki/2009%E2%80%9310_Premier_League"
+    },
+    {
+      "id": "rec-0173",
+      "question": "How long did Portsmouth go without a point at the start of 2009-10, a Premier League worst at the time?",
+      "options": [
+        "5 games",
+        "7 games",
+        "9 games",
+        "10 games"
+      ],
+      "answer": 1,
+      "difficulty": "hard",
+      "topic": "Record books",
+      "club": null,
+      "verified": true,
+      "explanation": "They finally beat Wolves 1-0 in October.",
+      "source": "https://en.wikipedia.org/wiki/2009%E2%80%9310_Premier_League"
+    },
+    {
+      "id": "tit-0137",
+      "question": "Which club won the 2012-13 Premier League?",
+      "options": [
+        "Manchester United",
+        "Chelsea",
+        "Manchester City",
+        "Arsenal"
+      ],
+      "answer": 0,
+      "difficulty": "easy",
+      "topic": "Title races",
+      "club": null,
+      "verified": true,
+      "explanation": "It was their 13th Premier League title.",
+      "source": "https://en.wikipedia.org/wiki/2012%E2%80%9313_Premier_League"
+    },
+    {
+      "id": "man-0214",
+      "question": "Which manager announced his retirement in May 2013 after 13 Premier League titles?",
+      "options": [
+        "Arsène Wenger",
+        "Sir Alex Ferguson",
+        "David Moyes",
+        "Harry Redknapp"
+      ],
+      "answer": 1,
+      "difficulty": "easy",
+      "topic": "Managers",
+      "club": null,
+      "verified": true,
+      "explanation": "His last game was a 5-5 draw at West Brom.",
+      "source": "https://en.wikipedia.org/wiki/2012%E2%80%9313_Premier_League"
+    },
+    {
+      "id": "pla-0205",
+      "question": "Who won the PFA Players' Player and FWA Footballer of the Year awards in 2013?",
+      "options": [
+        "Gareth Bale",
+        "Juan Mata",
+        "Luis Suárez",
+        "Robin van Persie"
+      ],
+      "answer": 0,
+      "difficulty": "easy",
+      "topic": "Legends",
+      "club": null,
+      "verified": true,
+      "explanation": "He played for Tottenham.",
+      "source": "https://en.wikipedia.org/wiki/2012%E2%80%9313_Premier_League"
+    },
+    {
+      "id": "goa-0173",
+      "question": "Who was second in the 2012-13 scoring charts with 23 goals?",
+      "options": [
+        "Luis Suárez",
+        "Michu",
+        "Christian Benteke",
+        "Gareth Bale"
+      ],
+      "answer": 0,
+      "difficulty": "medium",
+      "topic": "Goals & records",
+      "club": null,
+      "verified": true,
+      "explanation": "Van Persie won the Golden Boot with 26.",
+      "source": "https://en.wikipedia.org/wiki/2012%E2%80%9313_Premier_League"
+    },
+    {
+      "id": "goa-0174",
+      "question": "How many league goals did Swansea's Michu score in 2012-13?",
+      "options": [
+        "15",
+        "21",
+        "12",
+        "18"
+      ],
+      "answer": 3,
+      "difficulty": "medium",
+      "topic": "Goals & records",
+      "club": null,
+      "verified": true,
+      "explanation": "He scored the first goal of the season.",
+      "source": "https://en.wikipedia.org/wiki/2012%E2%80%9313_Premier_League"
+    },
+    {
+      "id": "clu-0101",
+      "question": "Which three clubs were promoted to the Premier League for 2012-13?",
+      "options": [
+        "Reading, Hull and West Ham",
+        "Norwich, Southampton and West Ham",
+        "Reading, Southampton and West Ham",
+        "Reading, Southampton and Swansea"
+      ],
+      "answer": 2,
+      "difficulty": "medium",
+      "topic": "Clubs & grounds",
+      "club": null,
+      "verified": true,
+      "explanation": "They replaced Bolton, Blackburn and Wolves.",
+      "source": "https://en.wikipedia.org/wiki/2012%E2%80%9313_Premier_League"
+    },
+    {
+      "id": "goa-0175",
+      "question": "Luis Suárez scored a hat-trick at which ground in September 2012, his second in a row there?",
+      "options": [
+        "The Hawthorns",
+        "Loftus Road",
+        "Craven Cottage",
+        "Carrow Road"
+      ],
+      "answer": 3,
+      "difficulty": "medium",
+      "topic": "Goals & records",
+      "club": null,
+      "verified": true,
+      "explanation": "Liverpool won 5-2 at Norwich.",
+      "source": "https://en.wikipedia.org/wiki/2012%E2%80%9313_Premier_League"
+    },
+    {
+      "id": "pla-0206",
+      "question": "Who kept the most clean sheets in 2012-13, with 18?",
+      "options": [
+        "Pepe Reina",
+        "David de Gea",
+        "Petr Čech",
+        "Joe Hart"
+      ],
+      "answer": 3,
+      "difficulty": "hard",
+      "topic": "Legends",
+      "club": null,
+      "verified": true,
+      "explanation": "He won the Golden Glove.",
+      "source": "https://en.wikipedia.org/wiki/2012%E2%80%9313_Premier_League"
+    },
+    {
+      "id": "pla-0207",
+      "question": "Which Reading striker was Player of the Month for January 2013?",
+      "options": [
+        "Pavel Pogrebnyak",
+        "Adam Le Fondre",
+        "Jimmy Kébé",
+        "Noel Hunt"
+      ],
+      "answer": 1,
+      "difficulty": "hard",
+      "topic": "Legends",
+      "club": null,
+      "verified": true,
+      "explanation": "Brian McDermott was Manager of the Month.",
+      "source": "https://en.wikipedia.org/wiki/2012%E2%80%9313_Premier_League"
+    },
+    {
+      "id": "pla-0208",
+      "question": "Which Sunderland striker was Player of the Month for September 2012?",
+      "options": [
+        "Connor Wickham",
+        "Steven Fletcher",
+        "Stéphane Sessègnon",
+        "Adam Johnson"
+      ],
+      "answer": 1,
+      "difficulty": "hard",
+      "topic": "Legends",
+      "club": null,
+      "verified": true,
+      "explanation": "David Moyes was Manager of the Month.",
+      "source": "https://en.wikipedia.org/wiki/2012%E2%80%9313_Premier_League"
+    },
+    {
+      "id": "man-0215",
+      "question": "Who returned as Reading manager in March 2013, two months after Southampton sacked him?",
+      "options": [
+        "Brendan Rodgers",
+        "Nigel Adkins",
+        "Steve Coppell",
+        "Brian McDermott"
+      ],
+      "answer": 1,
+      "difficulty": "hard",
+      "topic": "Managers",
+      "club": null,
+      "verified": true,
+      "explanation": "Reading were still relegated.",
+      "source": "https://en.wikipedia.org/wiki/2012%E2%80%9313_Premier_League"
+    },
+    {
+      "id": "mom-0101",
+      "question": "Which club ended the 2012-13 season with the longest winless run, 16 games?",
+      "options": [
+        "Queens Park Rangers",
+        "Reading",
+        "Aston Villa",
+        "Wigan Athletic"
+      ],
+      "answer": 0,
+      "difficulty": "hard",
+      "topic": "Big moments",
+      "club": null,
+      "verified": true,
+      "explanation": "QPR finished bottom.",
+      "source": "https://en.wikipedia.org/wiki/2012%E2%80%9313_Premier_League"
+    },
+    {
+      "id": "goa-0176",
+      "question": "Who won the 2013-14 Golden Boot with 31 goals?",
+      "options": [
+        "Sergio Agüero",
+        "Yaya Touré",
+        "Luis Suárez",
+        "Daniel Sturridge"
+      ],
+      "answer": 2,
+      "difficulty": "easy",
+      "topic": "Goals & records",
+      "club": null,
+      "verified": true,
+      "explanation": "He was also Player of the Season.",
+      "source": "https://en.wikipedia.org/wiki/2013%E2%80%9314_Premier_League"
+    },
+    {
+      "id": "man-0216",
+      "question": "Which Manchester United manager was sacked in April 2014?",
+      "options": [
+        "David Moyes",
+        "Louis van Gaal",
+        "Ryan Giggs",
+        "José Mourinho"
+      ],
+      "answer": 0,
+      "difficulty": "easy",
+      "topic": "Managers",
+      "club": null,
+      "verified": true,
+      "explanation": "Ryan Giggs became interim player-manager.",
+      "source": "https://en.wikipedia.org/wiki/2013%E2%80%9314_Premier_League"
+    },
+    {
+      "id": "clu-0102",
+      "question": "Which three clubs were relegated in 2013-14?",
+      "options": [
+        "Norwich, Sunderland and Cardiff",
+        "Norwich, Fulham and Crystal Palace",
+        "Norwich, Fulham and Cardiff",
+        "Hull, Fulham and Cardiff"
+      ],
+      "answer": 2,
+      "difficulty": "easy",
+      "topic": "Clubs & grounds",
+      "club": null,
+      "verified": true,
+      "explanation": "Cardiff finished bottom.",
+      "source": "https://en.wikipedia.org/wiki/2013%E2%80%9314_Premier_League"
+    },
+    {
+      "id": "tit-0138",
+      "question": "How many points did Manchester City finish with in 2013-14?",
+      "options": [
+        "86",
+        "84",
+        "89",
+        "90"
+      ],
+      "answer": 0,
+      "difficulty": "medium",
+      "topic": "Title races",
+      "club": null,
+      "verified": true,
+      "explanation": "Liverpool were two points behind.",
+      "source": "https://en.wikipedia.org/wiki/2013%E2%80%9314_Premier_League"
+    },
+    {
+      "id": "goa-0177",
+      "question": "Which Stoke goalkeeper scored after 12 seconds against Southampton in November 2013?",
+      "options": [
+        "Thomas Sørensen",
+        "Jack Butland",
+        "Asmir Begović",
+        "Shay Given"
+      ],
+      "answer": 2,
+      "difficulty": "medium",
+      "topic": "Goals & records",
+      "club": null,
+      "verified": true,
+      "explanation": "It was the fastest goal of the season.",
+      "source": "https://en.wikipedia.org/wiki/2013%E2%80%9314_Premier_League"
+    },
+    {
+      "id": "goa-0178",
+      "question": "Luis Suárez scored four in a 5-1 win over which club in December 2013?",
+      "options": [
+        "Norwich City",
+        "Cardiff City",
+        "West Ham United",
+        "Fulham"
+      ],
+      "answer": 0,
+      "difficulty": "medium",
+      "topic": "Goals & records",
+      "club": null,
+      "verified": true,
+      "explanation": "Liverpool finished second.",
+      "source": "https://en.wikipedia.org/wiki/2013%E2%80%9314_Premier_League"
+    },
+    {
+      "id": "man-0217",
+      "question": "Who replaced André Villas-Boas as Tottenham manager in December 2013?",
+      "options": [
+        "Harry Redknapp",
+        "Juande Ramos",
+        "Tim Sherwood",
+        "Mauricio Pochettino"
+      ],
+      "answer": 2,
+      "difficulty": "medium",
+      "topic": "Managers",
+      "club": null,
+      "verified": true,
+      "explanation": "Spurs finished 6th.",
+      "source": "https://en.wikipedia.org/wiki/2013%E2%80%9314_Premier_League"
+    },
+    {
+      "id": "man-0218",
+      "question": "Which Crystal Palace manager was Manager of the Season for 2013-14?",
+      "options": [
+        "Ian Holloway",
+        "Alan Pardew",
+        "Neil Warnock",
+        "Tony Pulis"
+      ],
+      "answer": 3,
+      "difficulty": "medium",
+      "topic": "Managers",
+      "club": null,
+      "verified": true,
+      "explanation": "Palace had just been promoted.",
+      "source": "https://en.wikipedia.org/wiki/2013%E2%80%9314_Premier_League"
+    },
+    {
+      "id": "rec-0174",
+      "question": "How many times did first place change hands in 2013-14?",
+      "options": [
+        "25",
+        "4",
+        "38",
+        "12"
+      ],
+      "answer": 0,
+      "difficulty": "medium",
+      "topic": "Record books",
+      "club": null,
+      "verified": true,
+      "explanation": "It changed four times in 2012-13.",
+      "source": "https://en.wikipedia.org/wiki/2013%E2%80%9314_Premier_League"
+    },
+    {
+      "id": "goa-0179",
+      "question": "Samuel Eto'o scored a hat-trick for Chelsea in January 2014 against which club?",
+      "options": [
+        "Manchester United",
+        "Arsenal",
+        "Fulham",
+        "Newcastle United"
+      ],
+      "answer": 0,
+      "difficulty": "hard",
+      "topic": "Goals & records",
+      "club": null,
+      "verified": true,
+      "explanation": "Chelsea won 3-1.",
+      "source": "https://en.wikipedia.org/wiki/2013%E2%80%9314_Premier_League"
+    },
+    {
+      "id": "pla-0209",
+      "question": "Which two goalkeepers kept 16 clean sheets each in 2013-14?",
+      "options": [
+        "Petr Čech and Wojciech Szczęsny",
+        "Tim Howard and Hugo Lloris",
+        "David de Gea and Artur Boruc",
+        "Joe Hart and Simon Mignolet"
+      ],
+      "answer": 0,
+      "difficulty": "hard",
+      "topic": "Legends",
+      "club": null,
+      "verified": true,
+      "explanation": "Tim Howard had 15.",
+      "source": "https://en.wikipedia.org/wiki/2013%E2%80%9314_Premier_League"
+    },
+    {
+      "id": "pla-0210",
+      "question": "Which Sunderland striker was Player of the Month for April 2014?",
+      "options": [
+        "Connor Wickham",
+        "Steven Fletcher",
+        "Jozy Altidore",
+        "Fabio Borini"
+      ],
+      "answer": 0,
+      "difficulty": "hard",
+      "topic": "Legends",
+      "club": null,
+      "verified": true,
+      "explanation": "Sunderland stayed up.",
+      "source": "https://en.wikipedia.org/wiki/2013%E2%80%9314_Premier_League"
+    },
+    {
+      "id": "rec-0175",
+      "question": "Which Sunderland defender got the most red cards in 2013-14, three?",
+      "options": [
+        "John O'Shea",
+        "Phil Bardsley",
+        "Wes Brown",
+        "Lee Cattermole"
+      ],
+      "answer": 2,
+      "difficulty": "hard",
+      "topic": "Record books",
+      "club": null,
+      "verified": true,
+      "explanation": "Pablo Zabaleta got the most yellows, 11.",
+      "source": "https://en.wikipedia.org/wiki/2013%E2%80%9314_Premier_League"
+    },
+    {
+      "id": "clu-0103",
+      "question": "Which three clubs were promoted to the Premier League for 2013-14?",
+      "options": [
+        "Hull, Leicester and Crystal Palace",
+        "Cardiff, Watford and Crystal Palace",
+        "Cardiff, Hull and Burnley",
+        "Cardiff, Hull and Crystal Palace"
+      ],
+      "answer": 3,
+      "difficulty": "hard",
+      "topic": "Clubs & grounds",
+      "club": null,
+      "verified": true,
+      "explanation": "Only Cardiff went straight back down.",
+      "source": "https://en.wikipedia.org/wiki/2013%E2%80%9314_Premier_League"
     },
     {
       "id": "brighton-0001",

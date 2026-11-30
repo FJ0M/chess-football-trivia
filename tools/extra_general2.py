@@ -525,7 +525,6 @@ Q3 += [
 ("records",3,"Didier Drogba was the first player to score in how many FA Cup finals?","Four",["Three","Five","Six"],"His fourth came in 2012.",DD),
 ("players",3,"Which club did Didier Drogba play for and part-own in 2017?","Phoenix Rising",["Montreal Impact","Galatasaray","Shanghai Shenhua"],"He retired in 2018 aged 40.",DD),
 ("players",1,"Which shirt number was Cristiano Ronaldo given at Manchester United?","7",["9","10","28"],"He asked for 28, his Sporting number.",CR),
-("players",2,"In which year did Cristiano Ronaldo win his first Ballon d'Or, at Manchester United?","2008",["2006","2007","2009"],"He was the first United winner since George Best.",CR),
 ("cups",2,"Cristiano Ronaldo opened the scoring in the 2004 FA Cup final against which club?","Millwall",["Arsenal","Southampton","Chelsea"],"United won 3-0.",CR),
 ("players",3,"Cristiano Ronaldo made his Manchester United debut as a substitute against which club?","Bolton Wanderers",["Portsmouth","Newcastle United","Leicester City"],"United won 4-0 in August 2003.",CR),
 ("players",1,"Which country did Ryan Giggs play for?","Wales",["England","Scotland","Republic of Ireland"],"He won 64 caps and later managed them.",RG),
@@ -564,4 +563,110 @@ Q3 += [
 ("west-ham",2,"Paolo Di Canio won which award for stopping play when Everton's goalkeeper was injured?","FIFA Fair Play Award",["Ballon d'Or","PFA Merit Award","UEFA President's Award"],"It happened in December 2000.",PD),
 ("west-ham",3,"Which club did Paolo Di Canio manage from 2011 to 2013?","Swindon Town",["Sunderland","Lazio","Sheffield Wednesday"],"He then went to Sunderland.",PD),
 ("west-ham",3,"Which Scottish club did Paolo Di Canio play for in 1996-97?","Celtic",["Rangers","Hearts","Aberdeen"],"He won the SPFA Player of the Year.",PD),
+]
+
+# ---------- 2005-06 season ----------
+S0506 = W+"2005%E2%80%9306_FA_Premier_League"
+Q3 += [
+("titles",1,"Which club won the 2005-06 Premier League, retaining their title?","Chelsea",["Manchester United","Liverpool","Arsenal"],"It was their second Premier League title.",S0506),
+("goals",1,"Who won the 2005-06 Golden Boot with 27 goals?","Thierry Henry",["Ruud van Nistelrooy","Darren Bent","Wayne Rooney"],"It was presented at Arsenal's last game at Highbury.",S0506),
+("clubs",1,"Which stadium did Arsenal leave at the end of 2005-06?","Highbury",["White Hart Lane","Upton Park","Maine Road"],"They moved to the Emirates Stadium.",S0506),
+("west-ham",1,"Which club were promoted to the Premier League with Sunderland and Wigan for 2005-06?","West Ham United",["Ipswich Town","Leicester City","Crystal Palace"],"West Ham reached the FA Cup final that season.",S0506),
+("titles",2,"Where did Liverpool finish in 2005-06?","3rd",["2nd","4th","5th"],"They had 82 points, one behind Manchester United.",S0506),
+("clubs",2,"Which three clubs were relegated in 2005-06?","Birmingham, West Brom and Sunderland",["Birmingham, Portsmouth and Sunderland","West Brom, Wigan and Sunderland","Charlton, West Brom and Sunderland"],"Sunderland finished bottom on 15 points.",S0506),
+("west-ham",2,"How did West Ham qualify for the UEFA Cup in 2006?","As FA Cup runners-up",["By finishing 6th","Through the Fair Play ranking","By winning the Intertoto Cup"],"FA Cup winners Liverpool had already qualified for the Champions League.",S0506),
+("records",2,"How many points did bottom club Sunderland get in 2005-06?","15",["11","19","23"],"They won only three games.",S0506),
+("titles",2,"How many of their first 16 games did Chelsea win in 2005-06?","14",["10","12","16"],"They won the title by eight points.",S0506),
+("players",3,"Which Charlton striker was the first Player of the Month of 2005-06?","Darren Bent",["Jason Euell","Dennis Rommedahl","Marcus Bent"],"Stuart Pearce was Manager of the Month.",S0506),
+("moments",3,"Bottom club Sunderland drew 1-1 at Old Trafford in April 2006, ending whose title hopes?","Manchester United",["Liverpool","Arsenal","Chelsea"],"Chelsea retained the title.",S0506),
+("clubs",3,"Which club won the 2005-06 Fair Play League?","Charlton Athletic",["Arsenal","Fulham","Everton"],"Blackburn were the least sporting side.",S0506),
+("clubs",3,"Which club had the lowest average home attendance in 2005-06, 19,840?","Portsmouth",["Wigan Athletic","Fulham","Charlton Athletic"],"Manchester United had the highest, 68,765.",S0506),
+("managers",3,"Which Liverpool manager was Manager of the Month for November and December 2005?","Rafael Benítez",["Gérard Houllier","Roy Hodgson","Kenny Dalglish"],"Liverpool won the FA Cup that season.",S0506),
+("players",3,"Who was Premier League Player of the Month for April 2006?","Steven Gerrard",["Wayne Rooney","Thierry Henry","John Terry"],"Harry Redknapp was Manager of the Month.",S0506),
+]
+
+# ---------- 2006-07 season ----------
+S0607 = W+"2006%E2%80%9307_FA_Premier_League"
+Q3 += [
+("players",1,"Who was the Premier League Player of the Season for 2006-07?","Cristiano Ronaldo",["Didier Drogba","Cesc Fàbregas","Steven Gerrard"],"He also won four other individual awards that season.",S0607),
+("west-ham",2,"How much were West Ham fined by the Premier League over the Carlos Tevez affair?","£5.5 million",["£1 million","£10 million","£25 million"],"Tevez was found to have been ineligible.",S0607),
+("clubs",2,"Which three clubs were relegated in 2006-07?","Sheffield United, Charlton and Watford",["Sheffield United, West Ham and Watford","Charlton, Wigan and Watford","Sheffield United, Charlton and Fulham"],"Watford finished bottom on 28 points.",S0607),
+("records",2,"In February 2007 the league dropped which name and became simply the Premier League?","Premiership",["FA Carling Premiership","Premier Division","First Division"],"It also got a new logo and typeface.",S0607),
+("titles",2,"How many points did Manchester United finish with in 2006-07?","89",["83","86","91"],"Chelsea were second on 83.",S0607),
+("managers",2,"Who did Charlton appoint as manager on Christmas Eve 2006?","Alan Pardew",["Iain Dowie","Les Reed","Alan Curbishley"],"Charlton were relegated.",S0607),
+("players",3,"Who kept the most clean sheets in 2006-07, with 19?","Pepe Reina",["Petr Čech","Edwin van der Sar","Paul Robinson"],"He played for Liverpool.",S0607),
+("players",3,"Who scored the last goal of 2006-07, a penalty for Liverpool against Charlton?","Harry Kewell",["Peter Crouch","Steven Gerrard","Dirk Kuyt"],"It was on 13 May 2007.",S0607),
+("managers",3,"Which Reading manager was Manager of the Month twice in 2006-07?","Steve Coppell",["Brendan Rodgers","Brian McDermott","Alan Pardew"],"Reading finished 8th in their first top-flight season.",S0607),
+("players",3,"Which two Tottenham strikers shared Player of the Month for April 2007?","Robbie Keane and Dimitar Berbatov",["Jermain Defoe and Robbie Keane","Dimitar Berbatov and Darren Bent","Mido and Jermain Defoe"],"Martin O'Neill was Manager of the Month.",S0607),
+("clubs",3,"Which club had the most defeats in 2006-07, 21, but still stayed up?","West Ham United",["Wigan Athletic","Fulham","Charlton Athletic"],"They won seven of their last nine games.",S0607),
+]
+
+# ---------- 2007-08 season ----------
+S0708 = W+"2007%E2%80%9308_Premier_League"
+Q3 += [
+("titles",1,"Which club won the 2007-08 Premier League?","Manchester United",["Chelsea","Arsenal","Liverpool"],"They beat Wigan 2-0 on the final day.",S0708),
+("clubs",1,"Which club won just one league game in 2007-08 and finished on 11 points?","Derby County",["Birmingham City","Reading","Sunderland"],"It is the lowest total in top-flight history.",S0708),
+("players",1,"Who won the PFA Players' Player and FWA Footballer of the Year awards in 2008?","Cristiano Ronaldo",["Fernando Torres","Cesc Fàbregas","Frank Lampard"],"He won both for a second season in a row.",S0708),
+("clubs",2,"Which three clubs were relegated in 2007-08?","Reading, Birmingham and Derby",["Reading, Fulham and Derby","Bolton, Birmingham and Derby","Sunderland, Birmingham and Derby"],"Derby went down in March.",S0708),
+("goals",2,"Which two players were joint second in the 2007-08 scoring charts with 24?","Emmanuel Adebayor and Fernando Torres",["Fernando Torres and Wayne Rooney","Emmanuel Adebayor and Roque Santa Cruz","Frank Lampard and Fernando Torres"],"Cristiano Ronaldo won the Golden Boot with 31.",S0708),
+("goals",2,"Which Blackburn striker scored 19 league goals in 2007-08?","Roque Santa Cruz",["Benni McCarthy","Jason Roberts","David Bentley"],"He was Player of the Month for December.",S0708),
+("players",2,"Who won the 2008 PFA Young Player of the Year?","Cesc Fàbregas",["Micah Richards","Gabriel Agbonlahor","Ashley Young"],"He played for Arsenal.",S0708),
+("goals",3,"Which Portsmouth striker scored two hat-tricks in 2007-08?","Benjani",["Jermain Defoe","Kanu","David Nugent"],"Torres and Adebayor also scored two each.",S0708),
+("players",3,"Which Manchester City defender was the first Player of the Month of 2007-08?","Micah Richards",["Richard Dunne","Vedran Ćorluka","Nedum Onuoha"],"Sven-Göran Eriksson was Manager of the Month.",S0708),
+("players",3,"Which Aston Villa winger was Player of the Month for April 2008?","Ashley Young",["Gabriel Agbonlahor","Stewart Downing","Gareth Barry"],"Avram Grant was Manager of the Month.",S0708),
+("records",3,"Which club got the most yellow cards in 2007-08, 85?","Middlesbrough",["Blackburn Rovers","Bolton Wanderers","Chelsea"],"Everton got the fewest, 40.",S0708),
+("managers",3,"Who did Derby appoint in November 2007 after Billy Davies left?","Paul Jewell",["Nigel Clough","Steve McClaren","Gary Megson"],"Derby still finished bottom.",S0708),
+("managers",3,"Who replaced Sammy Lee as Bolton manager in October 2007?","Gary Megson",["Owen Coyle","Sam Allardyce","Phil Brown"],"Bolton stayed up.",S0708),
+]
+
+# ---------- 2009-10 season ----------
+S0910 = W+"2009%E2%80%9310_Premier_League"
+Q3 += [
+("titles",1,"Which club won the 2009-10 Premier League?","Chelsea",["Manchester United","Arsenal","Tottenham Hotspur"],"They won it by one point.",S0910),
+("clubs",2,"Which three clubs were relegated in 2009-10?","Portsmouth, Hull and Burnley",["Portsmouth, Wigan and Burnley","Hull, Wolves and Burnley","Portsmouth, Hull and West Ham"],"Portsmouth went down first.",S0910),
+("clubs",2,"How many points were Portsmouth docked in 2009-10 for entering administration?","9",["3","10","15"],"They finished bottom.",S0910),
+("managers",2,"Who replaced Mark Hughes as Manchester City manager in December 2009?","Roberto Mancini",["Manuel Pellegrini","Sven-Göran Eriksson","Stuart Pearce"],"City finished 5th.",S0910),
+("managers",2,"Who replaced Gary Megson as Bolton manager in January 2010?","Owen Coyle",["Sam Allardyce","Phil Brown","Steve Bruce"],"Coyle left Burnley to take the job.",S0910),
+("titles",2,"Where did Liverpool finish in 2009-10?","7th",["4th","5th","6th"],"They missed the Champions League for the first time since 2003-04.",S0910),
+("titles",3,"Which club finished 6th in 2009-10?","Aston Villa",["Manchester City","Everton","Liverpool"],"Villa had 64 points.",S0910),
+("players",3,"Which Fulham goalkeeper was Player of the Month for February 2010?","Mark Schwarzer",["David Stockdale","Edwin van der Sar","Tony Warner"],"Roy Hodgson was Manager of the Month.",S0910),
+("players",3,"Which Hull midfielder was Player of the Month for November 2009?","Jimmy Bullard",["Geovanni","Stephen Hunt","George Boateng"],"Ancelotti was Manager of the Month.",S0910),
+("managers",3,"Who replaced Paul Hart as Portsmouth manager in November 2009?","Avram Grant",["Tony Adams","Steve Cotterill","Harry Redknapp"],"Portsmouth were relegated.",S0910),
+("records",3,"How long did Portsmouth go without a point at the start of 2009-10, a Premier League worst at the time?","7 games",["5 games","9 games","10 games"],"They finally beat Wolves 1-0 in October.",S0910),
+]
+
+# ---------- 2012-13 season ----------
+S1213 = W+"2012%E2%80%9313_Premier_League"
+Q3 += [
+("titles",1,"Which club won the 2012-13 Premier League?","Manchester United",["Manchester City","Chelsea","Arsenal"],"It was their 13th Premier League title.",S1213),
+("managers",1,"Which manager announced his retirement in May 2013 after 13 Premier League titles?","Sir Alex Ferguson",["Arsène Wenger","David Moyes","Harry Redknapp"],"His last game was a 5-5 draw at West Brom.",S1213),
+("players",1,"Who won the PFA Players' Player and FWA Footballer of the Year awards in 2013?","Gareth Bale",["Robin van Persie","Luis Suárez","Juan Mata"],"He played for Tottenham.",S1213),
+("goals",2,"Who was second in the 2012-13 scoring charts with 23 goals?","Luis Suárez",["Gareth Bale","Christian Benteke","Michu"],"Van Persie won the Golden Boot with 26.",S1213),
+("goals",2,"How many league goals did Swansea's Michu score in 2012-13?","18",["12","15","21"],"He scored the first goal of the season.",S1213),
+("clubs",2,"Which three clubs were promoted to the Premier League for 2012-13?","Reading, Southampton and West Ham",["Reading, Southampton and Swansea","Norwich, Southampton and West Ham","Reading, Hull and West Ham"],"They replaced Bolton, Blackburn and Wolves.",S1213),
+("goals",2,"Luis Suárez scored a hat-trick at which ground in September 2012, his second in a row there?","Carrow Road",["Loftus Road","The Hawthorns","Craven Cottage"],"Liverpool won 5-2 at Norwich.",S1213),
+("players",3,"Who kept the most clean sheets in 2012-13, with 18?","Joe Hart",["Petr Čech","Pepe Reina","David de Gea"],"He won the Golden Glove.",S1213),
+("players",3,"Which Reading striker was Player of the Month for January 2013?","Adam Le Fondre",["Pavel Pogrebnyak","Jimmy Kébé","Noel Hunt"],"Brian McDermott was Manager of the Month.",S1213),
+("players",3,"Which Sunderland striker was Player of the Month for September 2012?","Steven Fletcher",["Stéphane Sessègnon","Adam Johnson","Connor Wickham"],"David Moyes was Manager of the Month.",S1213),
+("managers",3,"Who returned as Reading manager in March 2013, two months after Southampton sacked him?","Nigel Adkins",["Brian McDermott","Steve Coppell","Brendan Rodgers"],"Reading were still relegated.",S1213),
+("moments",3,"Which club ended the 2012-13 season with the longest winless run, 16 games?","Queens Park Rangers",["Reading","Wigan Athletic","Aston Villa"],"QPR finished bottom.",S1213),
+]
+
+# ---------- 2013-14 season ----------
+S1314 = W+"2013%E2%80%9314_Premier_League"
+Q3 += [
+("goals",1,"Who won the 2013-14 Golden Boot with 31 goals?","Luis Suárez",["Daniel Sturridge","Yaya Touré","Sergio Agüero"],"He was also Player of the Season.",S1314),
+("managers",1,"Which Manchester United manager was sacked in April 2014?","David Moyes",["Louis van Gaal","Ryan Giggs","José Mourinho"],"Ryan Giggs became interim player-manager.",S1314),
+("clubs",1,"Which three clubs were relegated in 2013-14?","Norwich, Fulham and Cardiff",["Norwich, Sunderland and Cardiff","Hull, Fulham and Cardiff","Norwich, Fulham and Crystal Palace"],"Cardiff finished bottom.",S1314),
+("titles",2,"How many points did Manchester City finish with in 2013-14?","86",["84","89","90"],"Liverpool were two points behind.",S1314),
+("goals",2,"Which Stoke goalkeeper scored after 12 seconds against Southampton in November 2013?","Asmir Begović",["Thomas Sørensen","Jack Butland","Shay Given"],"It was the fastest goal of the season.",S1314),
+("goals",2,"Luis Suárez scored four in a 5-1 win over which club in December 2013?","Norwich City",["Cardiff City","Fulham","West Ham United"],"Liverpool finished second.",S1314),
+("managers",2,"Who replaced André Villas-Boas as Tottenham manager in December 2013?","Tim Sherwood",["Mauricio Pochettino","Harry Redknapp","Juande Ramos"],"Spurs finished 6th.",S1314),
+("managers",2,"Which Crystal Palace manager was Manager of the Season for 2013-14?","Tony Pulis",["Ian Holloway","Neil Warnock","Alan Pardew"],"Palace had just been promoted.",S1314),
+("records",2,"How many times did first place change hands in 2013-14?","25",["4","12","38"],"It changed four times in 2012-13.",S1314),
+("goals",3,"Samuel Eto'o scored a hat-trick for Chelsea in January 2014 against which club?","Manchester United",["Newcastle United","Fulham","Arsenal"],"Chelsea won 3-1.",S1314),
+("players",3,"Which two goalkeepers kept 16 clean sheets each in 2013-14?","Petr Čech and Wojciech Szczęsny",["Joe Hart and Simon Mignolet","Tim Howard and Hugo Lloris","David de Gea and Artur Boruc"],"Tim Howard had 15.",S1314),
+("players",3,"Which Sunderland striker was Player of the Month for April 2014?","Connor Wickham",["Fabio Borini","Jozy Altidore","Steven Fletcher"],"Sunderland stayed up.",S1314),
+("records",3,"Which Sunderland defender got the most red cards in 2013-14, three?","Wes Brown",["John O'Shea","Lee Cattermole","Phil Bardsley"],"Pablo Zabaleta got the most yellows, 11.",S1314),
+("clubs",3,"Which three clubs were promoted to the Premier League for 2013-14?","Cardiff, Hull and Crystal Palace",["Cardiff, Watford and Crystal Palace","Hull, Leicester and Crystal Palace","Cardiff, Hull and Burnley"],"Only Cardiff went straight back down.",S1314),
 ]
