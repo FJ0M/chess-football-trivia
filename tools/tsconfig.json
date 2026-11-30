@@ -1,0 +1,10 @@
+{
+  // Type-checks the playtest scripts, which run on Node and import the game code.
+  // Run with `npm run typecheck` (CI does too).
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "types": ["node", "vite/client"],
+    "lib": ["ES2022", "DOM", "DOM.Iterable"]
+  },
+  "include": ["playtest/**/*.ts", "../src/**/*.d.ts"]
+}

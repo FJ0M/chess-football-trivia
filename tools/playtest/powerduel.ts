@@ -9,6 +9,7 @@
 // <bot> is a ladder bot id, e.g. "mo-mate".
 
 import { createBotWith, type Bot } from "../../src/bots/bot";
+import { choosePowerUp } from "./powerUps";
 import type { UciEngine } from "../../src/bots/engine";
 import { botPowerOptions } from "../../src/game/botPowers";
 import { POWER_UPS } from "../../src/game/powerups";
@@ -101,8 +102,8 @@ async function main() {
   let leads = 0, leaderWins = 0;
   for (let i = 0; i < GAMES; i++) {
     const smartWhite = i % 2 === 0;
-    const smart: Side = { bot: createBotWith(id, eA, rng), engine: eA, smart: true };
-    const old: Side = { bot: createBotWith(id, eB, rng), engine: eB, smart: false };
+    const smart: Side = { bot: createBotWith(id, eA, rng, undefined, choosePowerUp), engine: eA, smart: true };
+    const old: Side = { bot: createBotWith(id, eB, rng, undefined, choosePowerUp), engine: eB, smart: false };
     const sides = smartWhite ? { white: smart, black: old } : { white: old, black: smart };
     const r = await play(sides, rng);
     const s = smartWhite ? r.white : 1 - r.white;

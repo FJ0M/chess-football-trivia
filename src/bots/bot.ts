@@ -1,7 +1,6 @@
 import type { Analyser } from "./engine";
 import { legalMoves, moveFeatures, normaliseUci, pickMove, positionFromFen, type Rng } from "./movePicker";
 import { BOT_PROFILES } from "./profiles";
-import { choosePowerUp } from "./powerUps";
 import { FORM_CP, planPowerUp } from "./planner";
 import { Talker } from "./talk";
 import { answerQuestion, chooseCard, expectedQuestionForm } from "./trivia";
@@ -47,12 +46,26 @@ export interface Bot {
   say(moment: TalkMoment): string | null;
 }
 
+/**
+ * A rule-of-thumb power-up picker for callers that don't pass every option (the playtest
+ * scripts use the old one in tools/playtest/powerUps.ts). The app always passes options.
+ */
+export type PowerUpRules = (
+  profile: BotProfile,
+  req: PowerUpRequest,
+  rng: Rng,
+  lastMoveLossCp: number,
+  ctx: { bootForm?: number },
+) => PowerUpChoice | null;
+
 export function createBotWith(
   id: BotId,
   engine: Analyser,
   rng: Rng = Math.random,
   /** Override the profile (the playtest uses this to try custom strengths). */
   profile: BotProfile = BOT_PROFILES[id],
+  /** Used when the game gives no options or the engine plan fails. Without it the bot buys nothing then. */
+  powerUpRules?: PowerUpRules,
 ): Bot {
   const { chess, trivia } = profile;
   const talker = new Talker(id, profile.clubName, rng);
@@ -134,7 +147,8 @@ export function createBotWith(
       const full = { ...req, evalCp, lastMoveEvalDrop: drop };
       // Golden Boot doubles the next right answer, so it's worth about one question's Form.
       const bootForm = expectedQuestionForm(trivia);
-      if (!req.options) return choosePowerUp(profile, full, rng, lastLossCp, { bootForm });
+      const fallback = () => powerUpRules?.(profile, full, rng, lastLossCp, { bootForm }) ?? null;
+      if (!req.options) return fallback();
 
       // The game gave us every option: try them all with the engine and buy the best value.
       if (req.timed && (req.clockMs ?? Infinity) < 60000 && req.available.some((a) => a.id === "fergie-time")) return { id: "fergie-time" };
@@ -150,7 +164,8 @@ export function createBotWith(
         const planned = await planPowerUp(engine, profile, chess, { form: req.form, base: req.options.base, options: req.options.options }, rng, extra);
         return planned?.choice ?? null;
       } catch {
-        return choosePowerUp(profile, full, rng, lastLossCp, { bootForm });
+        // The engine failed: skip buying this turn rather than guess.
+        return fallback();
       }
     },
 

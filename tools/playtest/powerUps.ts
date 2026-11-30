@@ -1,12 +1,12 @@
-// Which power-up a bot buys before its move, and what it targets.
-// The game validates every pick and ignores an invalid one, so this only has
-// to make sensible choices, not enforce the rules.
+// The old rule-of-thumb power-up picker, kept for the playtest scripts only.
+// The app always passes bots every option and lets the engine plan (src/bots/planner.ts);
+// the playtests pass this to createBotWith to compare against it or to run simplified rules.
 
 import type { Chess } from "chessops/chess";
 import type { Color, Square } from "chessops/types";
 import { makeSquare, opposite, squareRank } from "chessops/util";
-import { PIECE_VALUE, positionFromFen, type Rng } from "./movePicker";
-import type { BotProfile, PowerUpChoice, PowerUpId, PowerUpRequest } from "./types";
+import { PIECE_VALUE, positionFromFen, type Rng } from "../../src/bots/movePicker";
+import type { BotProfile, PowerUpChoice, PowerUpId, PowerUpRequest } from "../../src/bots/types";
 
 /** Chance per turn that the bot buys something when it can. Keeps bots from spending every single turn. */
 const SPEND_CHANCE = 0.6;
