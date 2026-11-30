@@ -590,6 +590,9 @@ Q = [
 sys.path.insert(0, __import__("os").path.dirname(__import__("os").path.abspath(__file__)))
 from extra_general import Q2
 Q += Q2
+# Third batch (2026-11-30), appended after Q2 so existing ids stay stable.
+from extra_general2 import Q3
+Q += Q3
 
 TOPICS = {"titles":"Title races","goals":"Goals & records","players":"Legends","transfers":"Transfers","managers":"Managers","moments":"Big moments","clubs":"Clubs & grounds","cups":"Cups & Europe",
           "worldcup":"World Cup","euros":"Euros","intl":"International cups","streets":"These Streets Won't Forget","records":"Record books"}

@@ -1,0 +1,410 @@
+"""Third batch of general and West Ham questions (2026-11-30), appended after Q2 in build_questions.py.
+Entry: (category, difficulty 1-3, question, correct, [3 wrong], explanation, source_url).
+Written only from facts read on the source page on 2026-11-30. This batch leans towards easy questions,
+because the general bank had far fewer easy questions than medium or hard ones."""
+W = "https://en.wikipedia.org/wiki/"
+S1415 = W+"2014%E2%80%9315_Premier_League"
+
+Q3 = []
+Q3 += [
+# ---------- 2014-15 season ----------
+("titles",1,"Which club won the 2014-15 Premier League?","Chelsea",["Manchester City","Arsenal","Manchester United"],"It was Chelsea's fourth Premier League title and their first since 2010.",S1415),
+("players",1,"Who was the Premier League Player of the Season for 2014-15?","Eden Hazard",["Sergio Agüero","Harry Kane","Diego Costa"],"He also won the PFA and FWA awards.",S1415),
+("players",2,"Who won both the PFA Players' Player and FWA Footballer of the Year awards in 2015?","Eden Hazard",["Harry Kane","Sergio Agüero","Alexis Sánchez"],"Chelsea won the league by eight points.",S1415),
+("goals",2,"Who was second in the 2014-15 Premier League scoring charts, with 21 goals?","Harry Kane",["Diego Costa","Charlie Austin","Alexis Sánchez"],"Agüero won the Golden Boot with 26.",S1415),
+("managers",2,"Who did Tottenham appoint in May 2014 after sacking Tim Sherwood?","Mauricio Pochettino",["André Villas-Boas","Harry Redknapp","Ange Postecoglou"],"Pochettino joined from Southampton.",S1415),
+("titles",2,"How many points did Chelsea finish with when winning the 2014-15 title?","87",["93","95","91"],"They won 26, drew 9 and lost just 3.",S1415),
+("titles",2,"Where did Arsenal finish in 2014-15?","3rd",["2nd","4th","5th"],"They finished on 75 points.",S1415),
+("titles",2,"Where did Liverpool finish in 2014-15?","6th",["4th","5th","8th"],"They finished on 62 points, behind Tottenham.",S1415),
+("titles",3,"Which club finished 7th in 2014-15 on 60 points?","Southampton",["Swansea City","Stoke City","West Ham United"],"They qualified for the Europa League.",S1415),
+("goals",2,"Which club scored the most Premier League goals in 2014-15, with 83?","Manchester City",["Chelsea","Arsenal","Manchester United"],"Champions Chelsea scored 73.",S1415),
+("clubs",2,"Which of these clubs was promoted to the Premier League for 2014-15?","Leicester City",["Norwich City","Fulham","Cardiff City"],"Leicester, Burnley and QPR replaced Norwich, Fulham and Cardiff.",S1415),
+("clubs",2,"Which club were relegated in 2015 with the worst goal difference in the league, -31?","Queens Park Rangers",["Burnley","Hull City","Aston Villa"],"QPR finished bottom on 30 points.",S1415),
+("records",3,"Which Sunderland midfielder got the most yellow cards in 2014-15, with 14?","Lee Cattermole",["Jack Rodwell","Sebastian Larsson","Wes Brown"],"Five players shared the most red cards, with two each.",S1415),
+("goals",3,"Sadio Mané scored a hat-trick as Southampton beat which club 6-1 in May 2015?","Aston Villa",["Sunderland","Newcastle United","Hull City"],"Southampton finished 7th.",S1415),
+("goals",3,"Theo Walcott scored a hat-trick on the final day of 2014-15 against which club?","West Bromwich Albion",["Sunderland","Aston Villa","Hull City"],"Arsenal won 4-1.",S1415),
+("goals",3,"Harry Kane scored a hat-trick as Tottenham beat which club 4-3 in March 2015?","Leicester City",["Aston Villa","Newcastle United","Swansea City"],"It was the first of many Kane hat-tricks.",S1415),
+("goals",3,"Diego Costa's first Premier League hat-trick came in a 4-2 win over which club in September 2014?","Swansea City",["Everton","Burnley","Leicester City"],"Costa scored 20 league goals that season.",S1415),
+("moments",3,"Chelsea won 5-0 away at which club in January 2015, the biggest away win of 2014-15?","Swansea City",["Sunderland","Aston Villa","Hull City"],"Southampton's 8-0 over Sunderland was the biggest home win.",S1415),
+("moments",3,"Which club won 1-0 at Old Trafford in May 2015 in front of the season's biggest crowd, 75,454?","West Bromwich Albion",["Swansea City","Leicester City","Sunderland"],"Tony Pulis was West Brom's manager.",S1415),
+("managers",3,"Which Swansea manager was the first Manager of the Month of 2014-15, in August?","Garry Monk",["Michael Laudrup","Brendan Rodgers","Francesco Guidolin"],"Diego Costa was Player of the Month.",S1415),
+("managers",3,"Who was Premier League Manager of the Month for April 2015?","Nigel Pearson",["José Mourinho","Ronald Koeman","Tony Pulis"],"Leicester won four games in a row that month to climb off the bottom.",S1415),
+("players",3,"Which Aston Villa striker was Premier League Player of the Month for April 2015?","Christian Benteke",["Gabriel Agbonlahor","Darren Bent","Andreas Weimann"],"Nigel Pearson won the manager award.",S1415),
+("players",3,"Which Southampton striker was Premier League Player of the Month for September 2014?","Graziano Pellè",["Shane Long","Jay Rodriguez","Rickie Lambert"],"Ronald Koeman was Manager of the Month.",S1415),
+]
+
+# ---------- 2003-04 season ----------
+S0304 = W+"2003%E2%80%9304_FA_Premier_League"
+Q3 += [
+("goals",1,"Who was the Premier League's top scorer in 2003-04, with 30 goals?","Thierry Henry",["Alan Shearer","Ruud van Nistelrooy","Michael Owen"],"Alan Shearer was second with 22.",S0304),
+("players",1,"Who won both the PFA Players' Player and FWA Footballer of the Year awards in 2004?","Thierry Henry",["Frank Lampard","Patrick Vieira","Alan Shearer"],"Arsenal went the whole league season unbeaten.",S0304),
+("managers",1,"Who managed Arsenal's unbeaten 2003-04 side?","Arsène Wenger",["Sir Alex Ferguson","Claudio Ranieri","Gérard Houllier"],"Wenger was named Manager of the Year.",S0304),
+("titles",2,"By how many points did Arsenal win the 2003-04 title?","11",["5","8","15"],"Chelsea finished second on 79 points.",S0304),
+("titles",2,"Where did Liverpool finish in 2003-04?","4th",["3rd","5th","6th"],"They took the last Champions League place on 60 points.",S0304),
+("clubs",2,"Which club moved from Maine Road to a new stadium for the 2003-04 season?","Manchester City",["Southampton","Arsenal","Leicester City"],"They had played at Maine Road for 80 years.",S0304),
+("clubs",2,"Which club conceded the most goals in 2003-04, with 79, and were relegated?","Leeds United",["Wolverhampton Wanderers","Leicester City","Portsmouth"],"They had reached the Champions League semi-finals three seasons earlier.",S0304),
+("clubs",3,"Which of these clubs was promoted to the Premier League for 2003-04?","Portsmouth",["Sunderland","West Ham United","West Bromwich Albion"],"Portsmouth went up with Leicester and Wolves.",S0304),
+("clubs",2,"Who became Chelsea's owner and spent about £100 million on new players in 2003?","Roman Abramovich",["Mohamed Al-Fayed","Malcolm Glazer","Sheikh Mansour"],"Chelsea finished second that season.",S0304),
+("players",3,"Which Manchester United defender missed the final four months of 2003-04 after refusing a drugs test?","Rio Ferdinand",["Wes Brown","Gary Neville","Mikaël Silvestre"],"United finished third.",S0304),
+("goals",3,"Which Birmingham striker scored 17 Premier League goals in 2003-04?","Mikael Forssell",["Emile Heskey","Dwight Yorke","Clinton Morrison"],"He was Player of the Month for March 2004.",S0304),
+("moments",3,"Which club won 5-0 away at Wolves in September 2003, the biggest away win of 2003-04?","Chelsea",["Arsenal","Manchester United","Aston Villa"],"Aston Villa also won 5-0 at Leicester that season.",S0304),
+("moments",3,"Manchester City beat which club 6-2 in October 2003, the highest-scoring game of 2003-04?","Bolton Wanderers",["Leeds United","Wolverhampton Wanderers","Everton"],"City still had a 14-game winless run that season.",S0304),
+("managers",2,"Who replaced Glenn Hoddle at Tottenham in September 2003?","David Pleat",["Martin Jol","Jacques Santini","Harry Redknapp"],"Hoddle was sacked on 22 September 2003.",S0304),
+("managers",2,"Who did Aston Villa appoint in May 2003 after Graham Taylor resigned?","David O'Leary",["Martin O'Neill","Gérard Houllier","Alex McLeish"],"O'Leary had managed Leeds.",S0304),
+("players",3,"Which Bolton playmaker was Premier League Player of the Month for November 2003?","Jay-Jay Okocha",["Youri Djorkaeff","Iván Campo","Kevin Davies"],"Sam Allardyce was Manager of the Month.",S0304),
+("players",3,"Which two Arsenal players shared Player of the Month for February 2004?","Dennis Bergkamp and Edu",["Thierry Henry and Robert Pires","Patrick Vieira and Sol Campbell","Freddie Ljungberg and Ashley Cole"],"Wenger was Manager of the Month too.",S0304),
+("players",3,"Which Portsmouth striker was the first Player of the Month of 2003-04?","Teddy Sheringham",["Yakubu","Svetoslav Todorov","Jason Roberts"],"He won it for August 2003.",S0304),
+("managers",3,"Which Portsmouth manager was Manager of the Month for April 2004?","Harry Redknapp",["Velimir Zajec","Alain Perrin","Tony Pulis"],"Portsmouth finished 13th in their first Premier League season.",S0304),
+("players",3,"Which two goalkeepers kept the most clean sheets in 2003-04, with 15 each?","Jens Lehmann and Edwin van der Sar",["Petr Čech and Tim Howard","Shay Given and Carlo Cudicini","David James and Brad Friedel"],"Van der Sar was at Fulham.",S0304),
+("records",3,"Which club had the longest losing run of 2003-04, six games?","Leeds United",["Wolverhampton Wanderers","Leicester City","Manchester City"],"Leeds were relegated after 14 years in the top flight.",S0304),
+]
+
+# ---------- 2004-05 season ----------
+S0405 = W+"2004%E2%80%9305_FA_Premier_League"
+Q3 += [
+("managers",1,"Who managed Chelsea to the 2004-05 title in his first season?","José Mourinho",["Claudio Ranieri","Guus Hiddink","Avram Grant"],"Chelsea also won the League Cup.",S0405),
+("goals",1,"Who won the 2004-05 Golden Boot with 25 goals?","Thierry Henry",["Andy Johnson","Frank Lampard","Robert Pires"],"It was his third Golden Boot.",S0405),
+("players",1,"Who was the Premier League Player of the Season for 2004-05?","Frank Lampard",["John Terry","Thierry Henry","Steven Gerrard"],"Mourinho was Manager of the Season.",S0405),
+("moments",1,"Which club ended Arsenal's 49-game unbeaten run in October 2004?","Manchester United",["Chelsea","Liverpool","Bolton Wanderers"],"United won 2-0 at Old Trafford.",S0405),
+("records",2,"How many league games did Chelsea win in 2004-05, a record at the time?","29",["26","27","30"],"They got 95 points.",S0405),
+("players",2,"Which goalkeeper won the Golden Glove in his debut Chelsea season, 2004-05?","Petr Čech",["Carlo Cudicini","Jens Lehmann","Edwin van der Sar"],"Chelsea conceded only 15 league goals.",S0405),
+("goals",2,"Which club scored the most Premier League goals in 2004-05, with 87?","Arsenal",["Chelsea","Manchester United","Liverpool"],"Arsenal finished second on 83 points.",S0405),
+("managers",2,"Who did Liverpool appoint as manager in June 2004?","Rafael Benítez",["Gérard Houllier","Roy Hodgson","Kenny Dalglish"],"He replaced Gérard Houllier.",S0405),
+("managers",2,"Who did Chelsea sack in 2004 before appointing José Mourinho?","Claudio Ranieri",["Gianluca Vialli","Ruud Gullit","Glenn Hoddle"],"Mourinho was appointed on 2 June 2004.",S0405),
+("clubs",2,"Which club were bottom at Christmas 2004 but survived by beating Portsmouth on the final day?","West Bromwich Albion",["Norwich City","Crystal Palace","Southampton"],"They were the first club to stay up after being bottom at Christmas.",S0405),
+("clubs",2,"Which club lost 6-0 at Fulham on the final day of 2004-05 and went down?","Norwich City",["Southampton","Crystal Palace","West Bromwich Albion"],"Southampton and Crystal Palace were relegated too.",S0405),
+("clubs",3,"Which club finished 6th in 2004-05 and qualified for the UEFA Cup?","Bolton Wanderers",["Middlesbrough","Tottenham Hotspur","Manchester City"],"Middlesbrough were 7th.",S0405),
+("managers",3,"Who replaced Steve Wigley as Southampton manager in December 2004?","Harry Redknapp",["Paul Sturrock","Gordon Strachan","George Burley"],"Redknapp had quit Portsmouth the month before.",S0405),
+("managers",3,"Who succeeded Velimir Zajec as Portsmouth manager in April 2005?","Alain Perrin",["Harry Redknapp","Tony Adams","Paul Hart"],"Zajec had followed Harry Redknapp.",S0405),
+("managers",3,"Who did Tottenham appoint in June 2004, before he resigned in November?","Jacques Santini",["Martin Jol","David Pleat","Juande Ramos"],"Martin Jol replaced him.",S0405),
+("players",3,"Which Chelsea winger was Player of the Month for November 2004?","Arjen Robben",["Damien Duff","Joe Cole","Shaun Wright-Phillips"],"Mourinho was Manager of the Month.",S0405),
+("players",3,"Which Arsenal forward was the first Player of the Month of 2004-05, in August?","José Antonio Reyes",["Thierry Henry","Robin van Persie","Dennis Bergkamp"],"Wenger was Manager of the Month.",S0405),
+("records",3,"Chelsea set a record in 2004-05 for consecutive away wins. How many?","9",["6","7","11"],"Their unbeaten run of 29 was the season's longest.",S0405),
+("records",3,"Which club had the longest winless run of 2004-05, 15 games, and still stayed up?","West Bromwich Albion",["Norwich City","Crystal Palace","Blackburn Rovers"],"They survived on the final day.",S0405),
+("clubs",3,"Which club were the least sporting side of 2004-05 in the Fair Play table?","Blackburn Rovers",["Bolton Wanderers","Arsenal","Portsmouth"],"Arsenal won the Fair Play Award for the second year in a row.",S0405),
+]
+
+# ---------- 2011-12 season ----------
+S1112 = W+"2011%E2%80%9312_Premier_League"
+Q3 += [
+("titles",2,"How many points did both Manchester clubs finish on in 2011-12?","89",["86","91","93"],"City won the title on goal difference.",S1112),
+("titles",2,"Where did Chelsea finish in 2011-12?","6th",["4th","5th","3rd"],"They finished on 64 points.",S1112),
+("titles",2,"Which club finished 5th in 2011-12 under Alan Pardew?","Newcastle United",["Everton","Liverpool","Tottenham Hotspur"],"Pardew was Manager of the Season.",S1112),
+("clubs",2,"Which club were relegated first in 2011-12, after a 2-0 loss to Manchester City?","Wolverhampton Wanderers",["Blackburn Rovers","Bolton Wanderers","Wigan Athletic"],"They finished bottom on 25 points.",S1112),
+("players",2,"Who won the PFA Players' Player and FWA Footballer of the Year awards in 2012?","Robin van Persie",["Wayne Rooney","Vincent Kompany","David Silva"],"He also won the PFA Fans' award.",S1112),
+("goals",2,"Which Manchester United striker scored five in a 5-0 win over Wigan on Boxing Day 2011?","Dimitar Berbatov",["Wayne Rooney","Javier Hernández","Danny Welbeck"],"United had the season's longest winning run, eight games.",S1112),
+("goals",3,"Which Fulham player scored 17 Premier League goals in 2011-12?","Clint Dempsey",["Bobby Zamora","Moussa Dembélé","Andy Johnson"],"Adebayor and Yakubu also scored 17.",S1112),
+("goals",3,"Which Norwich striker scored 15 Premier League goals in 2011-12?","Grant Holt",["Steve Morison","Anthony Pilkington","Simeon Jackson"],"Norwich finished 12th after promotion.",S1112),
+("players",3,"Which goalkeeper kept the most clean sheets in 2011-12, with 17?","Joe Hart",["Tim Krul","Brad Friedel","Michel Vorm"],"Tim Krul had 15.",S1112),
+("records",2,"How long was Luis Suárez banned in 2011-12 for racially abusing Patrice Evra?","Eight matches",["Four matches","Six matches","Ten matches"],"Suárez played for Liverpool.",S1112),
+("clubs",3,"Swansea won promotion to the 2011-12 Premier League by beating which club in the play-off final?","Reading",["Cardiff City","Nottingham Forest","Leeds United"],"Swansea won 4-2.",S1112),
+("managers",2,"Who replaced Neil Warnock as QPR manager in January 2012?","Mark Hughes",["Harry Redknapp","Mick McCarthy","Steve McClaren"],"QPR stayed up on the final day.",S1112),
+("managers",2,"Who did Chelsea appoint in June 2011 after sacking Carlo Ancelotti?","André Villas-Boas",["Roberto Di Matteo","Guus Hiddink","Rafael Benítez"],"Villas-Boas was sacked in March 2012.",S1112),
+("managers",3,"Who replaced Mick McCarthy as Wolves manager in February 2012?","Terry Connor",["Ståle Solbakken","Dean Saunders","Kenny Jackett"],"Wolves finished bottom.",S1112),
+("managers",3,"Who replaced Mark Hughes as Fulham manager in June 2011?","Martin Jol",["Roy Hodgson","René Meulensteen","Lawrie Sanchez"],"Hughes later joined QPR.",S1112),
+("players",3,"Which Tottenham winger was Premier League Player of the Month for January 2012?","Gareth Bale",["Aaron Lennon","Luka Modrić","Rafael van der Vaart"],"Brendan Rodgers was Manager of the Month.",S1112),
+("players",3,"Which Everton striker was Premier League Player of the Month for April 2012?","Nikica Jelavić",["Tim Cahill","Louis Saha","Victor Anichebe"],"Roberto Martínez was Manager of the Month.",S1112),
+("players",3,"Which West Brom striker was Premier League Player of the Month for February 2012?","Peter Odemwingie",["Shane Long","Marc-Antoine Fortuné","Simon Cox"],"Arsène Wenger was Manager of the Month.",S1112),
+("records",3,"Which club had the longest losing run of 2011-12, eight games, and still stayed up?","Wigan Athletic",["Bolton Wanderers","Queens Park Rangers","Aston Villa"],"Wigan's win in May 2012 relegated Blackburn.",S1112),
+("records",3,"Which Manchester City striker got two red cards in 2011-12, joint most in the league?","Mario Balotelli",["Carlos Tevez","Edin Džeko","Sergio Agüero"],"Joey Barton, Djibril Cissé and David Wheater also had two.",S1112),
+]
+
+# ---------- 2015-16 season ----------
+S1516 = W+"2015%E2%80%9316_Premier_League"
+Q3 += [
+("goals",1,"Who won the 2015-16 Golden Boot with 25 goals?","Harry Kane",["Jamie Vardy","Sergio Agüero","Romelu Lukaku"],"Agüero and Vardy scored 24 each.",S1516),
+("managers",1,"Which club sacked José Mourinho in December 2015 while 16th in the table?","Chelsea",["Manchester United","Tottenham Hotspur","Real Madrid"],"Guus Hiddink took over.",S1516),
+("managers",1,"Who became Liverpool manager in October 2015?","Jürgen Klopp",["Brendan Rodgers","Rafael Benítez","Arne Slot"],"He replaced Brendan Rodgers.",S1516),
+("players",2,"Who was both Player of the Season and FWA Footballer of the Year for 2015-16?","Jamie Vardy",["Riyad Mahrez","N'Golo Kanté","Harry Kane"],"Mahrez won the PFA Players' award.",S1516),
+("titles",2,"How many points did Leicester finish with in 2015-16?","81",["78","85","89"],"They won 23, drew 12 and lost 3.",S1516),
+("titles",2,"Where did Tottenham finish in 2015-16?","3rd",["2nd","4th","5th"],"Arsenal pipped them to second by a point.",S1516),
+("titles",3,"Where did Manchester United finish in 2015-16, level on points with fourth-placed City?","5th",["4th","6th","7th"],"Both clubs had 66 points.",S1516),
+("goals",2,"Who scored five for Manchester City in a 6-1 win over Newcastle in October 2015?","Sergio Agüero",["Raheem Sterling","Kevin De Bruyne","Wilfried Bony"],"It was the biggest home win of the season.",S1516),
+("clubs",2,"How many points did bottom club Aston Villa get in 2015-16?","17",["11","21","25"],"They won only three games.",S1516),
+("players",2,"Which Arsenal goalkeeper kept the most clean sheets in 2015-16, with 16?","Petr Čech",["David Ospina","Wojciech Szczęsny","Emiliano Martínez"],"De Gea, Hart and Schmeichel had 15.",S1516),
+("goals",3,"Which Bournemouth striker scored a hat-trick in a 4-3 win at West Ham in August 2015?","Callum Wilson",["Joshua King","Glenn Murray","Benik Afobe"],"It was Bournemouth's first top-flight season.",S1516),
+("goals",3,"Which Watford striker was Player of the Month for December 2015?","Odion Ighalo",["Troy Deeney","Étienne Capoue","Almen Abdi"],"He scored 13 league goals that season.",S1516),
+("goals",3,"Which Sunderland striker scored 15 Premier League goals in 2015-16?","Jermain Defoe",["Fabio Borini","Steven Fletcher","Danny Graham"],"Sunderland stayed up.",S1516),
+("records",3,"Which Newcastle midfielder got the most yellow cards in 2015-16, with 11?","Jack Colback",["Moussa Sissoko","Cheick Tioté","Vurnon Anita"],"Victor Wanyama had the most red cards, three.",S1516),
+("records",3,"Which club had the longest winning run of 2015-16, six games?","Tottenham Hotspur",["Leicester City","Arsenal","Manchester City"],"Chelsea had the longest unbeaten run, 15.",S1516),
+("records",3,"How many games without a win did Aston Villa go in 2015-16, the season's longest run?","19",["12","15","23"],"They also lost 11 in a row.",S1516),
+("managers",3,"Which Everton manager was sacked in May 2016?","Roberto Martínez",["David Moyes","Ronald Koeman","Marco Silva"],"David Unsworth and Joe Royle were caretakers.",S1516),
+]
+
+# ---------- 2016-17 season ----------
+S1617 = W+"2016%E2%80%9317_Premier_League"
+Q3 += [
+("goals",1,"Who won the 2016-17 Golden Boot with 29 goals?","Harry Kane",["Romelu Lukaku","Alexis Sánchez","Diego Costa"],"Lukaku was second with 25.",S1617),
+("managers",1,"Who did Manchester United appoint as manager in May 2016?","José Mourinho",["Louis van Gaal","Ryan Giggs","Antonio Conte"],"He replaced Louis van Gaal.",S1617),
+("managers",1,"Which manager joined Manchester City on 1 July 2016?","Pep Guardiola",["Manuel Pellegrini","Antonio Conte","Mauricio Pochettino"],"Conte joined Chelsea the same day.",S1617),
+("players",1,"Which Chelsea midfielder won the PFA and FWA awards for 2016-17?","N'Golo Kanté",["Eden Hazard","Cesc Fàbregas","Nemanja Matić"],"He had won the title with Leicester the year before.",S1617),
+("titles",2,"Where did Arsenal finish in 2016-17?","5th",["4th","3rd","6th"],"It was one point behind fourth-placed Liverpool.",S1617),
+("titles",2,"How many points did runners-up Tottenham get in 2016-17?","86",["80","84","89"],"They had the best goal difference, +60.",S1617),
+("clubs",2,"Which club finished bottom of the 2016-17 Premier League?","Sunderland",["Middlesbrough","Hull City","Swansea City"],"They finished on 24 points.",S1617),
+("clubs",2,"Which was the only promoted club to stay up in 2016-17?","Burnley",["Middlesbrough","Hull City","Bournemouth"],"Hull and Middlesbrough went straight back down.",S1617),
+("goals",2,"Which Everton striker scored 25 Premier League goals in 2016-17?","Romelu Lukaku",["Kevin Mirallas","Ross Barkley","Dominic Calvert-Lewin"],"He was second to Harry Kane.",S1617),
+("goals",2,"Which Manchester United striker scored 17 league goals in 2016-17?","Zlatan Ibrahimović",["Marcus Rashford","Anthony Martial","Wayne Rooney"],"United finished sixth.",S1617),
+("players",2,"Which Chelsea goalkeeper kept the most clean sheets in 2016-17, with 16?","Thibaut Courtois",["Asmir Begović","Petr Čech","Willy Caballero"],"Hugo Lloris had 15.",S1617),
+("goals",3,"Alexis Sánchez scored a hat-trick as Arsenal won 5-1 at which club in December 2016?","West Ham United",["Hull City","Swansea City","Burnley"],"Sánchez scored 24 league goals that season.",S1617),
+("goals",3,"Jamie Vardy scored a hat-trick in December 2016 as Leicester beat which club 4-2?","Manchester City",["Liverpool","Chelsea","Arsenal"],"Leicester finished 12th as defending champions.",S1617),
+("goals",3,"Which Bournemouth striker scored 16 league goals in 2016-17?","Joshua King",["Callum Wilson","Benik Afobe","Jermain Defoe"],"Bournemouth finished 9th.",S1617),
+("goals",3,"Which Swansea striker scored 15 league goals in 2016-17?","Fernando Llorente",["Gylfi Sigurðsson","Bafétimbi Gomis","Wilfried Bony"],"Swansea finished 15th.",S1617),
+("records",3,"Which Watford defender got the most yellow cards in 2016-17, with 14?","José Holebas",["Miguel Britos","Étienne Capoue","Troy Deeney"],"Watford got the most yellow cards of any club, 84.",S1617),
+("records",3,"Which club had the longest winless run of 2016-17, 16 games?","Middlesbrough",["Sunderland","Hull City","Swansea City"],"They were relegated.",S1617),
+("managers",3,"Which Hull manager was the first Manager of the Month of 2016-17?","Mike Phelan",["Steve Bruce","Marco Silva","Leonid Slutsky"],"Raheem Sterling was Player of the Month.",S1617),
+("managers",3,"Which Bournemouth manager was Manager of the Month for March 2017?","Eddie Howe",["Sean Dyche","Tony Pulis","Mark Hughes"],"Romelu Lukaku was Player of the Month.",S1617),
+("managers",3,"Which Middlesbrough manager left by mutual consent in March 2017?","Aitor Karanka",["Steve Agnew","Garry Monk","Tony Pulis"],"Steve Agnew became caretaker.",S1617),
+]
+
+# ---------- 2017-18 season ----------
+S1718 = W+"2017%E2%80%9318_Premier_League"
+Q3 += [
+("players",1,"Who was the Premier League Player of the Season for 2017-18?","Mohamed Salah",["Kevin De Bruyne","Harry Kane","David Silva"],"He also won the PFA and FWA awards.",S1718),
+("managers",1,"Which Arsenal manager announced in April 2018 that he would leave the club?","Arsène Wenger",["Unai Emery","Mikel Arteta","George Graham"],"His last home game was a 5-0 win over Burnley.",S1718),
+("titles",1,"How many points did Manchester City finish with in 2017-18?","100",["95","98","102"],"They won 32 and lost only 2.",S1718),
+("titles",2,"Where did defending champions Chelsea finish in 2017-18?","5th",["4th","3rd","6th"],"Antonio Conte was dismissed afterwards.",S1718),
+("titles",2,"Where did Arsenal finish in 2017-18, Wenger's last season?","6th",["4th","5th","7th"],"They had 63 points.",S1718),
+("clubs",2,"Which three clubs were relegated in 2017-18?","Swansea, Stoke and West Brom",["Swansea, Stoke and Huddersfield","Stoke, West Brom and Brighton","Swansea, West Brom and Newcastle"],"All three promoted clubs survived.",S1718),
+("clubs",2,"Which of these clubs was promoted to the Premier League for 2017-18?","Huddersfield Town",["Fulham","Wolverhampton Wanderers","Cardiff City"],"Newcastle and Brighton came up too.",S1718),
+("moments",2,"Manchester City beat which club 5-0 in September 2017?","Liverpool",["Arsenal","Chelsea","Tottenham Hotspur"],"It was one of the season's biggest home wins.",S1718),
+("moments",3,"Manchester City beat which club 7-2 in October 2017?","Stoke City",["Watford","Swansea City","Crystal Palace"],"It was one of the two highest-scoring games of 2017-18.",S1718),
+("goals",3,"Which Chelsea striker scored a hat-trick in a 4-0 win at Stoke in September 2017?","Álvaro Morata",["Michy Batshuayi","Diego Costa","Olivier Giroud"],"Morata had joined from Real Madrid.",S1718),
+("goals",3,"Wayne Rooney scored a hat-trick for Everton in November 2017 against which club?","West Ham United",["Stoke City","Watford","Crystal Palace"],"Everton won 4-0.",S1718),
+("goals",3,"Aaron Ramsey scored a hat-trick in a 5-1 win over which club in February 2018?","Everton",["Burnley","Stoke City","Watford"],"Ramsey played for Arsenal.",S1718),
+("records",3,"Which Southampton midfielder got the most yellow cards in 2017-18, with 11?","Oriol Romeu",["Pierre-Emile Højbjerg","Mario Lemina","Steven Davis"],"Ndidi and Shelvey had the most reds, two each.",S1718),
+("managers",3,"Which Huddersfield manager was the first Manager of the Month of 2017-18?","David Wagner",["Jan Siewert","Chris Hughton","Rafael Benítez"],"Huddersfield had just been promoted.",S1718),
+("managers",3,"Which West Brom caretaker was Manager of the Month for April 2018?","Darren Moore",["Alan Pardew","Tony Pulis","Gary Megson"],"He took over when Pardew left.",S1718),
+("players",3,"Which Crystal Palace winger was Player of the Month for April 2018?","Wilfried Zaha",["Andros Townsend","Yannick Bolasie","Jason Puncheon"],"Palace stayed up.",S1718),
+("managers",3,"Who replaced Paul Clement as Swansea manager in December 2017?","Carlos Carvalhal",["Graham Potter","Bob Bradley","Steve Cooper"],"Swansea went down on the final day.",S1718),
+("managers",3,"Who did Crystal Palace appoint in June 2017, only to replace him in September?","Frank de Boer",["Sam Allardyce","Alan Pardew","Patrick Vieira"],"Roy Hodgson took over.",S1718),
+]
+
+# ---------- 2018-19 season ----------
+S1819 = W+"2018%E2%80%9319_Premier_League"
+Q3 += [
+("titles",1,"Which club won the 2018-19 Premier League with 98 points?","Manchester City",["Liverpool","Chelsea","Tottenham Hotspur"],"Liverpool were one point behind.",S1819),
+("players",1,"Which Liverpool defender was the Premier League Player of the Season for 2018-19?","Virgil van Dijk",["Andy Robertson","Trent Alexander-Arnold","Joe Gomez"],"He also won the PFA Players' Player award.",S1819),
+("managers",1,"Who replaced José Mourinho as Manchester United manager in December 2018?","Ole Gunnar Solskjær",["Ralf Rangnick","Michael Carrick","Erik ten Hag"],"He was later made permanent.",S1819),
+("titles",2,"Liverpool's only league defeat of 2018-19 came against which club?","Manchester City",["Chelsea","Tottenham Hotspur","Manchester United"],"City won 2-1 on 3 January 2019.",S1819),
+("titles",2,"Where did Tottenham finish in 2018-19?","4th",["3rd","5th","6th"],"Chelsea were third.",S1819),
+("clubs",2,"Which club finished bottom of 2018-19 with only 16 points?","Huddersfield Town",["Fulham","Cardiff City","Burnley"],"They won just three games.",S1819),
+("clubs",2,"Which club's owner, Vichai Srivaddhanaprabha, died in a helicopter crash in October 2018?","Leicester City",["Cardiff City","Wolverhampton Wanderers","Fulham"],"It happened after Leicester's draw with West Ham.",S1819),
+("goals",2,"Which Liverpool forward scored a hat-trick in a 5-1 win over Arsenal in December 2018?","Roberto Firmino",["Mohamed Salah","Sadio Mané","Divock Origi"],"Liverpool lost only one league game all season.",S1819),
+("goals",3,"Which Watford forward scored a hat-trick in a 5-1 win at Cardiff in February 2019?","Gerard Deulofeu",["Troy Deeney","Roberto Pereyra","Andre Gray"],"Watford finished 11th.",S1819),
+("goals",3,"Lucas Moura scored a hat-trick in April 2019 against which club?","Huddersfield Town",["Fulham","Cardiff City","Brighton & Hove Albion"],"Tottenham won 4-0.",S1819),
+("goals",3,"Which Newcastle striker scored a hat-trick against Southampton in April 2019?","Ayoze Pérez",["Salomón Rondón","Joselu","Miguel Almirón"],"Newcastle won 3-1.",S1819),
+("records",3,"Tottenham played their first home games of 2018-19 at Wembley. When did they first play at their new stadium?","April 2019",["August 2018","December 2018","May 2019"],"Their first game there was on 3 April 2019.",S1819),
+("managers",3,"Which Watford manager was the first Manager of the Month of 2018-19?","Javi Gracia",["Marco Silva","Quique Sánchez Flores","Nigel Pearson"],"Lucas Moura was Player of the Month.",S1819),
+("managers",3,"Who replaced David Wagner as Huddersfield manager in January 2019?","Jan Siewert",["Danny Cowley","Carlos Corberán","Mark Hudson"],"Huddersfield went down in March.",S1819),
+("players",3,"Who kept 20 clean sheets for Manchester City in 2018-19?","Ederson",["Claudio Bravo","Joe Hart","Zack Steffen"],"Alisson had one more, 21.",S1819),
+("clubs",3,"What was Wolves' 7th place in 2018-19 their highest finish since?","1980",["1960","1972","1990"],"They had just been promoted.",S1819),
+]
+
+# ---------- 2019-20 season ----------
+S1920 = W+"2019%E2%80%9320_Premier_League"
+Q3 += [
+("managers",1,"Who managed Liverpool to the 2019-20 Premier League title?","Jürgen Klopp",["Brendan Rodgers","Arne Slot","Rafael Benítez"],"He was Manager of the Season.",S1920),
+("goals",1,"Who won the 2019-20 Golden Boot with 23 goals?","Jamie Vardy",["Mohamed Salah","Pierre-Emerick Aubameyang","Danny Ings"],"Aubameyang and Ings had 22 each.",S1920),
+("players",1,"Who was the Premier League Player of the Season for 2019-20?","Kevin De Bruyne",["Jordan Henderson","Virgil van Dijk","Sadio Mané"],"He also won the PFA Players' Player award.",S1920),
+("managers",2,"Who replaced Manuel Pellegrini as West Ham manager in December 2019?","David Moyes",["Slaven Bilić","Sam Allardyce","Graham Potter"],"It was Moyes's second spell at the club.",S1920),
+("clubs",2,"Which club finished bottom of 2019-20 with 21 points?","Norwich City",["Watford","Bournemouth","Aston Villa"],"They lost 10 games in a row.",S1920),
+("clubs",2,"Which newly promoted club finished 9th in 2019-20?","Sheffield United",["Aston Villa","Norwich City","Wolverhampton Wanderers"],"They had 54 points.",S1920),
+("clubs",2,"Which club stayed up on the final day of 2019-20 with a 1-1 draw at West Ham?","Aston Villa",["Watford","Bournemouth","Brighton & Hove Albion"],"Villa finished 17th.",S1920),
+("titles",2,"Where did Manchester United finish in 2019-20?","3rd",["2nd","4th","5th"],"They were level with Chelsea on 66 points.",S1920),
+("goals",2,"How many league goals did runners-up Manchester City score in 2019-20?","102",["85","94","106"],"Champions Liverpool scored 85.",S1920),
+("goals",2,"Raheem Sterling scored a hat-trick on the opening weekend of 2019-20 against which club?","West Ham United",["Norwich City","Watford","Brighton & Hove Albion"],"City won 5-0 away.",S1920),
+("records",3,"How many consecutive league wins did Liverpool equal the record with in 2019-20?","18",["14","16","20"],"Watford ended the run in February 2020.",S1920),
+("records",3,"Which club had the longest winless run of 2019-20, 11 games?","Watford",["Norwich City","Bournemouth","Aston Villa"],"They were relegated on the final day.",S1920),
+("records",3,"Which Crystal Palace midfielder got the most yellow cards in 2019-20, with 12?","Luka Milivojević",["James McArthur","Cheikhou Kouyaté","Max Meyer"],"Three players had two red cards each.",S1920),
+("players",3,"Which Norwich striker was the first Player of the Month of 2019-20?","Teemu Pukki",["Todd Cantwell","Josip Drmić","Emi Buendía"],"Norwich had just been promoted.",S1920),
+("players",3,"Who won the PFA Fans' Player of the Year for 2019-20?","Sadio Mané",["Mohamed Salah","Kevin De Bruyne","Jamie Vardy"],"He was Player of the Month for November 2019.",S1920),
+("players",3,"Which Burnley goalkeeper kept 15 clean sheets in 2019-20, second only to Ederson?","Nick Pope",["Tom Heaton","Joe Hart","Bailey Peacock-Farrell"],"He was in the PFA Team of the Year.",S1920),
+("managers",3,"Who did Watford appoint on the same day they sacked Javi Gracia in September 2019?","Quique Sánchez Flores",["Nigel Pearson","Hayden Mullins","Vladimir Ivić"],"He was replaced in December.",S1920),
+("clubs",3,"The three clubs relegated in 2019-20 had all been promoted for which earlier season?","2015-16",["2014-15","2016-17","2017-18"],"They were Bournemouth, Watford and Norwich.",S1920),
+]
+
+# ---------- 2021-22 season ----------
+S2122 = W+"2021%E2%80%9322_Premier_League"
+Q3 += [
+("titles",1,"Which club won the 2021-22 Premier League?","Manchester City",["Liverpool","Chelsea","Arsenal"],"They won it on the final day.",S2122),
+("players",1,"Who was the Premier League Player of the Season for 2021-22?","Kevin De Bruyne",["Mohamed Salah","Son Heung-min","Phil Foden"],"Salah won the PFA and FWA awards.",S2122),
+("clubs",1,"Which three clubs were relegated in 2021-22?","Burnley, Watford and Norwich",["Leeds, Watford and Norwich","Burnley, Everton and Norwich","Burnley, Watford and Brentford"],"Leeds stayed up on the final day.",S2122),
+("managers",2,"Who replaced Dean Smith as Aston Villa manager in November 2021?","Steven Gerrard",["Unai Emery","Frank Lampard","Steve Bruce"],"Smith went to Norwich.",S2122),
+("managers",2,"Who did Everton appoint in June 2021 after Carlo Ancelotti left for Real Madrid?","Rafael Benítez",["Frank Lampard","Sean Dyche","Marco Silva"],"He was sacked in January 2022.",S2122),
+("managers",2,"Who did Crystal Palace appoint as manager in July 2021?","Patrick Vieira",["Roy Hodgson","Oliver Glasner","Frank de Boer"],"Palace finished 12th.",S2122),
+("titles",2,"Who took fourth place from Arsenal on the final day of 2021-22?","Tottenham Hotspur",["Manchester United","West Ham United","Chelsea"],"They beat Norwich 5-0.",S2122),
+("goals",2,"Bruno Fernandes scored a hat-trick on the opening weekend of 2021-22 against which club?","Leeds United",["Wolverhampton Wanderers","Southampton","Newcastle United"],"United won 5-1.",S2122),
+("goals",2,"Mohamed Salah scored a hat-trick as Liverpool won 5-0 at which ground in October 2021?","Old Trafford",["Goodison Park","Elland Road","Emirates Stadium"],"He was Player of the Month for October.",S2122),
+("goals",2,"How many league goals did Cristiano Ronaldo score in 2021-22, third in the charts?","18",["12","15","23"],"Salah and Son had 23 each.",S2122),
+("players",2,"Which two goalkeepers kept 20 clean sheets each in 2021-22?","Alisson and Ederson",["Lloris and Mendy","De Gea and Ramsdale","Pickford and Sánchez"],"They shared the Golden Glove.",S2122),
+("moments",2,"Chelsea beat which club 7-0 in October 2021?","Norwich City",["Watford","Leeds United","Southampton"],"It was a joint-biggest home win of the season.",S2122),
+("clubs",2,"Which club finished 9th in 2021-22, their best top-flight season at the time?","Brighton & Hove Albion",["Brentford","Crystal Palace","Aston Villa"],"They beat Manchester United 4-0.",S2122),
+("players",3,"Who was Premier League Young Player of the Season for 2021-22?","Phil Foden",["Bukayo Saka","Mason Mount","Trent Alexander-Arnold"],"De Bruyne was Player of the Season.",S2122),
+("records",3,"When was the Premier League's first winter break in 2021-22?","Late January to early February 2022",["Christmas 2021","March 2022","Mid-November 2021"],"There were no games from 23 January to 7 February.",S2122),
+("records",3,"Which Arsenal player was stripped of the captaincy in December 2021?","Pierre-Emerick Aubameyang",["Granit Xhaka","Alexandre Lacazette","Martin Ødegaard"],"It followed a disciplinary breach.",S2122),
+("clubs",3,"Which club had the longest winless run of 2021-22, 14 games, before finishing 11th?","Newcastle United",["Everton","Leeds United","Burnley"],"They won 12 of their final 18.",S2122),
+("managers",3,"Which Tottenham manager was the first Manager of the Month of 2021-22?","Nuno Espírito Santo",["Antonio Conte","Ryan Mason","José Mourinho"],"He was sacked in November.",S2122),
+("records",3,"Who did Norwich appoint in November 2021 after sacking Daniel Farke?","Dean Smith",["Chris Wilder","David Wagner","Alex Neil"],"Norwich still finished bottom.",S2122),
+]
+
+# ---------- 2022-23 season ----------
+S2223 = W+"2022%E2%80%9323_Premier_League"
+Q3 += [
+("players",1,"Who was the Premier League Player of the Season for 2022-23?","Erling Haaland",["Kevin De Bruyne","Bukayo Saka","Martin Ødegaard"],"He scored a record 36 league goals.",S2223),
+("clubs",1,"Which three clubs were relegated in 2022-23?","Leicester, Leeds and Southampton",["Leicester, Leeds and Everton","Leeds, Southampton and Nottingham Forest","Leicester, Southampton and Bournemouth"],"Everton stayed up on the final day.",S2223),
+("titles",1,"Which club finished runners-up in 2022-23?","Arsenal",["Manchester United","Newcastle United","Liverpool"],"They had 84 points.",S2223),
+("records",1,"How many substitutes could clubs make in a game from 2022-23?","Five",["Three","Four","Six"],"It had been three before.",S2223),
+("cups",2,"Which trophy did Manchester United win in 2022-23, their first since 2017?","League Cup",["FA Cup","Europa League","Community Shield"],"Erik ten Hag was in his first season.",S2223),
+("titles",2,"Where did Liverpool finish in 2022-23?","5th",["4th","6th","3rd"],"They beat Manchester United 7-0.",S2223),
+("clubs",2,"Which club finished 7th in 2022-23 under Unai Emery?","Aston Villa",["Tottenham Hotspur","Brentford","Fulham"],"It was their first European place since 2009-10.",S2223),
+("managers",2,"Who replaced Frank Lampard as Everton manager in January 2023?","Sean Dyche",["Rafael Benítez","Sam Allardyce","David Moyes"],"Everton stayed up on the final day.",S2223),
+("managers",2,"Who replaced Steven Gerrard as Aston Villa manager in 2022?","Unai Emery",["Dean Smith","Gary O'Neil","Steve Cooper"],"Villa finished 7th.",S2223),
+("goals",2,"Which Newcastle striker scored 18 league goals in 2022-23?","Callum Wilson",["Alexander Isak","Miguel Almirón","Chris Wood"],"Newcastle finished 4th.",S2223),
+("clubs",2,"Which club survived by beating Bournemouth 1-0 on the final day of 2022-23?","Everton",["Leicester City","Leeds United","Nottingham Forest"],"It kept them up for a 70th straight top-flight year.",S2223),
+("clubs",2,"Leicester's 2023 relegation made them the second Premier League champions to go down. Who were the first?","Blackburn Rovers",["Leeds United","Aston Villa","Nottingham Forest"],"Leicester had won the league in 2016.",S2223),
+("records",2,"Which club had a 17-game unbeaten run in 2022-23, the season's longest?","Newcastle United",["Arsenal","Manchester City","Brighton & Hove Albion"],"City had the longest winning run, 12.",S2223),
+("records",3,"Which Fulham midfielder got the most yellow cards in 2022-23, with 14?","João Palhinha",["Harrison Reed","Tom Cairney","Andreas Pereira"],"Wolves got the most red cards, six.",S2223),
+("players",3,"Which goalkeeper kept the most clean sheets in 2022-23, with 17?","David de Gea",["Aaron Ramsdale","Nick Pope","Alisson"],"He played for Manchester United.",S2223),
+("players",3,"Which Newcastle winger was Player of the Month for October 2022?","Miguel Almirón",["Allan Saint-Maximin","Jacob Murphy","Joelinton"],"Eddie Howe was Manager of the Month.",S2223),
+("players",3,"Which Arsenal player won the 2022-23 Game Changer award?","Reiss Nelson",["Bukayo Saka","Leandro Trossard","Gabriel Martinelli"],"Kepa won Save of the Season.",S2223),
+("players",3,"Who won PFA Fans' Player of the Year for 2022-23?","Marcus Rashford",["Erling Haaland","Bukayo Saka","Kevin De Bruyne"],"He scored 17 league goals.",S2223),
+("managers",3,"Which Arsenal manager was the first Manager of the Month of 2022-23?","Mikel Arteta",["Erik ten Hag","Pep Guardiola","Eddie Howe"],"Haaland was Player of the Month.",S2223),
+("managers",3,"How many managers were sacked in 2022-23, a record for the Premier League?","14",["8","11","17"],"It included Thomas Tuchel and Graham Potter.",S2223),
+]
+
+# ---------- 2023-24 season ----------
+S2324 = W+"2023%E2%80%9324_Premier_League"
+Q3 += [
+("goals",1,"Who won the 2023-24 Golden Boot with 27 goals?","Erling Haaland",["Cole Palmer","Alexander Isak","Ollie Watkins"],"Palmer was second with 22.",S2324),
+("clubs",1,"Which three clubs were relegated in 2023-24?","Luton, Burnley and Sheffield United",["Luton, Burnley and Nottingham Forest","Burnley, Sheffield United and Everton","Luton, Sheffield United and Brentford"],"All three had been promoted the year before.",S2324),
+("managers",1,"Which Liverpool manager announced in January 2024 that he would leave at the end of the season?","Jürgen Klopp",["Brendan Rodgers","Rafael Benítez","Arne Slot"],"He announced it on 26 January 2024.",S2324),
+("managers",1,"Which West Ham manager announced in May 2024 that he would leave at the end of the season?","David Moyes",["Julen Lopetegui","Graham Potter","Manuel Pellegrini"],"He announced it on 6 May 2024.",S2324),
+("titles",2,"Where did Liverpool finish in 2023-24, Klopp's last season?","3rd",["2nd","4th","5th"],"They had 82 points.",S2324),
+("clubs",2,"How many goals did Sheffield United concede in 2023-24?","104",["86","92","111"],"It was the most by a top-flight side since 1963-64.",S2324),
+("goals",2,"Cole Palmer scored four in a 6-0 win over which club in April 2024?","Everton",["Burnley","Sheffield United","Luton Town"],"It was the biggest home win of the season.",S2324),
+("goals",2,"Which Chelsea striker scored a hat-trick in a 4-1 win at Tottenham in November 2023?","Nicolas Jackson",["Raheem Sterling","Christopher Nkunku","Armando Broja"],"Spurs had two players sent off.",S2324),
+("goals",2,"Which Crystal Palace striker scored a hat-trick against Aston Villa on the final day of 2023-24?","Jean-Philippe Mateta",["Eberechi Eze","Michael Olise","Odsonne Édouard"],"Palace won 5-0.",S2324),
+("managers",2,"Who replaced Steve Cooper as Nottingham Forest manager in December 2023?","Nuno Espírito Santo",["Sean Dyche","Gary O'Neil","Ange Postecoglou"],"Forest stayed up.",S2324),
+("managers",2,"Who did Chelsea appoint as manager in May 2023?","Mauricio Pochettino",["Graham Potter","Enzo Maresca","Thomas Tuchel"],"Chelsea finished 6th.",S2324),
+("managers",2,"Who did Bournemouth appoint in June 2023 after sacking Gary O'Neil?","Andoni Iraola",["Eddie Howe","Scott Parker","Jason Tindall"],"He was Manager of the Month for March 2024.",S2324),
+("records",3,"How many points did Nottingham Forest have in 2023-24, the lowest total for a club that stayed up?","32",["29","34","36"],"It included a four-point deduction.",S2324),
+("records",3,"Which club got the most yellow cards in 2023-24, with 105?","Chelsea",["Wolverhampton Wanderers","Sheffield United","Bournemouth"],"Manchester City got the fewest, 52.",S2324),
+("records",3,"How many league games did Manchester United lose in 2023-24, a Premier League-era club record?","14",["10","12","16"],"They finished 8th.",S2324),
+("players",3,"Which Manchester United defender was Player of the Month for November 2023?","Harry Maguire",["Raphaël Varane","Lisandro Martínez","Diogo Dalot"],"Erik ten Hag was Manager of the Month.",S2324),
+("players",3,"Which Fulham striker was Player of the Month for March 2024?","Rodrigo Muniz",["Raúl Jiménez","Aleksandar Mitrović","Carlos Vinícius"],"Iraola was Manager of the Month.",S2324),
+("goals",3,"Chris Wood scored a hat-trick in 2023-24 against which of his former clubs?","Newcastle United",["Burnley","Leeds United","Leicester City"],"Forest won 3-1.",S2324),
+("players",3,"Which Tottenham player was the first Player of the Month of 2023-24?","James Maddison",["Son Heung-min","Pedro Porro","Dejan Kulusevski"],"Ange Postecoglou was Manager of the Month.",S2324),
+]
+
+# ---------- 2024-25 season ----------
+S2425 = W+"2024%E2%80%9325_Premier_League"
+Q3 += [
+("titles",1,"Which club won the 2024-25 Premier League?","Liverpool",["Arsenal","Manchester City","Chelsea"],"They won it with four games to spare.",S2425),
+("players",1,"Who was the Premier League Player of the Season for 2024-25?","Mohamed Salah",["Alexander Isak","Cole Palmer","Virgil van Dijk"],"He also won the PFA and FWA awards.",S2425),
+("managers",1,"Who did Manchester United appoint as manager in November 2024?","Ruben Amorim",["Ruud van Nistelrooy","Erik ten Hag","Thomas Tuchel"],"He joined after Erik ten Hag was sacked.",S2425),
+("clubs",1,"Which three clubs were relegated in 2024-25?","Leicester, Ipswich and Southampton",["Leicester, Ipswich and Wolves","Ipswich, Southampton and Everton","Leicester, Southampton and West Ham"],"All three promoted clubs went straight back down.",S2425),
+("cups",1,"Which club won the FA Cup in 2024-25 but lost their Europa League place under multi-club ownership rules?","Crystal Palace",["Nottingham Forest","Newcastle United","Aston Villa"],"Nottingham Forest took the place.",S2425),
+("titles",2,"How many points did Liverpool finish with in 2024-25?","84",["89","91","80"],"Arsenal were second on 74.",S2425),
+("titles",2,"Where did Manchester City finish in 2024-25, after four titles in a row?","3rd",["2nd","4th","5th"],"They had 71 points.",S2425),
+("titles",2,"Where did Tottenham finish in the 2024-25 league, despite reaching the Champions League?","17th",["8th","12th","15th"],"They qualified by winning the Europa League.",S2425),
+("clubs",2,"Which club finished 7th in 2024-25 and later took a Europa League place?","Nottingham Forest",["Brighton & Hove Albion","Bournemouth","Brentford"],"Forest had 65 points.",S2425),
+("goals",2,"Which Nottingham Forest striker scored 20 league goals in 2024-25?","Chris Wood",["Taiwo Awoniyi","Callum Hudson-Odoi","Morgan Gibbs-White"],"He tied with Bryan Mbeumo.",S2425),
+("goals",2,"Which Brentford forward scored 20 league goals in 2024-25?","Bryan Mbeumo",["Yoane Wissa","Ivan Toney","Kevin Schade"],"Yoane Wissa scored 19.",S2425),
+("goals",2,"Cole Palmer scored four goals in a 4-2 win over which club in September 2024?","Brighton & Hove Albion",["Wolverhampton Wanderers","Everton","Ipswich Town"],"He was Player of the Month for September.",S2425),
+("records",2,"Which club had the most red cards of 2024-25, with six?","Arsenal",["Chelsea","Bournemouth","Wolverhampton Wanderers"],"Leicester had none.",S2425),
+("managers",2,"Which Wolves manager was sacked in December 2024 after a home defeat to Ipswich?","Gary O'Neil",["Julen Lopetegui","Bruno Lage","Nuno Espírito Santo"],"Vítor Pereira replaced him.",S2425),
+("managers",2,"Who did Everton sack in January 2025 before bringing back David Moyes?","Sean Dyche",["Frank Lampard","Rafael Benítez","Carlo Ancelotti"],"Moyes returned on 11 January 2025.",S2425),
+("goals",3,"Which Nottingham Forest player was Player of the Month for October 2024?","Chris Wood",["Morgan Gibbs-White","Anthony Elanga","Murillo"],"Nuno was Manager of the Month.",S2425),
+("players",3,"Which Bournemouth player was Player of the Month for January 2025?","Justin Kluivert",["Antoine Semenyo","Dango Ouattara","Evanilson"],"Andoni Iraola was Manager of the Month.",S2425),
+("managers",3,"Which Brighton manager was the first Manager of the Month of 2024-25?","Fabian Hürzeler",["Roberto De Zerbi","Graham Potter","Russell Martin"],"Haaland was Player of the Month.",S2425),
+("managers",3,"Which manager won Manager of the Month three times in 2024-25?","Nuno Espírito Santo",["Arne Slot","Enzo Maresca","Andoni Iraola"],"He won October, December and March.",S2425),
+("players",3,"Which Liverpool midfielder was Player of the Month for April 2025?","Alexis Mac Allister",["Ryan Gravenberch","Dominik Szoboszlai","Curtis Jones"],"Liverpool clinched the title that month.",S2425),
+("records",3,"Which club had the longest losing run of 2024-25, eight games?","Leicester City",["Southampton","Ipswich Town","Wolverhampton Wanderers"],"Leicester finished 18th.",S2425),
+("goals",3,"Erling Haaland's first hat-trick of 2024-25 came against which promoted club?","Ipswich Town",["Southampton","Leicester City","Luton Town"],"City won 4-1.",S2425),
+]
+
+# ---------- 2020-21 season ----------
+S2021 = W+"2020%E2%80%9321_Premier_League"
+Q3 += [
+("titles",1,"Which club won the 2020-21 Premier League?","Manchester City",["Manchester United","Liverpool","Chelsea"],"It was their third title in four seasons.",S2021),
+("managers",1,"Who replaced Frank Lampard as Chelsea manager in January 2021?","Thomas Tuchel",["Graham Potter","Antonio Conte","Maurizio Sarri"],"Chelsea finished 4th.",S2021),
+("managers",1,"Which Tottenham manager was sacked in April 2021?","José Mourinho",["Mauricio Pochettino","Nuno Espírito Santo","Antonio Conte"],"Ryan Mason took over as interim.",S2021),
+("clubs",1,"Which three clubs were relegated in 2020-21?","Fulham, West Brom and Sheffield United",["Fulham, Burnley and Sheffield United","West Brom, Newcastle and Sheffield United","Fulham, West Brom and Brighton"],"Sheffield United went down first.",S2021),
+("clubs",2,"Which promoted club finished 9th in 2020-21 with 59 points?","Leeds United",["Fulham","West Bromwich Albion","Aston Villa"],"Marcelo Bielsa was their manager.",S2021),
+("titles",2,"Where did Tottenham finish in 2020-21, their lowest since 2008-09?","7th",["5th","6th","9th"],"Mourinho was sacked in April.",S2021),
+("titles",2,"Where did Liverpool finish in 2020-21 after a late run of eight wins in ten?","3rd",["4th","5th","2nd"],"They had been as low as 8th.",S2021),
+("goals",2,"Who was second in the 2020-21 scoring charts with 22 goals?","Mohamed Salah",["Bruno Fernandes","Son Heung-min","Patrick Bamford"],"Harry Kane won the Golden Boot with 23.",S2021),
+("goals",2,"Jamie Vardy scored a hat-trick as Leicester won 5-2 at which club in September 2020?","Manchester City",["Southampton","West Bromwich Albion","Burnley"],"City still won the title.",S2021),
+("players",2,"Who won both the Player of the Season and FWA Footballer of the Year awards in 2021?","Rúben Dias",["Kevin De Bruyne","Harry Kane","Bruno Fernandes"],"De Bruyne won the PFA Players' award.",S2021),
+("goals",3,"Which Tottenham player scored a hat-trick in a 4-0 win over Sheffield United in May 2021?","Gareth Bale",["Harry Kane","Son Heung-min","Lucas Moura"],"He was on loan from Real Madrid.",S2021),
+("goals",3,"Which Manchester City forward scored a hat-trick in a 4-3 win at Newcastle in May 2021?","Ferran Torres",["Riyad Mahrez","Gabriel Jesus","Phil Foden"],"City were already champions.",S2021),
+("goals",3,"Which Leicester striker scored a hat-trick against Sheffield United in March 2021?","Kelechi Iheanacho",["Jamie Vardy","Ayoze Pérez","Harvey Barnes"],"He was Player of the Month for March.",S2021),
+("goals",3,"Which Everton striker scored a hat-trick against West Brom in September 2020?","Dominic Calvert-Lewin",["Richarlison","Moise Kean","Cenk Tosun"],"Everton won 5-2.",S2021),
+("players",3,"Which West Ham loanee was Player of the Month for April 2021?","Jesse Lingard",["Michail Antonio","Tomáš Souček","Jarrod Bowen"],"West Ham finished 6th.",S2021),
+("players",3,"Which Manchester City midfielder was Player of the Month in both January and February 2021?","İlkay Gündoğan",["Kevin De Bruyne","Phil Foden","Bernardo Silva"],"Guardiola won both manager awards.",S2021),
+("players",3,"Which Newcastle midfielder was Player of the Month for May 2021?","Joe Willock",["Allan Saint-Maximin","Miguel Almirón","Jonjo Shelvey"],"He was on loan from Arsenal.",S2021),
+("records",3,"Which Aston Villa midfielder got the most yellow cards in 2020-21, with 12?","John McGinn",["Douglas Luiz","Jack Grealish","Marvelous Nakamba"],"Lewis Dunk had the most reds, two.",S2021),
+("players",3,"Which Chelsea goalkeeper kept 16 clean sheets in 2020-21?","Édouard Mendy",["Kepa Arrizabalaga","Willy Caballero","Robert Sánchez"],"Ederson had the most, 19.",S2021),
+]
+
+# ---------- FA Cup finals ----------
+F06, F08, F11, F13 = W+"2006_FA_Cup_final", W+"2008_FA_Cup_final", W+"2011_FA_Cup_final", W+"2013_FA_Cup_final"
+F16, F21, F24, F25 = W+"2016_FA_Cup_final", W+"2021_FA_Cup_final", W+"2024_FA_Cup_final", W+"2025_FA_Cup_final"
+Q3 += [
+("cups",1,"Which Liverpool captain scored twice in the 2006 FA Cup final, known as 'The Gerrard Final'?","Steven Gerrard",["Jamie Carragher","Peter Crouch","Djibril Cissé"],"His second came from about 35 yards in injury time.",F06),
+("west-ham",1,"West Ham led the 2006 FA Cup final 2-0. What was the final score after extra time?","3-3",["2-2","3-2","4-3"],"Liverpool won the shoot-out 3-1.",F06),
+("west-ham",2,"Who captained West Ham in the 2006 FA Cup final?","Nigel Reo-Coker",["Anton Ferdinand","Paul Konchesky","Marlon Harewood"],"Steven Gerrard captained Liverpool.",F06),
+("west-ham",2,"Which West Ham striker scored in the first half of the 2006 FA Cup final?","Dean Ashton",["Marlon Harewood","Bobby Zamora","Teddy Sheringham"],"Jamie Carragher's own goal had already put West Ham ahead.",F06),
+("west-ham",3,"Where was the 2006 FA Cup final between Liverpool and West Ham played?","Millennium Stadium, Cardiff",["Wembley Stadium","Old Trafford","Villa Park"],"It was the last final there before the new Wembley opened.",F06),
+("cups",2,"Who scored the only goal of the 2008 FA Cup final for Portsmouth?","Nwankwo Kanu",["Sulley Muntari","Jermain Defoe","Niko Kranjčar"],"He was also man of the match.",F08),
+("cups",2,"Who managed Portsmouth to the 2008 FA Cup?","Harry Redknapp",["Tony Adams","Alain Perrin","Avram Grant"],"Cardiff were managed by Dave Jones.",F08),
+("cups",3,"Which Portsmouth captain lifted the FA Cup in 2008?","Sol Campbell",["David James","Sylvain Distin","Hermann Hreiðarsson"],"Bobby Robson presented the trophy.",F08),
+("cups",1,"Which club did Manchester City beat in the 2011 FA Cup final?","Stoke City",["Manchester United","Bolton Wanderers","Wigan Athletic"],"It was City's first major trophy in 35 years.",F11),
+("cups",3,"Who was man of the match in the 2011 FA Cup final?","Mario Balotelli",["Yaya Touré","Carlos Tevez","David Silva"],"Yaya Touré scored the winner.",F11),
+("cups",3,"Which Manchester City defender was sent off in the 2013 FA Cup final?","Pablo Zabaleta",["Vincent Kompany","Gaël Clichy","Joleon Lescott"],"He got a second yellow card.",F13),
+("cups",1,"Which club lost the 2016 FA Cup final to Manchester United after extra time?","Crystal Palace",["Everton","Watford","Chelsea"],"United won 2-1.",F16),
+("cups",2,"Which Crystal Palace player scored first in the 2016 FA Cup final?","Jason Puncheon",["Yannick Bolasie","Wilfried Zaha","Connor Wickham"],"Juan Mata equalised three minutes later.",F16),
+("managers",2,"Which Manchester United manager won the 2016 FA Cup and was sacked five days later?","Louis van Gaal",["David Moyes","José Mourinho","Ryan Giggs"],"José Mourinho replaced him.",F16),
+("cups",3,"Which Manchester United defender was sent off in extra time of the 2016 FA Cup final?","Chris Smalling",["Phil Jones","Daley Blind","Marcos Rojo"],"He got a second yellow card.",F16),
+("cups",2,"Whose late goal for Chelsea in the 2021 FA Cup final was ruled out for offside by VAR?","Ben Chilwell",["Mason Mount","Timo Werner","Kai Havertz"],"It went in off Wes Morgan.",F21),
+("cups",3,"Who managed Leicester to their first FA Cup in 2021?","Brendan Rodgers",["Claudio Ranieri","Craig Shakespeare","Claude Puel"],"It was his seventh win from seven finals as a manager.",F21),
+("cups",3,"Which Leicester goalkeeper and captain lifted the FA Cup in 2021?","Kasper Schmeichel",["Wes Morgan","Jamie Vardy","Jonny Evans"],"Prince William presented the trophy.",F21),
+("cups",1,"Which two Manchester United teenagers scored in the 2024 FA Cup final?","Alejandro Garnacho and Kobbie Mainoo",["Rasmus Højlund and Kobbie Mainoo","Marcus Rashford and Alejandro Garnacho","Amad Diallo and Mason Mount"],"United beat Manchester City 2-1.",F24),
+("cups",3,"Who scored Manchester City's late consolation in the 2024 FA Cup final?","Jérémy Doku",["Erling Haaland","Phil Foden","Julián Álvarez"],"He scored in the 87th minute.",F24),
+("cups",2,"Who scored the only goal of the 2025 FA Cup final for Crystal Palace?","Eberechi Eze",["Jean-Philippe Mateta","Ismaïla Sarr","Marc Guéhi"],"He scored in the 16th minute.",F25),
+("cups",2,"Which Crystal Palace goalkeeper saved a penalty in the 2025 FA Cup final?","Dean Henderson",["Vicente Guaita","Sam Johnstone","Wayne Hennessey"],"He saved from Omar Marmoush.",F25),
+("cups",3,"Who was player of the match in the 2025 FA Cup final?","Daniel Muñoz",["Eberechi Eze","Dean Henderson","Marc Guéhi"],"Palace beat Manchester City 1-0.",F25),
+]
+
+# ---------- European and League Cup finals ----------
+C05, C08, C12, C19 = W+"2005_UEFA_Champions_League_final", W+"2008_UEFA_Champions_League_final", W+"2012_UEFA_Champions_League_final", W+"2019_UEFA_Champions_League_final"
+C21, C23, E19, E17, L13 = W+"2021_UEFA_Champions_League_final", W+"2023_UEFA_Champions_League_final", W+"2019_UEFA_Europa_League_final", W+"2017_UEFA_Europa_League_final", W+"2013_Football_League_Cup_final"
+Q3 += [
+("cups",1,"In which city did Liverpool win the 2005 Champions League final?","Istanbul",["Athens","Moscow","Madrid"],"They came back from 3-0 down against Milan.",C05),
+("cups",1,"What was the half-time score in the 2005 Champions League final?","Milan 3-0 Liverpool",["Milan 2-0 Liverpool","Milan 1-0 Liverpool","Milan 3-1 Liverpool"],"Liverpool scored three in six minutes after the break.",C05),
+("cups",2,"Which Liverpool goalkeeper saved Andriy Shevchenko's penalty to win the 2005 Champions League final?","Jerzy Dudek",["Pepe Reina","Chris Kirkland","Scott Carson"],"Liverpool won the shoot-out 3-2.",C05),
+("cups",3,"Which Milan defender scored in the first minute of the 2005 Champions League final?","Paolo Maldini",["Alessandro Nesta","Jaap Stam","Cafu"],"He became the oldest scorer in the competition's history.",C05),
+("cups",2,"Which Milan striker scored twice before half-time in the 2005 Champions League final?","Hernán Crespo",["Andriy Shevchenko","Filippo Inzaghi","Kaká"],"Milan led 3-0 at the break.",C05),
+("cups",1,"In which city did Manchester United win the 2008 Champions League final?","Moscow",["Rome","Athens","Istanbul"],"It was the first all-English Champions League final.",C08),
+("cups",2,"Which Chelsea captain slipped and hit the post in the 2008 Champions League final shoot-out?","John Terry",["Frank Lampard","Didier Drogba","Michael Ballack"],"Van der Sar later saved from Nicolas Anelka.",C08),
+("cups",2,"Which Chelsea striker was sent off late in the 2008 Champions League final?","Didier Drogba",["Nicolas Anelka","Andriy Shevchenko","Salomon Kalou"],"He slapped Nemanja Vidić.",C08),
+("cups",3,"Who managed Chelsea in the 2008 Champions League final?","Avram Grant",["José Mourinho","Guus Hiddink","Luiz Felipe Scolari"],"He had replaced Mourinho that season.",C08),
+("cups",1,"Which London club won the 2012 Champions League final in Munich?","Chelsea",["Arsenal","Tottenham Hotspur","West Ham United"],"They were the first London club to win it.",C12),
+("cups",2,"Which Chelsea goalkeeper saved Arjen Robben's extra-time penalty in the 2012 Champions League final?","Petr Čech",["Thibaut Courtois","Ross Turnbull","Hilário"],"He was the fans' man of the match.",C12),
+("cups",3,"Which Chelsea captain missed the 2012 Champions League final through suspension?","John Terry",["Frank Lampard","Didier Drogba","Ashley Cole"],"He was sent off in the semi-final.",C12),
+("cups",3,"Who scored Bayern's goal in the 2012 Champions League final?","Thomas Müller",["Arjen Robben","Mario Gómez","Franck Ribéry"],"Drogba equalised in the 88th minute.",C12),
+("cups",2,"Which Tottenham player handled for the early penalty in the 2019 Champions League final?","Moussa Sissoko",["Toby Alderweireld","Jan Vertonghen","Danny Rose"],"Salah scored the penalty after 106 seconds.",C19),
+("cups",2,"In which city was the 2019 Champions League final between Tottenham and Liverpool?","Madrid",["Kyiv","Lisbon","Istanbul"],"It was at the Estadio Metropolitano.",C19),
+("cups",3,"Who was man of the match in the 2019 Champions League final?","Virgil van Dijk",["Mohamed Salah","Alisson","Divock Origi"],"Liverpool won 2-0.",C19),
+("cups",2,"In which city was the 2021 Champions League final between Manchester City and Chelsea played?","Porto",["Istanbul","Lisbon","Saint Petersburg"],"It was moved from Istanbul.",C21),
+("cups",3,"Who was man of the match in the 2021 Champions League final?","N'Golo Kanté",["Kai Havertz","Mason Mount","Édouard Mendy"],"Chelsea won 1-0.",C21),
+("cups",1,"Manchester City completed the treble in 2023 by beating which club in the Champions League final?","Inter Milan",["Real Madrid","Bayern Munich","AC Milan"],"Rodri scored the only goal.",C23),
+("cups",3,"Which City player went off injured in the 36th minute of the 2023 Champions League final?","Kevin De Bruyne",["John Stones","Jack Grealish","Kyle Walker"],"Phil Foden replaced him.",C23),
+("cups",2,"Which Chelsea player scored twice in the 2019 Europa League final?","Eden Hazard",["Olivier Giroud","Pedro","Ross Barkley"],"Giroud and Pedro also scored.",E19),
+("cups",3,"In which city was the 2019 Europa League final between Chelsea and Arsenal?","Baku",["Kyiv","Bucharest","Lyon"],"It was the first European final in Azerbaijan.",E19),
+("cups",3,"Which goalkeeper played his last game in the 2019 Europa League final?","Petr Čech",["Bernd Leno","Kepa Arrizabalaga","David Ospina"],"He played for Arsenal.",E19),
+("cups",2,"Which two players scored for Manchester United in the 2017 Europa League final?","Paul Pogba and Henrikh Mkhitaryan",["Marcus Rashford and Juan Mata","Zlatan Ibrahimović and Paul Pogba","Wayne Rooney and Anthony Martial"],"United beat Ajax 2-0.",E17),
+("cups",3,"Who was man of the match in the 2017 Europa League final?","Ander Herrera",["Paul Pogba","Henrikh Mkhitaryan","Marouane Fellaini"],"It was United's first Europa League title.",E17),
+("cups",3,"Who was man of the match as Swansea beat Bradford 5-0 in the 2013 League Cup final?","Nathan Dyer",["Michu","Jonathan de Guzmán","Ashley Williams"],"Swansea were the first non-English club to win it.",L13),
+("cups",3,"Which Premier League club did fourth-tier Bradford beat on penalties on the way to the 2013 League Cup final?","Arsenal",["Chelsea","Wigan Athletic","Aston Villa"],"They also beat Wigan on penalties.",L13),
+]
