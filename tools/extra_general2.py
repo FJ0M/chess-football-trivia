@@ -737,3 +737,94 @@ def _club_questions():
             out.append(("clubs", dg, q, club, rng.sample(others, 3), expl, W + page))
     return out
 Q3 += _club_questions()
+
+# --- 2000-01, 2001-02, 2002-03, 2008-09 and 2025-26 seasons ---
+S0001 = W+"2000%E2%80%9301_FA_Premier_League"
+Q3 += [
+("titles",1,"Who won the Premier League in 2000-01?","Manchester United",["Arsenal","Liverpool","Leeds United"],"It was United's 7th Premier League title and Ferguson's third in a row.",S0001),
+("cups",1,"Which club won the FA Cup, League Cup and UEFA Cup in 2000-01?","Liverpool",["Arsenal","Chelsea","Leeds United"],"Liverpool's cup treble came in the same season they finished third.",S0001),
+("clubs",2,"Which three clubs were relegated from the Premier League in 2001?","Manchester City, Coventry City and Bradford City",["Derby County, Coventry City and Bradford City","Manchester City, Everton and Bradford City","West Ham, Coventry City and Bradford City"],"Bradford finished bottom with 26 points.",S0001),
+("clubs",2,"Which club finished bottom of the Premier League in 2000-01, with 26 points?","Bradford City",["Coventry City","Manchester City","Derby County"],"Bradford won just 5 of their 38 games.",S0001),
+("moments",2,"Arsenal beat which club 5-3 in August 2000, the highest-scoring game of 2000-01?","Charlton Athletic",["Newcastle United","Leicester City","Southampton"],"It was one of Charlton's first games back in the top flight.",S0001),
+("managers",2,"Who was the Premier League Manager of the Season for 2000-01?","George Burley",["Sir Alex Ferguson","Gérard Houllier","Peter Reid"],"Burley led newly promoted Ipswich Town to 5th.",S0001),
+("goals",3,"Who scored a perfect hat-trick for Liverpool in a 4-0 win at Derby in October 2000?","Emile Heskey",["Michael Owen","Robbie Fowler","Steven Gerrard"],"A perfect hat-trick is one goal with each foot and a header.",S0001),
+("goals",3,"Which Arsenal midfielder scored a hat-trick in a 5-0 win over Newcastle in December 2000?","Ray Parlour",["Robert Pires","Patrick Vieira","Freddie Ljungberg"],"Parlour was better known for his running than his goals.",S0001),
+("west-ham",3,"Who took over West Ham as caretaker in May 2001 after Harry Redknapp left?","Glenn Roeder",["Trevor Brooking","Alan Pardew","Alan Curbishley"],"Roeder was then given the job permanently in June 2001.",S0001),
+("clubs",3,"Which club briefly sat second in 2000-01 before finishing seventh?","Sunderland",["Ipswich Town","Charlton Athletic","Leicester City"],"Peter Reid's Sunderland finished on 57 points.",S0001),
+("records",3,"Which club had the longest losing run of 2000-01, eight games?","Leicester City",["Bradford City","Coventry City","Derby County"],"Leicester still finished 13th.",S0001),
+]
+
+S0102 = W+"2001%E2%80%9302_FA_Premier_League"
+Q3 += [
+("titles",1,"Who won the Premier League in 2001-02?","Arsenal",["Manchester United","Liverpool","Newcastle United"],"Arsenal also won the FA Cup that season, their third double.",S0102),
+("cups",2,"Arsenal won the 2001-02 league and which other trophy, completing their third double?","FA Cup",["League Cup","UEFA Cup","Champions League"],"They won the FA Cup five days before clinching the league at Old Trafford.",S0102),
+("goals",1,"Who was the Premier League's top scorer in 2001-02, with 24 goals?","Thierry Henry",["Ruud van Nistelrooy","Alan Shearer","Michael Owen"],"Van Nistelrooy, Shearer and Hasselbaink were all one behind on 23.",S0102),
+("players",1,"Who was the 2002 PFA Players' Player of the Year?","Ruud van Nistelrooy",["Thierry Henry","Robert Pires","Patrick Vieira"],"He scored 23 league goals in his first season at Manchester United.",S0102),
+("managers",1,"Who was appointed Everton manager in March 2002, replacing Walter Smith?","David Moyes",["Sam Allardyce","Gordon Strachan","Steve McClaren"],"Moyes stayed at Everton for 11 years.",S0102),
+("managers",2,"Who was appointed Middlesbrough manager in June 2001?","Steve McClaren",["Gareth Southgate","Bryan Robson","Terry Venables"],"He replaced Bryan Robson and Terry Venables.",S0102),
+("clubs",2,"Which club were relegated in 2002 after losing 5-0 at Anfield on the final day?","Ipswich Town",["Derby County","Leicester City","Bolton Wanderers"],"Ipswich had finished 5th the season before.",S0102),
+("records",2,"Which goalkeeper had the most clean sheets in 2001-02, with 18?","Nigel Martyn",["Shay Given","David Seaman","Fabien Barthez"],"Martyn was Leeds United's goalkeeper.",S0102),
+("records",3,"How many league games in a row did Arsenal go unbeaten in 2001-02, the season's longest run?","21",["13","30","49"],"They also won their last 13 in a row.",S0102),
+("clubs",3,"Which club topped the table early in 2001-02 after winning their first three games?","Bolton Wanderers",["Fulham","Blackburn Rovers","Leeds United"],"Bolton had just been promoted and stayed up in 16th.",S0102),
+("players",3,"Who was the Premier League Player of the Month for December 2001 and February 2002?","Ruud van Nistelrooy",["Thierry Henry","Dennis Bergkamp","Danny Murphy"],"He won it twice in his first season in England.",S0102),
+("goals",3,"Who scored a hat-trick for West Ham in the 4-4 draw at Charlton in November 2001?","Paul Kitson",["Frédéric Kanouté","Paolo Di Canio","Jermain Defoe"],"It was one of seven hat-tricks in 2001-02.",S0102),
+]
+
+S0203 = W+"2002%E2%80%9303_FA_Premier_League"
+Q3 += [
+("titles",1,"Who won the Premier League in 2002-03?","Manchester United",["Arsenal","Newcastle United","Chelsea"],"United overhauled an eight-point Arsenal lead from March.",S0203),
+("west-ham",1,"Which club were relegated in 2003 with 42 points, along with West Brom and Sunderland?","West Ham United",["Bolton Wanderers","Leeds United","Birmingham City"],"42 points was a record total for a relegated team.",S0203),
+("players",1,"Who was the 2003 PFA Players' Player of the Year?","Thierry Henry",["Ruud van Nistelrooy","Paul Scholes","Alan Shearer"],"Henry also scored the Goal of the Season.",S0203),
+("clubs",2,"Which club finished bottom of the Premier League in 2002-03, with 19 points?","Sunderland",["West Bromwich Albion","West Ham United","Bolton Wanderers"],"Sunderland lost 27 of their 38 games and scored only 21 goals.",S0203),
+("goals",2,"Which Southampton striker scored 23 Premier League goals in 2002-03?","James Beattie",["Marians Pahars","Kevin Phillips","Jason Euell"],"Only van Nistelrooy and Henry scored more.",S0203),
+("records",2,"Which club had a 20-game winless run and a 15-game losing run in 2002-03?","Sunderland",["West Bromwich Albion","West Ham United","Bolton Wanderers"],"They were relegated with 19 points.",S0203),
+("clubs",2,"Which club joined West Brom in playing in the Premier League for the first time in 2002-03?","Birmingham City",["Manchester City","Portsmouth","Wolverhampton Wanderers"],"Both clubs had been promoted from the First Division.",S0203),
+("managers",2,"Who replaced David O'Leary as Leeds manager in July 2002?","Terry Venables",["Peter Reid","Steve McClaren","Graham Taylor"],"Venables left in March 2003.",S0203),
+("moments",2,"Manchester United beat which club 5-3 in November 2002, one of the two highest-scoring games of 2002-03?","Newcastle United",["Arsenal","Charlton Athletic","Blackburn Rovers"],"United also won 6-2 at Newcastle later that season.",S0203),
+("west-ham",2,"Arsenal's run of 14 straight league wins in 2002 ended with a 2-2 draw at which club?","West Ham United",["Leeds United","Everton","Bolton Wanderers"],"Arsenal had equalled the top-flight record for consecutive wins.",S0203),
+("records",3,"Which Blackburn goalkeeper had the most clean sheets in 2002-03, with 15?","Brad Friedel",["Tim Flowers","Shay Given","Jerzy Dudek"],"Blackburn finished 6th.",S0203),
+("managers",3,"Who replaced Peter Reid as Sunderland manager in October 2002?","Howard Wilkinson",["Mick McCarthy","Roy Keane","Steve Bruce"],"Wilkinson was sacked in March 2003 with Sunderland bottom.",S0203),
+]
+
+S0809 = W+"2008%E2%80%9309_Premier_League"
+Q3 += [
+("titles",1,"Who won the Premier League in 2008-09?","Manchester United",["Liverpool","Chelsea","Arsenal"],"It was United's third title in a row, for the second time.",S0809),
+("titles",1,"Who finished runners-up to Manchester United in 2008-09?","Liverpool",["Chelsea","Arsenal","Aston Villa"],"Liverpool lost only two league games all season.",S0809),
+("clubs",2,"Which three clubs were relegated from the Premier League in 2009?","Newcastle, Middlesbrough and West Brom",["Newcastle, Hull City and West Brom","Sunderland, Middlesbrough and West Brom","Newcastle, Middlesbrough and Stoke City"],"Newcastle and Middlesbrough went down on the final day.",S0809),
+("managers",1,"Who replaced Luiz Felipe Scolari as Chelsea manager in February 2009?","Guus Hiddink",["Carlo Ancelotti","Avram Grant","Ray Wilkins"],"Scolari was sacked on 9 February 2009.",S0809),
+("managers",2,"Who resigned as Sunderland manager in December 2008?","Roy Keane",["Steve Bruce","Ricky Sbragia","Mick McCarthy"],"Ricky Sbragia took over.",S0809),
+("players",2,"Who was the Premier League Player of the Season for 2008-09?","Nemanja Vidić",["Cristiano Ronaldo","Steven Gerrard","Ryan Giggs"],"Manchester United conceded only 24 league goals.",S0809),
+("players",2,"Who was the 2009 FWA Footballer of the Year?","Steven Gerrard",["Ryan Giggs","Cristiano Ronaldo","Nemanja Vidić"],"Gerrard scored 16 league goals that season.",S0809),
+("goals",2,"Who scored the first goal of the 2008-09 Premier League season, for Arsenal?","Samir Nasri",["Robin van Persie","Emmanuel Adebayor","Cesc Fàbregas"],"It came against West Brom.",S0809),
+("moments",2,"Manchester City beat which club 6-0 in September 2008, the biggest home win of 2008-09?","Portsmouth",["Hull City","West Brom","Middlesbrough"],"City had just been taken over by the Abu Dhabi United Group.",S0809),
+("moments",3,"Arsenal drew 4-4 with which club in October 2008?","Tottenham Hotspur",["Liverpool","Chelsea","Aston Villa"],"Arsenal also drew 4-4 at Liverpool later that season.",S0809),
+("records",3,"Why was there no Premier League game on New Year's Day 2009?","The FA Cup third round was that day",["A winter break","Bad weather","An England international"],"The FA Cup third round fell on 1 January.",S0809),
+]
+
+S2526 = W+"2025%E2%80%9326_Premier_League"
+Q3 += [
+("goals",1,"Who was the Premier League's top scorer in 2025-26, with 27 goals?","Erling Haaland",["Igor Thiago","Antoine Semenyo","Ollie Watkins"],"Brentford's Igor Thiago was second with 22.",S2526),
+("west-ham",1,"Which club went down on the final day of 2025-26 with 39 points, despite a 3-0 win over Leeds?","West Ham United",["Tottenham Hotspur","Leeds United","Burnley"],"Tottenham survived on 41 points.",S2526),
+("clubs",1,"Which club were the first relegated in 2025-26, on 20 April 2026?","Wolverhampton Wanderers",["Burnley","West Ham United","Sunderland"],"Wolves finished with 20 points.",S2526),
+("clubs",2,"Which two promoted clubs stayed up in 2025-26?","Sunderland and Leeds United",["Burnley and Leeds United","Sunderland and Burnley","Leeds United and Ipswich Town"],"Burnley went straight back down.",S2526),
+("clubs",2,"Which club played their first season at the Hill Dickinson Stadium in 2025-26?","Everton",["Liverpool","Tottenham Hotspur","Brentford"],"Everton moved from Goodison Park.",S2526),
+("managers",1,"Who replaced Ruben Amorim as Manchester United manager in January 2026?","Michael Carrick",["Ole Gunnar Solskjær","Ruud van Nistelrooy","Gareth Southgate"],"Amorim was sacked on 5 January 2026.",S2526),
+("managers",2,"Who did Tottenham appoint in June 2025 after sacking Ange Postecoglou?","Thomas Frank",["Roberto De Zerbi","Igor Tudor","Mauricio Pochettino"],"Frank was sacked in February 2026.",S2526),
+("managers",2,"Which manager was sacked by Nottingham Forest in October 2025 after only about six weeks in charge?","Ange Postecoglou",["Nuno Espírito Santo","Sean Dyche","Vítor Pereira"],"He was appointed on 9 September and sacked on 18 October.",S2526),
+("managers",3,"Who was Tottenham's manager at the end of 2025-26, appointed in March 2026?","Roberto De Zerbi",["Igor Tudor","Thomas Frank","Ange Postecoglou"],"He was Spurs' third permanent manager of the season.",S2526),
+("records",2,"Which Arsenal goalkeeper had the most clean sheets in 2025-26, with 19?","David Raya",["Aaron Ramsdale","Kepa Arrizabalaga","Bernd Leno"],"Arsenal conceded only 27 league goals.",S2526),
+("cups",2,"Which Premier League club beat Rayo Vallecano in the 2026 Conference League final?","Crystal Palace",["Chelsea","Aston Villa","Nottingham Forest"],"The final was on 27 May 2026.",S2526),
+("moments",2,"Manchester City won 5-4 away at which club in December 2025, the highest-scoring game of 2025-26?","Fulham",["Bournemouth","Brentford","Tottenham Hotspur"],"Nine goals at Craven Cottage on 2 December.",S2526),
+("records",3,"Which club had an 18-game unbeaten run in 2025-26, the longest of the season?","Bournemouth",["Arsenal","Aston Villa","Brentford"],"Bournemouth finished 6th.",S2526),
+]
+
+S1011 = W+"2010%E2%80%9311_Premier_League"
+Q3 += [
+("titles",1,"Who won the Premier League in 2010-11?","Manchester United",["Chelsea","Manchester City","Arsenal"],"It was United's 19th English league title.",S1011),
+("west-ham",1,"Which club finished bottom of the Premier League in 2010-11?","West Ham United",["Blackpool","Birmingham City","Wolverhampton Wanderers"],"West Ham went down after a 3-2 defeat at Wigan.",S1011),
+("clubs",2,"Which two clubs went down with West Ham in 2011?","Birmingham City and Blackpool",["Wolves and Blackpool","Birmingham City and Wigan","Blackburn and Blackpool"],"Both finished on 39 points; Wolves survived on 40.",S1011),
+("goals",2,"Who scored five for Manchester United in a 7-1 win over Blackburn in November 2010?","Dimitar Berbatov",["Wayne Rooney","Javier Hernández","Nani"],"Berbatov also scored five against Birmingham in January 2011.",S1011),
+("west-ham",2,"Who replaced Gianfranco Zola as West Ham manager in June 2010?","Avram Grant",["Sam Allardyce","Alan Curbishley","Kevin Keen"],"Grant left on the day West Ham were relegated in May 2011.",S1011),
+("moments",3,"Which club came from 4-0 down to draw 4-4 with Arsenal in February 2011?","Newcastle United",["Everton","Tottenham Hotspur","Blackpool"],"It was one of three 8-goal games that season.",S1011),
+("moments",3,"Chelsea won 6-0 away at which club in August 2010, the biggest away win of 2010-11?","Wigan Athletic",["West Bromwich Albion","Blackpool","Stoke City"],"Chelsea had also beaten West Brom 6-0 on the opening day.",S1011),
+]

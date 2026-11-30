@@ -31436,6 +31436,1128 @@
       "source": "https://en.wikipedia.org/wiki/Birmingham_City_F.C."
     },
     {
+      "id": "tit-0139",
+      "question": "Who won the Premier League in 2000-01?",
+      "options": [
+        "Manchester United",
+        "Leeds United",
+        "Arsenal",
+        "Liverpool"
+      ],
+      "answer": 0,
+      "difficulty": "easy",
+      "topic": "Title races",
+      "club": null,
+      "verified": true,
+      "explanation": "It was United's 7th Premier League title and Ferguson's third in a row.",
+      "source": "https://en.wikipedia.org/wiki/2000%E2%80%9301_FA_Premier_League"
+    },
+    {
+      "id": "cup-0101",
+      "question": "Which club won the FA Cup, League Cup and UEFA Cup in 2000-01?",
+      "options": [
+        "Chelsea",
+        "Liverpool",
+        "Leeds United",
+        "Arsenal"
+      ],
+      "answer": 1,
+      "difficulty": "easy",
+      "topic": "Cups & Europe",
+      "club": null,
+      "verified": true,
+      "explanation": "Liverpool's cup treble came in the same season they finished third.",
+      "source": "https://en.wikipedia.org/wiki/2000%E2%80%9301_FA_Premier_League"
+    },
+    {
+      "id": "clu-0157",
+      "question": "Which three clubs were relegated from the Premier League in 2001?",
+      "options": [
+        "West Ham, Coventry City and Bradford City",
+        "Manchester City, Coventry City and Bradford City",
+        "Derby County, Coventry City and Bradford City",
+        "Manchester City, Everton and Bradford City"
+      ],
+      "answer": 1,
+      "difficulty": "medium",
+      "topic": "Clubs & grounds",
+      "club": null,
+      "verified": true,
+      "explanation": "Bradford finished bottom with 26 points.",
+      "source": "https://en.wikipedia.org/wiki/2000%E2%80%9301_FA_Premier_League"
+    },
+    {
+      "id": "clu-0158",
+      "question": "Which club finished bottom of the Premier League in 2000-01, with 26 points?",
+      "options": [
+        "Coventry City",
+        "Manchester City",
+        "Bradford City",
+        "Derby County"
+      ],
+      "answer": 2,
+      "difficulty": "medium",
+      "topic": "Clubs & grounds",
+      "club": null,
+      "verified": true,
+      "explanation": "Bradford won just 5 of their 38 games.",
+      "source": "https://en.wikipedia.org/wiki/2000%E2%80%9301_FA_Premier_League"
+    },
+    {
+      "id": "mom-0102",
+      "question": "Arsenal beat which club 5-3 in August 2000, the highest-scoring game of 2000-01?",
+      "options": [
+        "Charlton Athletic",
+        "Southampton",
+        "Leicester City",
+        "Newcastle United"
+      ],
+      "answer": 0,
+      "difficulty": "medium",
+      "topic": "Big moments",
+      "club": null,
+      "verified": true,
+      "explanation": "It was one of Charlton's first games back in the top flight.",
+      "source": "https://en.wikipedia.org/wiki/2000%E2%80%9301_FA_Premier_League"
+    },
+    {
+      "id": "man-0219",
+      "question": "Who was the Premier League Manager of the Season for 2000-01?",
+      "options": [
+        "Gérard Houllier",
+        "George Burley",
+        "Peter Reid",
+        "Sir Alex Ferguson"
+      ],
+      "answer": 1,
+      "difficulty": "medium",
+      "topic": "Managers",
+      "club": null,
+      "verified": true,
+      "explanation": "Burley led newly promoted Ipswich Town to 5th.",
+      "source": "https://en.wikipedia.org/wiki/2000%E2%80%9301_FA_Premier_League"
+    },
+    {
+      "id": "goa-0180",
+      "question": "Who scored a perfect hat-trick for Liverpool in a 4-0 win at Derby in October 2000?",
+      "options": [
+        "Steven Gerrard",
+        "Robbie Fowler",
+        "Emile Heskey",
+        "Michael Owen"
+      ],
+      "answer": 2,
+      "difficulty": "hard",
+      "topic": "Goals & records",
+      "club": null,
+      "verified": true,
+      "explanation": "A perfect hat-trick is one goal with each foot and a header.",
+      "source": "https://en.wikipedia.org/wiki/2000%E2%80%9301_FA_Premier_League"
+    },
+    {
+      "id": "goa-0181",
+      "question": "Which Arsenal midfielder scored a hat-trick in a 5-0 win over Newcastle in December 2000?",
+      "options": [
+        "Ray Parlour",
+        "Freddie Ljungberg",
+        "Robert Pires",
+        "Patrick Vieira"
+      ],
+      "answer": 0,
+      "difficulty": "hard",
+      "topic": "Goals & records",
+      "club": null,
+      "verified": true,
+      "explanation": "Parlour was better known for his running than his goals.",
+      "source": "https://en.wikipedia.org/wiki/2000%E2%80%9301_FA_Premier_League"
+    },
+    {
+      "id": "whu-0266",
+      "question": "Who took over West Ham as caretaker in May 2001 after Harry Redknapp left?",
+      "options": [
+        "Trevor Brooking",
+        "Alan Pardew",
+        "Glenn Roeder",
+        "Alan Curbishley"
+      ],
+      "answer": 2,
+      "difficulty": "hard",
+      "topic": "West Ham moments",
+      "club": "west-ham",
+      "verified": true,
+      "explanation": "Roeder was then given the job permanently in June 2001.",
+      "source": "https://en.wikipedia.org/wiki/2000%E2%80%9301_FA_Premier_League"
+    },
+    {
+      "id": "clu-0159",
+      "question": "Which club briefly sat second in 2000-01 before finishing seventh?",
+      "options": [
+        "Ipswich Town",
+        "Leicester City",
+        "Charlton Athletic",
+        "Sunderland"
+      ],
+      "answer": 3,
+      "difficulty": "hard",
+      "topic": "Clubs & grounds",
+      "club": null,
+      "verified": true,
+      "explanation": "Peter Reid's Sunderland finished on 57 points.",
+      "source": "https://en.wikipedia.org/wiki/2000%E2%80%9301_FA_Premier_League"
+    },
+    {
+      "id": "rec-0176",
+      "question": "Which club had the longest losing run of 2000-01, eight games?",
+      "options": [
+        "Coventry City",
+        "Derby County",
+        "Leicester City",
+        "Bradford City"
+      ],
+      "answer": 2,
+      "difficulty": "hard",
+      "topic": "Record books",
+      "club": null,
+      "verified": true,
+      "explanation": "Leicester still finished 13th.",
+      "source": "https://en.wikipedia.org/wiki/2000%E2%80%9301_FA_Premier_League"
+    },
+    {
+      "id": "tit-0140",
+      "question": "Who won the Premier League in 2001-02?",
+      "options": [
+        "Manchester United",
+        "Liverpool",
+        "Newcastle United",
+        "Arsenal"
+      ],
+      "answer": 3,
+      "difficulty": "easy",
+      "topic": "Title races",
+      "club": null,
+      "verified": true,
+      "explanation": "Arsenal also won the FA Cup that season, their third double.",
+      "source": "https://en.wikipedia.org/wiki/2001%E2%80%9302_FA_Premier_League"
+    },
+    {
+      "id": "cup-0102",
+      "question": "Arsenal won the 2001-02 league and which other trophy, completing their third double?",
+      "options": [
+        "League Cup",
+        "FA Cup",
+        "Champions League",
+        "UEFA Cup"
+      ],
+      "answer": 1,
+      "difficulty": "medium",
+      "topic": "Cups & Europe",
+      "club": null,
+      "verified": true,
+      "explanation": "They won the FA Cup five days before clinching the league at Old Trafford.",
+      "source": "https://en.wikipedia.org/wiki/2001%E2%80%9302_FA_Premier_League"
+    },
+    {
+      "id": "goa-0182",
+      "question": "Who was the Premier League's top scorer in 2001-02, with 24 goals?",
+      "options": [
+        "Ruud van Nistelrooy",
+        "Alan Shearer",
+        "Michael Owen",
+        "Thierry Henry"
+      ],
+      "answer": 3,
+      "difficulty": "easy",
+      "topic": "Goals & records",
+      "club": null,
+      "verified": true,
+      "explanation": "Van Nistelrooy, Shearer and Hasselbaink were all one behind on 23.",
+      "source": "https://en.wikipedia.org/wiki/2001%E2%80%9302_FA_Premier_League"
+    },
+    {
+      "id": "pla-0211",
+      "question": "Who was the 2002 PFA Players' Player of the Year?",
+      "options": [
+        "Patrick Vieira",
+        "Thierry Henry",
+        "Robert Pires",
+        "Ruud van Nistelrooy"
+      ],
+      "answer": 3,
+      "difficulty": "easy",
+      "topic": "Legends",
+      "club": null,
+      "verified": true,
+      "explanation": "He scored 23 league goals in his first season at Manchester United.",
+      "source": "https://en.wikipedia.org/wiki/2001%E2%80%9302_FA_Premier_League"
+    },
+    {
+      "id": "man-0220",
+      "question": "Who was appointed Everton manager in March 2002, replacing Walter Smith?",
+      "options": [
+        "Sam Allardyce",
+        "Gordon Strachan",
+        "David Moyes",
+        "Steve McClaren"
+      ],
+      "answer": 2,
+      "difficulty": "easy",
+      "topic": "Managers",
+      "club": null,
+      "verified": true,
+      "explanation": "Moyes stayed at Everton for 11 years.",
+      "source": "https://en.wikipedia.org/wiki/2001%E2%80%9302_FA_Premier_League"
+    },
+    {
+      "id": "man-0221",
+      "question": "Who was appointed Middlesbrough manager in June 2001?",
+      "options": [
+        "Steve McClaren",
+        "Gareth Southgate",
+        "Terry Venables",
+        "Bryan Robson"
+      ],
+      "answer": 0,
+      "difficulty": "medium",
+      "topic": "Managers",
+      "club": null,
+      "verified": true,
+      "explanation": "He replaced Bryan Robson and Terry Venables.",
+      "source": "https://en.wikipedia.org/wiki/2001%E2%80%9302_FA_Premier_League"
+    },
+    {
+      "id": "clu-0160",
+      "question": "Which club were relegated in 2002 after losing 5-0 at Anfield on the final day?",
+      "options": [
+        "Ipswich Town",
+        "Leicester City",
+        "Bolton Wanderers",
+        "Derby County"
+      ],
+      "answer": 0,
+      "difficulty": "medium",
+      "topic": "Clubs & grounds",
+      "club": null,
+      "verified": true,
+      "explanation": "Ipswich had finished 5th the season before.",
+      "source": "https://en.wikipedia.org/wiki/2001%E2%80%9302_FA_Premier_League"
+    },
+    {
+      "id": "rec-0177",
+      "question": "Which goalkeeper had the most clean sheets in 2001-02, with 18?",
+      "options": [
+        "Nigel Martyn",
+        "Shay Given",
+        "David Seaman",
+        "Fabien Barthez"
+      ],
+      "answer": 0,
+      "difficulty": "medium",
+      "topic": "Record books",
+      "club": null,
+      "verified": true,
+      "explanation": "Martyn was Leeds United's goalkeeper.",
+      "source": "https://en.wikipedia.org/wiki/2001%E2%80%9302_FA_Premier_League"
+    },
+    {
+      "id": "rec-0178",
+      "question": "How many league games in a row did Arsenal go unbeaten in 2001-02, the season's longest run?",
+      "options": [
+        "13",
+        "21",
+        "49",
+        "30"
+      ],
+      "answer": 1,
+      "difficulty": "hard",
+      "topic": "Record books",
+      "club": null,
+      "verified": true,
+      "explanation": "They also won their last 13 in a row.",
+      "source": "https://en.wikipedia.org/wiki/2001%E2%80%9302_FA_Premier_League"
+    },
+    {
+      "id": "clu-0161",
+      "question": "Which club topped the table early in 2001-02 after winning their first three games?",
+      "options": [
+        "Bolton Wanderers",
+        "Blackburn Rovers",
+        "Fulham",
+        "Leeds United"
+      ],
+      "answer": 0,
+      "difficulty": "hard",
+      "topic": "Clubs & grounds",
+      "club": null,
+      "verified": true,
+      "explanation": "Bolton had just been promoted and stayed up in 16th.",
+      "source": "https://en.wikipedia.org/wiki/2001%E2%80%9302_FA_Premier_League"
+    },
+    {
+      "id": "pla-0212",
+      "question": "Who was the Premier League Player of the Month for December 2001 and February 2002?",
+      "options": [
+        "Thierry Henry",
+        "Danny Murphy",
+        "Ruud van Nistelrooy",
+        "Dennis Bergkamp"
+      ],
+      "answer": 2,
+      "difficulty": "hard",
+      "topic": "Legends",
+      "club": null,
+      "verified": true,
+      "explanation": "He won it twice in his first season in England.",
+      "source": "https://en.wikipedia.org/wiki/2001%E2%80%9302_FA_Premier_League"
+    },
+    {
+      "id": "goa-0183",
+      "question": "Who scored a hat-trick for West Ham in the 4-4 draw at Charlton in November 2001?",
+      "options": [
+        "Paul Kitson",
+        "Paolo Di Canio",
+        "Jermain Defoe",
+        "Frédéric Kanouté"
+      ],
+      "answer": 0,
+      "difficulty": "hard",
+      "topic": "Goals & records",
+      "club": null,
+      "verified": true,
+      "explanation": "It was one of seven hat-tricks in 2001-02.",
+      "source": "https://en.wikipedia.org/wiki/2001%E2%80%9302_FA_Premier_League"
+    },
+    {
+      "id": "tit-0141",
+      "question": "Who won the Premier League in 2002-03?",
+      "options": [
+        "Arsenal",
+        "Newcastle United",
+        "Manchester United",
+        "Chelsea"
+      ],
+      "answer": 2,
+      "difficulty": "easy",
+      "topic": "Title races",
+      "club": null,
+      "verified": true,
+      "explanation": "United overhauled an eight-point Arsenal lead from March.",
+      "source": "https://en.wikipedia.org/wiki/2002%E2%80%9303_FA_Premier_League"
+    },
+    {
+      "id": "whu-0267",
+      "question": "Which club were relegated in 2003 with 42 points, along with West Brom and Sunderland?",
+      "options": [
+        "Leeds United",
+        "Bolton Wanderers",
+        "West Ham United",
+        "Birmingham City"
+      ],
+      "answer": 2,
+      "difficulty": "easy",
+      "topic": "West Ham moments",
+      "club": "west-ham",
+      "verified": true,
+      "explanation": "42 points was a record total for a relegated team.",
+      "source": "https://en.wikipedia.org/wiki/2002%E2%80%9303_FA_Premier_League"
+    },
+    {
+      "id": "pla-0213",
+      "question": "Who was the 2003 PFA Players' Player of the Year?",
+      "options": [
+        "Paul Scholes",
+        "Alan Shearer",
+        "Thierry Henry",
+        "Ruud van Nistelrooy"
+      ],
+      "answer": 2,
+      "difficulty": "easy",
+      "topic": "Legends",
+      "club": null,
+      "verified": true,
+      "explanation": "Henry also scored the Goal of the Season.",
+      "source": "https://en.wikipedia.org/wiki/2002%E2%80%9303_FA_Premier_League"
+    },
+    {
+      "id": "clu-0162",
+      "question": "Which club finished bottom of the Premier League in 2002-03, with 19 points?",
+      "options": [
+        "Sunderland",
+        "West Bromwich Albion",
+        "Bolton Wanderers",
+        "West Ham United"
+      ],
+      "answer": 0,
+      "difficulty": "medium",
+      "topic": "Clubs & grounds",
+      "club": null,
+      "verified": true,
+      "explanation": "Sunderland lost 27 of their 38 games and scored only 21 goals.",
+      "source": "https://en.wikipedia.org/wiki/2002%E2%80%9303_FA_Premier_League"
+    },
+    {
+      "id": "goa-0184",
+      "question": "Which Southampton striker scored 23 Premier League goals in 2002-03?",
+      "options": [
+        "Kevin Phillips",
+        "Marians Pahars",
+        "Jason Euell",
+        "James Beattie"
+      ],
+      "answer": 3,
+      "difficulty": "medium",
+      "topic": "Goals & records",
+      "club": null,
+      "verified": true,
+      "explanation": "Only van Nistelrooy and Henry scored more.",
+      "source": "https://en.wikipedia.org/wiki/2002%E2%80%9303_FA_Premier_League"
+    },
+    {
+      "id": "rec-0179",
+      "question": "Which club had a 20-game winless run and a 15-game losing run in 2002-03?",
+      "options": [
+        "Sunderland",
+        "West Ham United",
+        "Bolton Wanderers",
+        "West Bromwich Albion"
+      ],
+      "answer": 0,
+      "difficulty": "medium",
+      "topic": "Record books",
+      "club": null,
+      "verified": true,
+      "explanation": "They were relegated with 19 points.",
+      "source": "https://en.wikipedia.org/wiki/2002%E2%80%9303_FA_Premier_League"
+    },
+    {
+      "id": "clu-0163",
+      "question": "Which club joined West Brom in playing in the Premier League for the first time in 2002-03?",
+      "options": [
+        "Birmingham City",
+        "Portsmouth",
+        "Wolverhampton Wanderers",
+        "Manchester City"
+      ],
+      "answer": 0,
+      "difficulty": "medium",
+      "topic": "Clubs & grounds",
+      "club": null,
+      "verified": true,
+      "explanation": "Both clubs had been promoted from the First Division.",
+      "source": "https://en.wikipedia.org/wiki/2002%E2%80%9303_FA_Premier_League"
+    },
+    {
+      "id": "man-0222",
+      "question": "Who replaced David O'Leary as Leeds manager in July 2002?",
+      "options": [
+        "Steve McClaren",
+        "Terry Venables",
+        "Peter Reid",
+        "Graham Taylor"
+      ],
+      "answer": 1,
+      "difficulty": "medium",
+      "topic": "Managers",
+      "club": null,
+      "verified": true,
+      "explanation": "Venables left in March 2003.",
+      "source": "https://en.wikipedia.org/wiki/2002%E2%80%9303_FA_Premier_League"
+    },
+    {
+      "id": "mom-0103",
+      "question": "Manchester United beat which club 5-3 in November 2002, one of the two highest-scoring games of 2002-03?",
+      "options": [
+        "Blackburn Rovers",
+        "Newcastle United",
+        "Arsenal",
+        "Charlton Athletic"
+      ],
+      "answer": 1,
+      "difficulty": "medium",
+      "topic": "Big moments",
+      "club": null,
+      "verified": true,
+      "explanation": "United also won 6-2 at Newcastle later that season.",
+      "source": "https://en.wikipedia.org/wiki/2002%E2%80%9303_FA_Premier_League"
+    },
+    {
+      "id": "whu-0268",
+      "question": "Arsenal's run of 14 straight league wins in 2002 ended with a 2-2 draw at which club?",
+      "options": [
+        "West Ham United",
+        "Everton",
+        "Leeds United",
+        "Bolton Wanderers"
+      ],
+      "answer": 0,
+      "difficulty": "medium",
+      "topic": "West Ham moments",
+      "club": "west-ham",
+      "verified": true,
+      "explanation": "Arsenal had equalled the top-flight record for consecutive wins.",
+      "source": "https://en.wikipedia.org/wiki/2002%E2%80%9303_FA_Premier_League"
+    },
+    {
+      "id": "rec-0180",
+      "question": "Which Blackburn goalkeeper had the most clean sheets in 2002-03, with 15?",
+      "options": [
+        "Shay Given",
+        "Jerzy Dudek",
+        "Tim Flowers",
+        "Brad Friedel"
+      ],
+      "answer": 3,
+      "difficulty": "hard",
+      "topic": "Record books",
+      "club": null,
+      "verified": true,
+      "explanation": "Blackburn finished 6th.",
+      "source": "https://en.wikipedia.org/wiki/2002%E2%80%9303_FA_Premier_League"
+    },
+    {
+      "id": "man-0223",
+      "question": "Who replaced Peter Reid as Sunderland manager in October 2002?",
+      "options": [
+        "Mick McCarthy",
+        "Steve Bruce",
+        "Howard Wilkinson",
+        "Roy Keane"
+      ],
+      "answer": 2,
+      "difficulty": "hard",
+      "topic": "Managers",
+      "club": null,
+      "verified": true,
+      "explanation": "Wilkinson was sacked in March 2003 with Sunderland bottom.",
+      "source": "https://en.wikipedia.org/wiki/2002%E2%80%9303_FA_Premier_League"
+    },
+    {
+      "id": "tit-0142",
+      "question": "Who won the Premier League in 2008-09?",
+      "options": [
+        "Arsenal",
+        "Chelsea",
+        "Manchester United",
+        "Liverpool"
+      ],
+      "answer": 2,
+      "difficulty": "easy",
+      "topic": "Title races",
+      "club": null,
+      "verified": true,
+      "explanation": "It was United's third title in a row, for the second time.",
+      "source": "https://en.wikipedia.org/wiki/2008%E2%80%9309_Premier_League"
+    },
+    {
+      "id": "tit-0143",
+      "question": "Who finished runners-up to Manchester United in 2008-09?",
+      "options": [
+        "Arsenal",
+        "Chelsea",
+        "Aston Villa",
+        "Liverpool"
+      ],
+      "answer": 3,
+      "difficulty": "easy",
+      "topic": "Title races",
+      "club": null,
+      "verified": true,
+      "explanation": "Liverpool lost only two league games all season.",
+      "source": "https://en.wikipedia.org/wiki/2008%E2%80%9309_Premier_League"
+    },
+    {
+      "id": "clu-0164",
+      "question": "Which three clubs were relegated from the Premier League in 2009?",
+      "options": [
+        "Newcastle, Middlesbrough and Stoke City",
+        "Newcastle, Middlesbrough and West Brom",
+        "Newcastle, Hull City and West Brom",
+        "Sunderland, Middlesbrough and West Brom"
+      ],
+      "answer": 1,
+      "difficulty": "medium",
+      "topic": "Clubs & grounds",
+      "club": null,
+      "verified": true,
+      "explanation": "Newcastle and Middlesbrough went down on the final day.",
+      "source": "https://en.wikipedia.org/wiki/2008%E2%80%9309_Premier_League"
+    },
+    {
+      "id": "man-0224",
+      "question": "Who replaced Luiz Felipe Scolari as Chelsea manager in February 2009?",
+      "options": [
+        "Carlo Ancelotti",
+        "Avram Grant",
+        "Guus Hiddink",
+        "Ray Wilkins"
+      ],
+      "answer": 2,
+      "difficulty": "easy",
+      "topic": "Managers",
+      "club": null,
+      "verified": true,
+      "explanation": "Scolari was sacked on 9 February 2009.",
+      "source": "https://en.wikipedia.org/wiki/2008%E2%80%9309_Premier_League"
+    },
+    {
+      "id": "man-0225",
+      "question": "Who resigned as Sunderland manager in December 2008?",
+      "options": [
+        "Steve Bruce",
+        "Mick McCarthy",
+        "Ricky Sbragia",
+        "Roy Keane"
+      ],
+      "answer": 3,
+      "difficulty": "medium",
+      "topic": "Managers",
+      "club": null,
+      "verified": true,
+      "explanation": "Ricky Sbragia took over.",
+      "source": "https://en.wikipedia.org/wiki/2008%E2%80%9309_Premier_League"
+    },
+    {
+      "id": "pla-0214",
+      "question": "Who was the Premier League Player of the Season for 2008-09?",
+      "options": [
+        "Steven Gerrard",
+        "Ryan Giggs",
+        "Nemanja Vidić",
+        "Cristiano Ronaldo"
+      ],
+      "answer": 2,
+      "difficulty": "medium",
+      "topic": "Legends",
+      "club": null,
+      "verified": true,
+      "explanation": "Manchester United conceded only 24 league goals.",
+      "source": "https://en.wikipedia.org/wiki/2008%E2%80%9309_Premier_League"
+    },
+    {
+      "id": "pla-0215",
+      "question": "Who was the 2009 FWA Footballer of the Year?",
+      "options": [
+        "Ryan Giggs",
+        "Nemanja Vidić",
+        "Cristiano Ronaldo",
+        "Steven Gerrard"
+      ],
+      "answer": 3,
+      "difficulty": "medium",
+      "topic": "Legends",
+      "club": null,
+      "verified": true,
+      "explanation": "Gerrard scored 16 league goals that season.",
+      "source": "https://en.wikipedia.org/wiki/2008%E2%80%9309_Premier_League"
+    },
+    {
+      "id": "goa-0185",
+      "question": "Who scored the first goal of the 2008-09 Premier League season, for Arsenal?",
+      "options": [
+        "Emmanuel Adebayor",
+        "Cesc Fàbregas",
+        "Robin van Persie",
+        "Samir Nasri"
+      ],
+      "answer": 3,
+      "difficulty": "medium",
+      "topic": "Goals & records",
+      "club": null,
+      "verified": true,
+      "explanation": "It came against West Brom.",
+      "source": "https://en.wikipedia.org/wiki/2008%E2%80%9309_Premier_League"
+    },
+    {
+      "id": "mom-0104",
+      "question": "Manchester City beat which club 6-0 in September 2008, the biggest home win of 2008-09?",
+      "options": [
+        "Portsmouth",
+        "Hull City",
+        "West Brom",
+        "Middlesbrough"
+      ],
+      "answer": 0,
+      "difficulty": "medium",
+      "topic": "Big moments",
+      "club": null,
+      "verified": true,
+      "explanation": "City had just been taken over by the Abu Dhabi United Group.",
+      "source": "https://en.wikipedia.org/wiki/2008%E2%80%9309_Premier_League"
+    },
+    {
+      "id": "mom-0105",
+      "question": "Arsenal drew 4-4 with which club in October 2008?",
+      "options": [
+        "Tottenham Hotspur",
+        "Liverpool",
+        "Aston Villa",
+        "Chelsea"
+      ],
+      "answer": 0,
+      "difficulty": "hard",
+      "topic": "Big moments",
+      "club": null,
+      "verified": true,
+      "explanation": "Arsenal also drew 4-4 at Liverpool later that season.",
+      "source": "https://en.wikipedia.org/wiki/2008%E2%80%9309_Premier_League"
+    },
+    {
+      "id": "rec-0181",
+      "question": "Why was there no Premier League game on New Year's Day 2009?",
+      "options": [
+        "An England international",
+        "A winter break",
+        "Bad weather",
+        "The FA Cup third round was that day"
+      ],
+      "answer": 3,
+      "difficulty": "hard",
+      "topic": "Record books",
+      "club": null,
+      "verified": true,
+      "explanation": "The FA Cup third round fell on 1 January.",
+      "source": "https://en.wikipedia.org/wiki/2008%E2%80%9309_Premier_League"
+    },
+    {
+      "id": "goa-0186",
+      "question": "Who was the Premier League's top scorer in 2025-26, with 27 goals?",
+      "options": [
+        "Antoine Semenyo",
+        "Erling Haaland",
+        "Igor Thiago",
+        "Ollie Watkins"
+      ],
+      "answer": 1,
+      "difficulty": "easy",
+      "topic": "Goals & records",
+      "club": null,
+      "verified": true,
+      "explanation": "Brentford's Igor Thiago was second with 22.",
+      "source": "https://en.wikipedia.org/wiki/2025%E2%80%9326_Premier_League"
+    },
+    {
+      "id": "whu-0269",
+      "question": "Which club went down on the final day of 2025-26 with 39 points, despite a 3-0 win over Leeds?",
+      "options": [
+        "Leeds United",
+        "Burnley",
+        "Tottenham Hotspur",
+        "West Ham United"
+      ],
+      "answer": 3,
+      "difficulty": "easy",
+      "topic": "West Ham moments",
+      "club": "west-ham",
+      "verified": true,
+      "explanation": "Tottenham survived on 41 points.",
+      "source": "https://en.wikipedia.org/wiki/2025%E2%80%9326_Premier_League"
+    },
+    {
+      "id": "clu-0165",
+      "question": "Which club were the first relegated in 2025-26, on 20 April 2026?",
+      "options": [
+        "West Ham United",
+        "Sunderland",
+        "Wolverhampton Wanderers",
+        "Burnley"
+      ],
+      "answer": 2,
+      "difficulty": "easy",
+      "topic": "Clubs & grounds",
+      "club": null,
+      "verified": true,
+      "explanation": "Wolves finished with 20 points.",
+      "source": "https://en.wikipedia.org/wiki/2025%E2%80%9326_Premier_League"
+    },
+    {
+      "id": "clu-0166",
+      "question": "Which two promoted clubs stayed up in 2025-26?",
+      "options": [
+        "Burnley and Leeds United",
+        "Sunderland and Burnley",
+        "Sunderland and Leeds United",
+        "Leeds United and Ipswich Town"
+      ],
+      "answer": 2,
+      "difficulty": "medium",
+      "topic": "Clubs & grounds",
+      "club": null,
+      "verified": true,
+      "explanation": "Burnley went straight back down.",
+      "source": "https://en.wikipedia.org/wiki/2025%E2%80%9326_Premier_League"
+    },
+    {
+      "id": "clu-0167",
+      "question": "Which club played their first season at the Hill Dickinson Stadium in 2025-26?",
+      "options": [
+        "Tottenham Hotspur",
+        "Everton",
+        "Liverpool",
+        "Brentford"
+      ],
+      "answer": 1,
+      "difficulty": "medium",
+      "topic": "Clubs & grounds",
+      "club": null,
+      "verified": true,
+      "explanation": "Everton moved from Goodison Park.",
+      "source": "https://en.wikipedia.org/wiki/2025%E2%80%9326_Premier_League"
+    },
+    {
+      "id": "man-0226",
+      "question": "Who replaced Ruben Amorim as Manchester United manager in January 2026?",
+      "options": [
+        "Michael Carrick",
+        "Ruud van Nistelrooy",
+        "Gareth Southgate",
+        "Ole Gunnar Solskjær"
+      ],
+      "answer": 0,
+      "difficulty": "easy",
+      "topic": "Managers",
+      "club": null,
+      "verified": true,
+      "explanation": "Amorim was sacked on 5 January 2026.",
+      "source": "https://en.wikipedia.org/wiki/2025%E2%80%9326_Premier_League"
+    },
+    {
+      "id": "man-0227",
+      "question": "Who did Tottenham appoint in June 2025 after sacking Ange Postecoglou?",
+      "options": [
+        "Thomas Frank",
+        "Igor Tudor",
+        "Mauricio Pochettino",
+        "Roberto De Zerbi"
+      ],
+      "answer": 0,
+      "difficulty": "medium",
+      "topic": "Managers",
+      "club": null,
+      "verified": true,
+      "explanation": "Frank was sacked in February 2026.",
+      "source": "https://en.wikipedia.org/wiki/2025%E2%80%9326_Premier_League"
+    },
+    {
+      "id": "man-0228",
+      "question": "Which manager was sacked by Nottingham Forest in October 2025 after only about six weeks in charge?",
+      "options": [
+        "Vítor Pereira",
+        "Nuno Espírito Santo",
+        "Sean Dyche",
+        "Ange Postecoglou"
+      ],
+      "answer": 3,
+      "difficulty": "medium",
+      "topic": "Managers",
+      "club": null,
+      "verified": true,
+      "explanation": "He was appointed on 9 September and sacked on 18 October.",
+      "source": "https://en.wikipedia.org/wiki/2025%E2%80%9326_Premier_League"
+    },
+    {
+      "id": "man-0229",
+      "question": "Who was Tottenham's manager at the end of 2025-26, appointed in March 2026?",
+      "options": [
+        "Thomas Frank",
+        "Igor Tudor",
+        "Ange Postecoglou",
+        "Roberto De Zerbi"
+      ],
+      "answer": 3,
+      "difficulty": "hard",
+      "topic": "Managers",
+      "club": null,
+      "verified": true,
+      "explanation": "He was Spurs' third permanent manager of the season.",
+      "source": "https://en.wikipedia.org/wiki/2025%E2%80%9326_Premier_League"
+    },
+    {
+      "id": "rec-0182",
+      "question": "Which Arsenal goalkeeper had the most clean sheets in 2025-26, with 19?",
+      "options": [
+        "David Raya",
+        "Aaron Ramsdale",
+        "Bernd Leno",
+        "Kepa Arrizabalaga"
+      ],
+      "answer": 0,
+      "difficulty": "medium",
+      "topic": "Record books",
+      "club": null,
+      "verified": true,
+      "explanation": "Arsenal conceded only 27 league goals.",
+      "source": "https://en.wikipedia.org/wiki/2025%E2%80%9326_Premier_League"
+    },
+    {
+      "id": "cup-0103",
+      "question": "Which Premier League club beat Rayo Vallecano in the 2026 Conference League final?",
+      "options": [
+        "Crystal Palace",
+        "Nottingham Forest",
+        "Chelsea",
+        "Aston Villa"
+      ],
+      "answer": 0,
+      "difficulty": "medium",
+      "topic": "Cups & Europe",
+      "club": null,
+      "verified": true,
+      "explanation": "The final was on 27 May 2026.",
+      "source": "https://en.wikipedia.org/wiki/2025%E2%80%9326_Premier_League"
+    },
+    {
+      "id": "mom-0106",
+      "question": "Manchester City won 5-4 away at which club in December 2025, the highest-scoring game of 2025-26?",
+      "options": [
+        "Fulham",
+        "Tottenham Hotspur",
+        "Brentford",
+        "Bournemouth"
+      ],
+      "answer": 0,
+      "difficulty": "medium",
+      "topic": "Big moments",
+      "club": null,
+      "verified": true,
+      "explanation": "Nine goals at Craven Cottage on 2 December.",
+      "source": "https://en.wikipedia.org/wiki/2025%E2%80%9326_Premier_League"
+    },
+    {
+      "id": "rec-0183",
+      "question": "Which club had an 18-game unbeaten run in 2025-26, the longest of the season?",
+      "options": [
+        "Arsenal",
+        "Bournemouth",
+        "Brentford",
+        "Aston Villa"
+      ],
+      "answer": 1,
+      "difficulty": "hard",
+      "topic": "Record books",
+      "club": null,
+      "verified": true,
+      "explanation": "Bournemouth finished 6th.",
+      "source": "https://en.wikipedia.org/wiki/2025%E2%80%9326_Premier_League"
+    },
+    {
+      "id": "tit-0144",
+      "question": "Who won the Premier League in 2010-11?",
+      "options": [
+        "Arsenal",
+        "Manchester United",
+        "Manchester City",
+        "Chelsea"
+      ],
+      "answer": 1,
+      "difficulty": "easy",
+      "topic": "Title races",
+      "club": null,
+      "verified": true,
+      "explanation": "It was United's 19th English league title.",
+      "source": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League"
+    },
+    {
+      "id": "whu-0270",
+      "question": "Which club finished bottom of the Premier League in 2010-11?",
+      "options": [
+        "Wolverhampton Wanderers",
+        "West Ham United",
+        "Blackpool",
+        "Birmingham City"
+      ],
+      "answer": 1,
+      "difficulty": "easy",
+      "topic": "West Ham moments",
+      "club": "west-ham",
+      "verified": true,
+      "explanation": "West Ham went down after a 3-2 defeat at Wigan.",
+      "source": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League"
+    },
+    {
+      "id": "clu-0168",
+      "question": "Which two clubs went down with West Ham in 2011?",
+      "options": [
+        "Blackburn and Blackpool",
+        "Birmingham City and Wigan",
+        "Birmingham City and Blackpool",
+        "Wolves and Blackpool"
+      ],
+      "answer": 2,
+      "difficulty": "medium",
+      "topic": "Clubs & grounds",
+      "club": null,
+      "verified": true,
+      "explanation": "Both finished on 39 points; Wolves survived on 40.",
+      "source": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League"
+    },
+    {
+      "id": "goa-0187",
+      "question": "Who scored five for Manchester United in a 7-1 win over Blackburn in November 2010?",
+      "options": [
+        "Javier Hernández",
+        "Dimitar Berbatov",
+        "Nani",
+        "Wayne Rooney"
+      ],
+      "answer": 1,
+      "difficulty": "medium",
+      "topic": "Goals & records",
+      "club": null,
+      "verified": true,
+      "explanation": "Berbatov also scored five against Birmingham in January 2011.",
+      "source": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League"
+    },
+    {
+      "id": "whu-0271",
+      "question": "Who replaced Gianfranco Zola as West Ham manager in June 2010?",
+      "options": [
+        "Avram Grant",
+        "Kevin Keen",
+        "Alan Curbishley",
+        "Sam Allardyce"
+      ],
+      "answer": 0,
+      "difficulty": "medium",
+      "topic": "West Ham bosses",
+      "club": "west-ham",
+      "verified": true,
+      "explanation": "Grant left on the day West Ham were relegated in May 2011.",
+      "source": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League"
+    },
+    {
+      "id": "mom-0107",
+      "question": "Which club came from 4-0 down to draw 4-4 with Arsenal in February 2011?",
+      "options": [
+        "Everton",
+        "Newcastle United",
+        "Blackpool",
+        "Tottenham Hotspur"
+      ],
+      "answer": 1,
+      "difficulty": "hard",
+      "topic": "Big moments",
+      "club": null,
+      "verified": true,
+      "explanation": "It was one of three 8-goal games that season.",
+      "source": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League"
+    },
+    {
+      "id": "mom-0108",
+      "question": "Chelsea won 6-0 away at which club in August 2010, the biggest away win of 2010-11?",
+      "options": [
+        "Stoke City",
+        "West Bromwich Albion",
+        "Wigan Athletic",
+        "Blackpool"
+      ],
+      "answer": 2,
+      "difficulty": "hard",
+      "topic": "Big moments",
+      "club": null,
+      "verified": true,
+      "explanation": "Chelsea had also beaten West Brom 6-0 on the opening day.",
+      "source": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League"
+    },
+    {
       "id": "brighton-0001",
       "question": "What is Brighton's nickname?",
       "options": [
