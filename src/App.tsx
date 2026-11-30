@@ -120,7 +120,7 @@ export function App() {
       {screen !== "game" && <p className="tap-note" style={{ visibility: audioReady ? "hidden" : "visible" }}>Tap anywhere to turn on sound</p>}
       {screen === "menu" && <MainMenu
         resume={saved ? { label: matchLabel(saved), onResume: () => { setSetup(saved.setup); setResume(saved); setGameKey((k) => k + 1); setPaused(true); setScreen("game"); } } : undefined}
-        onPlay={() => setScreen("play")} onAchievements={() => setScreen("achievements")} onSettings={() => setOpen(true)} />}
+        onPlay={() => setScreen("play")} onAchievements={() => setScreen("achievements")} onScores={() => { setTab("scores"); setScreen("achievements"); }} onSettings={() => setOpen(true)} />}
       {screen === "play" && <PlayMenu onPick={(m) => { setMode(m); setScreen("setup"); }} onSeason={() => setScreen("season")} onRules={() => setScreen("rules")} onBack={() => setScreen("menu")} />}
       {screen === "setup" && <SetupScreen mode={mode} onBack={() => setScreen("play")} onStart={start} />}
       {screen === "season" && <SeasonScreen onBack={() => setScreen("play")} onStart={start} />}
