@@ -670,3 +670,70 @@ Q3 += [
 ("records",3,"Which Sunderland defender got the most red cards in 2013-14, three?","Wes Brown",["John O'Shea","Lee Cattermole","Phil Bardsley"],"Pablo Zabaleta got the most yellows, 11.",S1314),
 ("clubs",3,"Which three clubs were promoted to the Premier League for 2013-14?","Cardiff, Hull and Crystal Palace",["Cardiff, Watford and Crystal Palace","Hull, Leicester and Crystal Palace","Cardiff, Hull and Burnley"],"Only Cardiff went straight back down.",S1314),
 ]
+
+# ---------- Club nicknames and grounds (general version) ----------
+# Reverse of facts already checked for the club rounds (tools/clubs/*.py, source pages read 2026-11-04):
+# the club round asks "What is X's nickname?", these ask "Which club is nicknamed ...?" so every player can get them.
+# (club name, nickname or None, ground or None, ground question wording, difficulty nickname, difficulty ground, page)
+CLUB_FACTS = [
+("Arsenal","The Gunners","Emirates Stadium","plays at the {g}",1,1,"Arsenal_F.C."),
+("Aston Villa","The Villans","Villa Park","has played at {g} since 1897",1,1,"Aston_Villa_F.C."),
+("Bournemouth","The Cherries","Dean Court","has played at {g} since 1910",1,2,"AFC_Bournemouth"),
+("Brentford","The Bees","Griffin Park","played at {g} from 1904 until 2020",1,2,"Brentford_F.C."),
+("Brighton & Hove Albion","The Seagulls","Goldstone Ground","left the {g} when it was sold in 1997",1,2,"Brighton_%26_Hove_Albion_F.C."),
+("Crystal Palace","The Eagles","Selhurst Park","plays at {g}",1,1,"Crystal_Palace_F.C."),
+("Everton","The Toffees","Goodison Park","played at {g} from 1892 until 2025",1,1,"Everton_F.C."),
+("Fulham","The Cottagers","Craven Cottage","has played at {g} since 1896",1,1,"Fulham_F.C."),
+("Leeds United",None,"Elland Road","plays at {g}",1,1,"Leeds_United_F.C."),
+("Manchester City","The Citizens","Maine Road","played at {g} from 1923 to 2003",2,1,"Manchester_City_F.C."),
+("Manchester United","The Red Devils",None,"",1,1,"Manchester_United_F.C."),
+("Newcastle United","The Magpies","St James' Park","plays at {g}",1,1,"Newcastle_United_F.C."),
+("Nottingham Forest","The Tricky Trees","City Ground","has played at the {g} since 1898",2,1,"Nottingham_Forest_F.C."),
+("Sunderland","The Black Cats","Roker Park","played at {g} before moving to the Stadium of Light in 1997",1,2,"Sunderland_A.F.C."),
+("Burnley","The Clarets",None,"",1,1,"Burnley_F.C."),
+("Hull City","The Tigers","Boothferry Park","played at {g} until 2002",1,2,"Hull_City_A.F.C."),
+("Ipswich Town","The Tractor Boys","Portman Road","plays at {g}",1,1,"Ipswich_Town_F.C."),
+("Coventry City","The Sky Blues","Highfield Road","played at {g} from 1899 to 2005",1,2,"Coventry_City_F.C."),
+("Norwich City","The Canaries","Carrow Road","plays at {g}",1,1,"Norwich_City_F.C."),
+("Portsmouth","Pompey","Fratton Park","plays at {g}",1,1,"Portsmouth_F.C."),
+("Queens Park Rangers","The Hoops","Loftus Road","plays at {g}",1,1,"Queens_Park_Rangers_F.C."),
+("Sheffield United","The Blades",None,"",1,1,"Sheffield_United_F.C."),
+("Southampton","The Saints","St Mary's Stadium","has played at {g} since 2001",1,1,"Southampton_F.C."),
+("Stoke City","The Potters",None,"",1,1,"Stoke_City_F.C."),
+("Swansea City","The Swans","Vetch Field","played at the {g} from 1912 until 2005",1,2,"Swansea_City_A.F.C."),
+("Watford","The Hornets","Vicarage Road","plays at {g}",1,1,"Watford_F.C."),
+("West Bromwich Albion","The Baggies","The Hawthorns","plays at {g}",1,1,"West_Bromwich_Albion_F.C."),
+("Middlesbrough",None,"Riverside Stadium","has played at the {g} since 1995",None,1,"Middlesbrough_F.C."),
+("Millwall","The Lions","The Den","plays at {g}",1,1,"Millwall_F.C."),
+("Derby County","The Rams","Pride Park","plays at {g}",1,1,"Derby_County_F.C."),
+("Charlton Athletic","The Addicks","The Valley","plays at {g}",2,1,"Charlton_Athletic_F.C."),
+("Cardiff City","The Bluebirds",None,"",2,1,"Cardiff_City_F.C."),
+("Bristol City","The Robins","Ashton Gate","plays at {g}",2,2,"Bristol_City_F.C."),
+("Blackburn Rovers",None,"Ewood Park","plays at {g}",None,1,"Blackburn_Rovers_F.C."),
+("Bolton Wanderers","The Trotters",None,"",2,1,"Bolton_Wanderers_F.C."),
+("Preston North End",None,"Deepdale","plays at {g}",None,2,"Preston_North_End_F.C."),
+("Birmingham City",None,"St Andrew's","plays at {g}",None,1,"Birmingham_City_F.C."),
+]
+def _plural(t):
+    return t.replace("has played", "have played", 1) if t.startswith("has") else ("play" + t[5:] if t.startswith("plays") else t)
+def _club_questions():
+    import random
+    rng = random.Random(2611)
+    names = [c[0] for c in CLUB_FACTS]
+    # already asked in the first two batches
+    skip = {"The Toffees", "The Black Cats", "The Cherries", "The Potters", "The Baggies", "The Hornets",
+            "Craven Cottage", "St James' Park", "Villa Park", "City Ground"}
+    out = []
+    for club, nick, ground, gtext, dn, dg, page in CLUB_FACTS:
+        others = [n for n in names if n != club]
+        if nick and nick not in skip:
+            q = f"Which club is nicknamed {nick}?"
+            expl = f"{club} {_plural(gtext.format(g=ground))}." if ground else f"{nick} is {club}'s nickname."
+            out.append(("clubs", dn, q, club, rng.sample(others, 3), expl, W + page))
+        if ground and ground not in skip:
+            wording = gtext.format(g=ground)
+            q = f"Which club {wording}?"
+            expl = f"{club} are nicknamed {nick}." if nick else f"{ground} is {club}'s home."
+            out.append(("clubs", dg, q, club, rng.sample(others, 3), expl, W + page))
+    return out
+Q3 += _club_questions()

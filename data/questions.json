@@ -30535,6 +30535,907 @@
       "source": "https://en.wikipedia.org/wiki/2013%E2%80%9314_Premier_League"
     },
     {
+      "id": "clu-0104",
+      "question": "Which club is nicknamed The Gunners?",
+      "options": [
+        "Aston Villa",
+        "Portsmouth",
+        "Arsenal",
+        "Middlesbrough"
+      ],
+      "answer": 2,
+      "difficulty": "easy",
+      "topic": "Clubs & grounds",
+      "club": null,
+      "verified": true,
+      "explanation": "Arsenal play at the Emirates Stadium.",
+      "source": "https://en.wikipedia.org/wiki/Arsenal_F.C."
+    },
+    {
+      "id": "clu-0105",
+      "question": "Which club plays at the Emirates Stadium?",
+      "options": [
+        "Arsenal",
+        "Swansea City",
+        "Aston Villa",
+        "Preston North End"
+      ],
+      "answer": 0,
+      "difficulty": "easy",
+      "topic": "Clubs & grounds",
+      "club": null,
+      "verified": true,
+      "explanation": "Arsenal are nicknamed The Gunners.",
+      "source": "https://en.wikipedia.org/wiki/Arsenal_F.C."
+    },
+    {
+      "id": "clu-0106",
+      "question": "Which club is nicknamed The Villans?",
+      "options": [
+        "Queens Park Rangers",
+        "Blackburn Rovers",
+        "Fulham",
+        "Aston Villa"
+      ],
+      "answer": 3,
+      "difficulty": "easy",
+      "topic": "Clubs & grounds",
+      "club": null,
+      "verified": true,
+      "explanation": "Aston Villa have played at Villa Park since 1897.",
+      "source": "https://en.wikipedia.org/wiki/Aston_Villa_F.C."
+    },
+    {
+      "id": "clu-0107",
+      "question": "Which club has played at Dean Court since 1910?",
+      "options": [
+        "Bournemouth",
+        "Newcastle United",
+        "Middlesbrough",
+        "Cardiff City"
+      ],
+      "answer": 0,
+      "difficulty": "medium",
+      "topic": "Clubs & grounds",
+      "club": null,
+      "verified": true,
+      "explanation": "Bournemouth are nicknamed The Cherries.",
+      "source": "https://en.wikipedia.org/wiki/AFC_Bournemouth"
+    },
+    {
+      "id": "clu-0108",
+      "question": "Which club is nicknamed The Bees?",
+      "options": [
+        "Brentford",
+        "Southampton",
+        "Everton",
+        "Middlesbrough"
+      ],
+      "answer": 0,
+      "difficulty": "easy",
+      "topic": "Clubs & grounds",
+      "club": null,
+      "verified": true,
+      "explanation": "Brentford played at Griffin Park from 1904 until 2020.",
+      "source": "https://en.wikipedia.org/wiki/Brentford_F.C."
+    },
+    {
+      "id": "clu-0109",
+      "question": "Which club played at Griffin Park from 1904 until 2020?",
+      "options": [
+        "Cardiff City",
+        "Fulham",
+        "Ipswich Town",
+        "Brentford"
+      ],
+      "answer": 3,
+      "difficulty": "medium",
+      "topic": "Clubs & grounds",
+      "club": null,
+      "verified": true,
+      "explanation": "Brentford are nicknamed The Bees.",
+      "source": "https://en.wikipedia.org/wiki/Brentford_F.C."
+    },
+    {
+      "id": "clu-0110",
+      "question": "Which club is nicknamed The Seagulls?",
+      "options": [
+        "Aston Villa",
+        "Millwall",
+        "Birmingham City",
+        "Brighton & Hove Albion"
+      ],
+      "answer": 3,
+      "difficulty": "easy",
+      "topic": "Clubs & grounds",
+      "club": null,
+      "verified": true,
+      "explanation": "Brighton & Hove Albion left the Goldstone Ground when it was sold in 1997.",
+      "source": "https://en.wikipedia.org/wiki/Brighton_%26_Hove_Albion_F.C."
+    },
+    {
+      "id": "clu-0111",
+      "question": "Which club left the Goldstone Ground when it was sold in 1997?",
+      "options": [
+        "Brighton & Hove Albion",
+        "Ipswich Town",
+        "Bristol City",
+        "Norwich City"
+      ],
+      "answer": 0,
+      "difficulty": "medium",
+      "topic": "Clubs & grounds",
+      "club": null,
+      "verified": true,
+      "explanation": "Brighton & Hove Albion are nicknamed The Seagulls.",
+      "source": "https://en.wikipedia.org/wiki/Brighton_%26_Hove_Albion_F.C."
+    },
+    {
+      "id": "clu-0112",
+      "question": "Which club is nicknamed The Eagles?",
+      "options": [
+        "Preston North End",
+        "Sheffield United",
+        "Aston Villa",
+        "Crystal Palace"
+      ],
+      "answer": 3,
+      "difficulty": "easy",
+      "topic": "Clubs & grounds",
+      "club": null,
+      "verified": true,
+      "explanation": "Crystal Palace play at Selhurst Park.",
+      "source": "https://en.wikipedia.org/wiki/Crystal_Palace_F.C."
+    },
+    {
+      "id": "clu-0113",
+      "question": "Which club plays at Selhurst Park?",
+      "options": [
+        "Crystal Palace",
+        "Brighton & Hove Albion",
+        "Sheffield United",
+        "Fulham"
+      ],
+      "answer": 0,
+      "difficulty": "easy",
+      "topic": "Clubs & grounds",
+      "club": null,
+      "verified": true,
+      "explanation": "Crystal Palace are nicknamed The Eagles.",
+      "source": "https://en.wikipedia.org/wiki/Crystal_Palace_F.C."
+    },
+    {
+      "id": "clu-0114",
+      "question": "Which club played at Goodison Park from 1892 until 2025?",
+      "options": [
+        "Charlton Athletic",
+        "Brentford",
+        "Fulham",
+        "Everton"
+      ],
+      "answer": 3,
+      "difficulty": "easy",
+      "topic": "Clubs & grounds",
+      "club": null,
+      "verified": true,
+      "explanation": "Everton are nicknamed The Toffees.",
+      "source": "https://en.wikipedia.org/wiki/Everton_F.C."
+    },
+    {
+      "id": "clu-0115",
+      "question": "Which club is nicknamed The Cottagers?",
+      "options": [
+        "Brighton & Hove Albion",
+        "Everton",
+        "Fulham",
+        "Watford"
+      ],
+      "answer": 2,
+      "difficulty": "easy",
+      "topic": "Clubs & grounds",
+      "club": null,
+      "verified": true,
+      "explanation": "Fulham have played at Craven Cottage since 1896.",
+      "source": "https://en.wikipedia.org/wiki/Fulham_F.C."
+    },
+    {
+      "id": "clu-0116",
+      "question": "Which club plays at Elland Road?",
+      "options": [
+        "Leeds United",
+        "Charlton Athletic",
+        "Aston Villa",
+        "Swansea City"
+      ],
+      "answer": 0,
+      "difficulty": "easy",
+      "topic": "Clubs & grounds",
+      "club": null,
+      "verified": true,
+      "explanation": "Elland Road is Leeds United's home.",
+      "source": "https://en.wikipedia.org/wiki/Leeds_United_F.C."
+    },
+    {
+      "id": "clu-0117",
+      "question": "Which club is nicknamed The Citizens?",
+      "options": [
+        "Blackburn Rovers",
+        "Manchester City",
+        "Hull City",
+        "Sunderland"
+      ],
+      "answer": 1,
+      "difficulty": "medium",
+      "topic": "Clubs & grounds",
+      "club": null,
+      "verified": true,
+      "explanation": "Manchester City played at Maine Road from 1923 to 2003.",
+      "source": "https://en.wikipedia.org/wiki/Manchester_City_F.C."
+    },
+    {
+      "id": "clu-0118",
+      "question": "Which club played at Maine Road from 1923 to 2003?",
+      "options": [
+        "Manchester City",
+        "Queens Park Rangers",
+        "Bournemouth",
+        "West Bromwich Albion"
+      ],
+      "answer": 0,
+      "difficulty": "easy",
+      "topic": "Clubs & grounds",
+      "club": null,
+      "verified": true,
+      "explanation": "Manchester City are nicknamed The Citizens.",
+      "source": "https://en.wikipedia.org/wiki/Manchester_City_F.C."
+    },
+    {
+      "id": "clu-0119",
+      "question": "Which club is nicknamed The Red Devils?",
+      "options": [
+        "Everton",
+        "Cardiff City",
+        "Leeds United",
+        "Manchester United"
+      ],
+      "answer": 3,
+      "difficulty": "easy",
+      "topic": "Clubs & grounds",
+      "club": null,
+      "verified": true,
+      "explanation": "The Red Devils is Manchester United's nickname.",
+      "source": "https://en.wikipedia.org/wiki/Manchester_United_F.C."
+    },
+    {
+      "id": "clu-0120",
+      "question": "Which club is nicknamed The Magpies?",
+      "options": [
+        "Preston North End",
+        "Watford",
+        "Nottingham Forest",
+        "Newcastle United"
+      ],
+      "answer": 3,
+      "difficulty": "easy",
+      "topic": "Clubs & grounds",
+      "club": null,
+      "verified": true,
+      "explanation": "Newcastle United play at St James' Park.",
+      "source": "https://en.wikipedia.org/wiki/Newcastle_United_F.C."
+    },
+    {
+      "id": "clu-0121",
+      "question": "Which club is nicknamed The Tricky Trees?",
+      "options": [
+        "Hull City",
+        "Watford",
+        "Nottingham Forest",
+        "Crystal Palace"
+      ],
+      "answer": 2,
+      "difficulty": "medium",
+      "topic": "Clubs & grounds",
+      "club": null,
+      "verified": true,
+      "explanation": "Nottingham Forest have played at the City Ground since 1898.",
+      "source": "https://en.wikipedia.org/wiki/Nottingham_Forest_F.C."
+    },
+    {
+      "id": "clu-0122",
+      "question": "Which club played at Roker Park before moving to the Stadium of Light in 1997?",
+      "options": [
+        "Hull City",
+        "Crystal Palace",
+        "Sunderland",
+        "Queens Park Rangers"
+      ],
+      "answer": 2,
+      "difficulty": "medium",
+      "topic": "Clubs & grounds",
+      "club": null,
+      "verified": true,
+      "explanation": "Sunderland are nicknamed The Black Cats.",
+      "source": "https://en.wikipedia.org/wiki/Sunderland_A.F.C."
+    },
+    {
+      "id": "clu-0123",
+      "question": "Which club is nicknamed The Clarets?",
+      "options": [
+        "Crystal Palace",
+        "Burnley",
+        "Watford",
+        "Coventry City"
+      ],
+      "answer": 1,
+      "difficulty": "easy",
+      "topic": "Clubs & grounds",
+      "club": null,
+      "verified": true,
+      "explanation": "The Clarets is Burnley's nickname.",
+      "source": "https://en.wikipedia.org/wiki/Burnley_F.C."
+    },
+    {
+      "id": "clu-0124",
+      "question": "Which club is nicknamed The Tigers?",
+      "options": [
+        "Hull City",
+        "Swansea City",
+        "Fulham",
+        "Sheffield United"
+      ],
+      "answer": 0,
+      "difficulty": "easy",
+      "topic": "Clubs & grounds",
+      "club": null,
+      "verified": true,
+      "explanation": "Hull City played at Boothferry Park until 2002.",
+      "source": "https://en.wikipedia.org/wiki/Hull_City_A.F.C."
+    },
+    {
+      "id": "clu-0125",
+      "question": "Which club played at Boothferry Park until 2002?",
+      "options": [
+        "Hull City",
+        "West Bromwich Albion",
+        "Arsenal",
+        "Cardiff City"
+      ],
+      "answer": 0,
+      "difficulty": "medium",
+      "topic": "Clubs & grounds",
+      "club": null,
+      "verified": true,
+      "explanation": "Hull City are nicknamed The Tigers.",
+      "source": "https://en.wikipedia.org/wiki/Hull_City_A.F.C."
+    },
+    {
+      "id": "clu-0126",
+      "question": "Which club is nicknamed The Tractor Boys?",
+      "options": [
+        "Derby County",
+        "Ipswich Town",
+        "Norwich City",
+        "Portsmouth"
+      ],
+      "answer": 1,
+      "difficulty": "easy",
+      "topic": "Clubs & grounds",
+      "club": null,
+      "verified": true,
+      "explanation": "Ipswich Town play at Portman Road.",
+      "source": "https://en.wikipedia.org/wiki/Ipswich_Town_F.C."
+    },
+    {
+      "id": "clu-0127",
+      "question": "Which club plays at Portman Road?",
+      "options": [
+        "Burnley",
+        "Middlesbrough",
+        "Ipswich Town",
+        "Manchester United"
+      ],
+      "answer": 2,
+      "difficulty": "easy",
+      "topic": "Clubs & grounds",
+      "club": null,
+      "verified": true,
+      "explanation": "Ipswich Town are nicknamed The Tractor Boys.",
+      "source": "https://en.wikipedia.org/wiki/Ipswich_Town_F.C."
+    },
+    {
+      "id": "clu-0128",
+      "question": "Which club is nicknamed The Sky Blues?",
+      "options": [
+        "Coventry City",
+        "Manchester United",
+        "Nottingham Forest",
+        "Fulham"
+      ],
+      "answer": 0,
+      "difficulty": "easy",
+      "topic": "Clubs & grounds",
+      "club": null,
+      "verified": true,
+      "explanation": "Coventry City played at Highfield Road from 1899 to 2005.",
+      "source": "https://en.wikipedia.org/wiki/Coventry_City_F.C."
+    },
+    {
+      "id": "clu-0129",
+      "question": "Which club played at Highfield Road from 1899 to 2005?",
+      "options": [
+        "Middlesbrough",
+        "Coventry City",
+        "Nottingham Forest",
+        "Fulham"
+      ],
+      "answer": 1,
+      "difficulty": "medium",
+      "topic": "Clubs & grounds",
+      "club": null,
+      "verified": true,
+      "explanation": "Coventry City are nicknamed The Sky Blues.",
+      "source": "https://en.wikipedia.org/wiki/Coventry_City_F.C."
+    },
+    {
+      "id": "clu-0130",
+      "question": "Which club is nicknamed The Canaries?",
+      "options": [
+        "Norwich City",
+        "Middlesbrough",
+        "Stoke City",
+        "Fulham"
+      ],
+      "answer": 0,
+      "difficulty": "easy",
+      "topic": "Clubs & grounds",
+      "club": null,
+      "verified": true,
+      "explanation": "Norwich City play at Carrow Road.",
+      "source": "https://en.wikipedia.org/wiki/Norwich_City_F.C."
+    },
+    {
+      "id": "clu-0131",
+      "question": "Which club plays at Carrow Road?",
+      "options": [
+        "Everton",
+        "Stoke City",
+        "Norwich City",
+        "Burnley"
+      ],
+      "answer": 2,
+      "difficulty": "easy",
+      "topic": "Clubs & grounds",
+      "club": null,
+      "verified": true,
+      "explanation": "Norwich City are nicknamed The Canaries.",
+      "source": "https://en.wikipedia.org/wiki/Norwich_City_F.C."
+    },
+    {
+      "id": "clu-0132",
+      "question": "Which club is nicknamed Pompey?",
+      "options": [
+        "Everton",
+        "Fulham",
+        "Portsmouth",
+        "Queens Park Rangers"
+      ],
+      "answer": 2,
+      "difficulty": "easy",
+      "topic": "Clubs & grounds",
+      "club": null,
+      "verified": true,
+      "explanation": "Portsmouth play at Fratton Park.",
+      "source": "https://en.wikipedia.org/wiki/Portsmouth_F.C."
+    },
+    {
+      "id": "clu-0133",
+      "question": "Which club plays at Fratton Park?",
+      "options": [
+        "Watford",
+        "Portsmouth",
+        "Cardiff City",
+        "Brentford"
+      ],
+      "answer": 1,
+      "difficulty": "easy",
+      "topic": "Clubs & grounds",
+      "club": null,
+      "verified": true,
+      "explanation": "Portsmouth are nicknamed Pompey.",
+      "source": "https://en.wikipedia.org/wiki/Portsmouth_F.C."
+    },
+    {
+      "id": "clu-0134",
+      "question": "Which club is nicknamed The Hoops?",
+      "options": [
+        "Aston Villa",
+        "Coventry City",
+        "Queens Park Rangers",
+        "Nottingham Forest"
+      ],
+      "answer": 2,
+      "difficulty": "easy",
+      "topic": "Clubs & grounds",
+      "club": null,
+      "verified": true,
+      "explanation": "Queens Park Rangers play at Loftus Road.",
+      "source": "https://en.wikipedia.org/wiki/Queens_Park_Rangers_F.C."
+    },
+    {
+      "id": "clu-0135",
+      "question": "Which club plays at Loftus Road?",
+      "options": [
+        "Birmingham City",
+        "Swansea City",
+        "Queens Park Rangers",
+        "Arsenal"
+      ],
+      "answer": 2,
+      "difficulty": "easy",
+      "topic": "Clubs & grounds",
+      "club": null,
+      "verified": true,
+      "explanation": "Queens Park Rangers are nicknamed The Hoops.",
+      "source": "https://en.wikipedia.org/wiki/Queens_Park_Rangers_F.C."
+    },
+    {
+      "id": "clu-0136",
+      "question": "Which club is nicknamed The Blades?",
+      "options": [
+        "Sheffield United",
+        "Leeds United",
+        "Manchester City",
+        "Swansea City"
+      ],
+      "answer": 0,
+      "difficulty": "easy",
+      "topic": "Clubs & grounds",
+      "club": null,
+      "verified": true,
+      "explanation": "The Blades is Sheffield United's nickname.",
+      "source": "https://en.wikipedia.org/wiki/Sheffield_United_F.C."
+    },
+    {
+      "id": "clu-0137",
+      "question": "Which club is nicknamed The Saints?",
+      "options": [
+        "Everton",
+        "Aston Villa",
+        "Southampton",
+        "Brentford"
+      ],
+      "answer": 2,
+      "difficulty": "easy",
+      "topic": "Clubs & grounds",
+      "club": null,
+      "verified": true,
+      "explanation": "Southampton have played at St Mary's Stadium since 2001.",
+      "source": "https://en.wikipedia.org/wiki/Southampton_F.C."
+    },
+    {
+      "id": "clu-0138",
+      "question": "Which club has played at St Mary's Stadium since 2001?",
+      "options": [
+        "Watford",
+        "Southampton",
+        "Middlesbrough",
+        "Bolton Wanderers"
+      ],
+      "answer": 1,
+      "difficulty": "easy",
+      "topic": "Clubs & grounds",
+      "club": null,
+      "verified": true,
+      "explanation": "Southampton are nicknamed The Saints.",
+      "source": "https://en.wikipedia.org/wiki/Southampton_F.C."
+    },
+    {
+      "id": "clu-0139",
+      "question": "Which club is nicknamed The Swans?",
+      "options": [
+        "Portsmouth",
+        "Swansea City",
+        "Birmingham City",
+        "West Bromwich Albion"
+      ],
+      "answer": 1,
+      "difficulty": "easy",
+      "topic": "Clubs & grounds",
+      "club": null,
+      "verified": true,
+      "explanation": "Swansea City played at the Vetch Field from 1912 until 2005.",
+      "source": "https://en.wikipedia.org/wiki/Swansea_City_A.F.C."
+    },
+    {
+      "id": "clu-0140",
+      "question": "Which club played at the Vetch Field from 1912 until 2005?",
+      "options": [
+        "Burnley",
+        "Derby County",
+        "Hull City",
+        "Swansea City"
+      ],
+      "answer": 3,
+      "difficulty": "medium",
+      "topic": "Clubs & grounds",
+      "club": null,
+      "verified": true,
+      "explanation": "Swansea City are nicknamed The Swans.",
+      "source": "https://en.wikipedia.org/wiki/Swansea_City_A.F.C."
+    },
+    {
+      "id": "clu-0141",
+      "question": "Which club plays at Vicarage Road?",
+      "options": [
+        "Hull City",
+        "Watford",
+        "Arsenal",
+        "Bournemouth"
+      ],
+      "answer": 1,
+      "difficulty": "easy",
+      "topic": "Clubs & grounds",
+      "club": null,
+      "verified": true,
+      "explanation": "Watford are nicknamed The Hornets.",
+      "source": "https://en.wikipedia.org/wiki/Watford_F.C."
+    },
+    {
+      "id": "clu-0142",
+      "question": "Which club plays at The Hawthorns?",
+      "options": [
+        "Stoke City",
+        "Fulham",
+        "West Bromwich Albion",
+        "Coventry City"
+      ],
+      "answer": 2,
+      "difficulty": "easy",
+      "topic": "Clubs & grounds",
+      "club": null,
+      "verified": true,
+      "explanation": "West Bromwich Albion are nicknamed The Baggies.",
+      "source": "https://en.wikipedia.org/wiki/West_Bromwich_Albion_F.C."
+    },
+    {
+      "id": "clu-0143",
+      "question": "Which club has played at the Riverside Stadium since 1995?",
+      "options": [
+        "Watford",
+        "Arsenal",
+        "Middlesbrough",
+        "Sheffield United"
+      ],
+      "answer": 2,
+      "difficulty": "easy",
+      "topic": "Clubs & grounds",
+      "club": null,
+      "verified": true,
+      "explanation": "Riverside Stadium is Middlesbrough's home.",
+      "source": "https://en.wikipedia.org/wiki/Middlesbrough_F.C."
+    },
+    {
+      "id": "clu-0144",
+      "question": "Which club is nicknamed The Lions?",
+      "options": [
+        "Aston Villa",
+        "Middlesbrough",
+        "Millwall",
+        "West Bromwich Albion"
+      ],
+      "answer": 2,
+      "difficulty": "easy",
+      "topic": "Clubs & grounds",
+      "club": null,
+      "verified": true,
+      "explanation": "Millwall play at The Den.",
+      "source": "https://en.wikipedia.org/wiki/Millwall_F.C."
+    },
+    {
+      "id": "clu-0145",
+      "question": "Which club plays at The Den?",
+      "options": [
+        "Nottingham Forest",
+        "Sheffield United",
+        "Millwall",
+        "Ipswich Town"
+      ],
+      "answer": 2,
+      "difficulty": "easy",
+      "topic": "Clubs & grounds",
+      "club": null,
+      "verified": true,
+      "explanation": "Millwall are nicknamed The Lions.",
+      "source": "https://en.wikipedia.org/wiki/Millwall_F.C."
+    },
+    {
+      "id": "clu-0146",
+      "question": "Which club is nicknamed The Rams?",
+      "options": [
+        "Derby County",
+        "Charlton Athletic",
+        "Stoke City",
+        "Southampton"
+      ],
+      "answer": 0,
+      "difficulty": "easy",
+      "topic": "Clubs & grounds",
+      "club": null,
+      "verified": true,
+      "explanation": "Derby County play at Pride Park.",
+      "source": "https://en.wikipedia.org/wiki/Derby_County_F.C."
+    },
+    {
+      "id": "clu-0147",
+      "question": "Which club plays at Pride Park?",
+      "options": [
+        "Derby County",
+        "West Bromwich Albion",
+        "Portsmouth",
+        "Bristol City"
+      ],
+      "answer": 0,
+      "difficulty": "easy",
+      "topic": "Clubs & grounds",
+      "club": null,
+      "verified": true,
+      "explanation": "Derby County are nicknamed The Rams.",
+      "source": "https://en.wikipedia.org/wiki/Derby_County_F.C."
+    },
+    {
+      "id": "clu-0148",
+      "question": "Which club is nicknamed The Addicks?",
+      "options": [
+        "Leeds United",
+        "Norwich City",
+        "Sunderland",
+        "Charlton Athletic"
+      ],
+      "answer": 3,
+      "difficulty": "medium",
+      "topic": "Clubs & grounds",
+      "club": null,
+      "verified": true,
+      "explanation": "Charlton Athletic play at The Valley.",
+      "source": "https://en.wikipedia.org/wiki/Charlton_Athletic_F.C."
+    },
+    {
+      "id": "clu-0149",
+      "question": "Which club plays at The Valley?",
+      "options": [
+        "Manchester United",
+        "Southampton",
+        "Everton",
+        "Charlton Athletic"
+      ],
+      "answer": 3,
+      "difficulty": "easy",
+      "topic": "Clubs & grounds",
+      "club": null,
+      "verified": true,
+      "explanation": "Charlton Athletic are nicknamed The Addicks.",
+      "source": "https://en.wikipedia.org/wiki/Charlton_Athletic_F.C."
+    },
+    {
+      "id": "clu-0150",
+      "question": "Which club is nicknamed The Bluebirds?",
+      "options": [
+        "Cardiff City",
+        "Swansea City",
+        "Crystal Palace",
+        "Southampton"
+      ],
+      "answer": 0,
+      "difficulty": "medium",
+      "topic": "Clubs & grounds",
+      "club": null,
+      "verified": true,
+      "explanation": "The Bluebirds is Cardiff City's nickname.",
+      "source": "https://en.wikipedia.org/wiki/Cardiff_City_F.C."
+    },
+    {
+      "id": "clu-0151",
+      "question": "Which club is nicknamed The Robins?",
+      "options": [
+        "Manchester United",
+        "Bristol City",
+        "Watford",
+        "Hull City"
+      ],
+      "answer": 1,
+      "difficulty": "medium",
+      "topic": "Clubs & grounds",
+      "club": null,
+      "verified": true,
+      "explanation": "Bristol City play at Ashton Gate.",
+      "source": "https://en.wikipedia.org/wiki/Bristol_City_F.C."
+    },
+    {
+      "id": "clu-0152",
+      "question": "Which club plays at Ashton Gate?",
+      "options": [
+        "Bristol City",
+        "Middlesbrough",
+        "Stoke City",
+        "Sheffield United"
+      ],
+      "answer": 0,
+      "difficulty": "medium",
+      "topic": "Clubs & grounds",
+      "club": null,
+      "verified": true,
+      "explanation": "Bristol City are nicknamed The Robins.",
+      "source": "https://en.wikipedia.org/wiki/Bristol_City_F.C."
+    },
+    {
+      "id": "clu-0153",
+      "question": "Which club plays at Ewood Park?",
+      "options": [
+        "Leeds United",
+        "Blackburn Rovers",
+        "Swansea City",
+        "Ipswich Town"
+      ],
+      "answer": 1,
+      "difficulty": "easy",
+      "topic": "Clubs & grounds",
+      "club": null,
+      "verified": true,
+      "explanation": "Ewood Park is Blackburn Rovers's home.",
+      "source": "https://en.wikipedia.org/wiki/Blackburn_Rovers_F.C."
+    },
+    {
+      "id": "clu-0154",
+      "question": "Which club is nicknamed The Trotters?",
+      "options": [
+        "Portsmouth",
+        "Bournemouth",
+        "Bolton Wanderers",
+        "Swansea City"
+      ],
+      "answer": 2,
+      "difficulty": "medium",
+      "topic": "Clubs & grounds",
+      "club": null,
+      "verified": true,
+      "explanation": "The Trotters is Bolton Wanderers's nickname.",
+      "source": "https://en.wikipedia.org/wiki/Bolton_Wanderers_F.C."
+    },
+    {
+      "id": "clu-0155",
+      "question": "Which club plays at Deepdale?",
+      "options": [
+        "Preston North End",
+        "Fulham",
+        "Cardiff City",
+        "Queens Park Rangers"
+      ],
+      "answer": 0,
+      "difficulty": "medium",
+      "topic": "Clubs & grounds",
+      "club": null,
+      "verified": true,
+      "explanation": "Deepdale is Preston North End's home.",
+      "source": "https://en.wikipedia.org/wiki/Preston_North_End_F.C."
+    },
+    {
+      "id": "clu-0156",
+      "question": "Which club plays at St Andrew's?",
+      "options": [
+        "Bristol City",
+        "Manchester City",
+        "Birmingham City",
+        "Millwall"
+      ],
+      "answer": 2,
+      "difficulty": "easy",
+      "topic": "Clubs & grounds",
+      "club": null,
+      "verified": true,
+      "explanation": "St Andrew's is Birmingham City's home.",
+      "source": "https://en.wikipedia.org/wiki/Birmingham_City_F.C."
+    },
+    {
       "id": "brighton-0001",
       "question": "What is Brighton's nickname?",
       "options": [
