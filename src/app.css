@@ -178,6 +178,26 @@ body { margin: 0; background: var(--chrome-bg); color: var(--chrome-fg); transit
 .seg.tabs { margin-top: 2px; }
 .seg.tabs button { font-size: 14px; white-space: nowrap; padding-inline: 4px; }
 @media (prefers-reduced-motion: reduce) { .menu-btn { transition: none; } }
+/* Main menu: high score and your rating, as a yellow sticky note on the whiteboard. */
+.menu-scores { font: inherit; color: #18304a; cursor: pointer; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 8px 12px; background: #fff7a8; border: 0; border-radius: 4px 10px 6px 12px;
+  box-shadow: 0 6px 10px rgba(0,0,0,.12); transform: rotate(-1deg); justify-self: center; width: min(100%, 340px); }
+.menu-scores > span { display: grid; justify-items: center; line-height: 1.15; min-width: 0; }
+.menu-scores > span + span { border-left: 2px dashed rgba(24,48,74,.25); }
+.menu-scores b { font-family: "Permanent Marker", "Kalam", cursive; font-weight: 400; font-size: 26px; color: #c4302b; }
+.menu-scores > span + span b { color: #1f5fbf; }
+.menu-scores small { font-size: 12.5px; opacity: .85; text-align: center; text-wrap: balance; }
+/* Short screens: the note drops its small print and the logo shrinks, so the menu still fits without scrolling. */
+@media (max-height: 760px) {
+  .menu-scores { padding: 4px 10px; }
+  .menu-scores > span { display: flex; align-items: baseline; justify-content: center; gap: 6px; }
+  .menu-scores > span small:last-child { display: none; }
+  .menu-scores b { font-size: 22px; }
+  .app.app-menu:has(.menu-scores) .main-menu { gap: clamp(10px, 2.5dvh, 48px); }
+  .app.app-menu:has(.menu-scores) .menu-title { gap: 4px; }
+  .app.app-menu:has(.menu-scores) .menu-logo { width: clamp(64px, 13dvh, 104px); height: clamp(64px, 13dvh, 104px); border-radius: 18px; }
+}
+.menu-scores:focus-visible { outline: 3px solid #1f5fbf; outline-offset: 3px; }
+.menu-scores:active { transform: rotate(-1deg) translateY(2px); }
 .setup h3, .sheet h3 { margin: 8px 0 0; font-size: 16px; font-weight: 700; color: #c4302b; font-family: "Kalam", system-ui, sans-serif; text-transform: none; letter-spacing: 0; }
 .setup-head { display: flex; align-items: center; gap: 12px; }
 .seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; border: 2px solid #18304a; border-radius: 10px; overflow: hidden; }

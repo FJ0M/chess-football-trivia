@@ -61,8 +61,23 @@ function Doodles() {
 
 export const GAME_NAME = "They Think It's Checkmate\u2026";
 
-export function MainMenu({ onPlay, onAchievements, onSettings, resume }: {
-  onPlay: () => void; onAchievements: () => void; onSettings: () => void;
+/** High score and your rating on the main menu; tapping it opens the High scores tab. Hidden until you've played a bot. */
+function MenuScores({ onOpen }: { onOpen: () => void }) {
+  const [best] = useState(() => loadScores().best);
+  const [chess] = useState(loadChessRating);
+  const [trivia] = useState(loadTriviaRating);
+  if (!best && !chess.games && !trivia.answers) return null;
+  const rating = combinedRating(chess.rating, trivia.rating);
+  return (
+    <button type="button" className="menu-scores" onClick={onOpen} aria-label={`High score ${best ? best.match : "none yet"}, your rating ${rating}. Open high scores`}>
+      <span><small>High score</small><b>{best ? best.match : "\u2013"}</b><small>{best ? `Beat ${BOT[best.botId] ?? best.botId}` : "Beat a bot"}</small></span>
+      <span><small>Your rating</small><b>{rating}</b><small>Chess {chess.rating} · Trivia {trivia.rating}</small></span>
+    </button>
+  );
+}
+
+export function MainMenu({ onPlay, onAchievements, onScores, onSettings, resume }: {
+  onPlay: () => void; onAchievements: () => void; onScores: () => void; onSettings: () => void;
   /** A match saved before the page reloaded. */
   resume?: { label: string; onResume: () => void };
 }) {
@@ -74,6 +89,7 @@ export function MainMenu({ onPlay, onAchievements, onSettings, resume }: {
         <h1>{GAME_NAME}</h1>
         <p>Chess, football trivia, and power-ups</p>
       </div>
+      <MenuScores onOpen={onScores} />
       <div className="menu-btns">
         {resume && <MenuButton icon="resume" title="Resume match" sub={resume.label} primary onClick={resume.onResume} />}
         <MenuButton icon="play" title="Play" sub="vs bots or a mate" primary={!resume} onClick={onPlay} />
