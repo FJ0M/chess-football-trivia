@@ -603,11 +603,33 @@ button.htp-power:focus-visible, .htp-close:focus-visible { outline: 3px solid #1
 .board-wrap > .board-cover.late { animation: cover-late 1.4s steps(1, end) both; }
 @keyframes cover-late { from { opacity: 0; visibility: hidden; } to { opacity: 1; visibility: visible; } }
 .app-game .screen .controls { gap: 8px; }
-.app-game .screen .commentary { min-height: 0; }
+/* Nothing under the board changes size during play, so the board never jumps (playtest 2026-12-04).
+   The commentary is always exactly two lines (a longer line is cut short; its full text is in the title).
+   .panel-slot holds the panel in the same grid cell as an invisible "to move" box, so it is never shorter
+   than that, in each Look's own fonts, even while the cards are over the board. The "to move" text is at
+   most two lines (one on short screens, where the explainer is hidden), and a tip lies over the stage. */
+.app-game .screen .commentary { box-sizing: content-box; height: calc(2 * 1.3em); min-height: 0; overflow: hidden; }
+.app-game .screen .commentary span { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.screen .controls .stage { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: inherit; }
+.screen .controls .panel-slot { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; }
+.screen .controls .panel-slot > * { grid-area: 1 / 1; }
+/* The player bars keep their height too: the name line and the bench are one line each (cut off at the end if
+   they don't fit), so a Yellow card or a long bench never makes a bar taller. */
+.app-game .screen .player .who-text > span:first-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.app-game .screen .player .bench { flex-wrap: nowrap; overflow: hidden; height: 15px; }
+.app-game .screen .controls .panel-slot { position: relative; }
+/* A bot's question summary fills exactly the reserved box, whatever its length. */
+.app-game .screen .controls .panel-slot > .bot-trivia { position: absolute; inset: 0; box-sizing: border-box; overflow: hidden; align-content: flex-start; }
+.screen .controls .slot-ghost { visibility: hidden; pointer-events: none; animation: none; }
+.app-game .screen .quiz.idle .meta { flex-wrap: nowrap; }
+.app-game .screen .quiz.idle .meta span { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.app-game .screen .quiz.idle .q.small { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.screen .controls .stage > .tip-bar { position: absolute; z-index: 8; left: 0; right: 0; bottom: 0; max-height: 100%; min-height: 0; box-sizing: border-box; overflow-y: auto; animation: pop .2s ease-out; }
+.app-game .screen .hint { height: calc(2 * 1.3em); line-height: 1.3; min-height: 0; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; text-wrap: balance; }
 
 /* The Form meter opens the power-ups. */
 .screen .power-toggle { flex-wrap: wrap; row-gap: 6px; font: inherit; font-size: 14px; color: inherit; background: transparent; cursor: pointer; width: 100%; text-align: left; min-height: 44px; box-sizing: border-box; }
-.screen .power-toggle .open-tag { display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px 4px 8px; border-radius: 999px; border: 2px solid currentColor; font-weight: 700; white-space: nowrap; }
+.screen .power-toggle .open-tag { line-height: 18px; display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px 4px 8px; border-radius: 999px; border: 2px solid currentColor; font-weight: 700; white-space: nowrap; }
 .screen .power-toggle .open-tag .bolt { width: 16px; height: 16px; fill: #e0a800; stroke: currentColor; stroke-width: 1.5; }
 .screen .power-toggle .open-tag em { font-style: normal; min-width: 18px; height: 18px; padding: 0 4px; box-sizing: border-box; display: grid; place-items: center; border-radius: 9px; background: #2e9d4f; color: #fff; font-size: 11px; font-family: system-ui, sans-serif; }
 .screen .power-toggle.ready .open-tag { animation: pop .3s ease-out; }
@@ -671,6 +693,9 @@ button.htp-power:focus-visible, .htp-close:focus-visible { outline: 3px solid #1
 /* Short screens: the "Questions come on captures..." reminder goes, so the board keeps its size. */
 @media (max-height: 760px) and (orientation: portrait), (orientation: landscape) and (max-height: 500px) {
   .app-game .screen .quiz.idle .q.explainer { display: none; }
+  .app-game .screen .slot-ghost .ghost-2 { display: none; }
+  .app-game .screen .bot-trivia .bq { -webkit-line-clamp: 1; }
+  .app-game .screen .hint { height: 1.3em; -webkit-line-clamp: 1; }
 }
 
 /* League season */

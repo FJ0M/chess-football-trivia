@@ -29,6 +29,7 @@ export function PlayerBar({ game, color, active, ticking, bubble, bench, lead, e
   game: GameState; color: Color; active: Color; ticking: Color | null; bubble: { color: Color; text: string } | null; bench: BenchRole[]; lead: number; ebk: boolean; style: GameStyle;
 }): ReactNode {
   const p = game.players[color];
+  // Yellow card and Golden Boot come first: the bar is one line during a match, so anything that doesn't fit is cut off at the end.
   const status = [
     p.wrongStreak >= 2 ? "Yellow card" : "",
     p.goldenBoot ? "Golden Boot: next right answer x2" : "",
@@ -39,7 +40,7 @@ export function PlayerBar({ game, color, active, ticking, bubble, bench, lead, e
       <div className="who">
         <span className="badge">{p.name[0]?.toUpperCase()}</span>
         <span className="who-text">
-          <span>{p.name}{ebk && <EbkBadge className="ebk-mini" />} <span className="tag">{sideName(color, style)} · {clubShort(p.club)}{p.kind === "bot" ? " · Bot" : ""}{status.length ? ` · ${status.join(", ")}` : ""}</span></span>
+          <span>{p.name}{ebk && <EbkBadge className="ebk-mini" />} <span className="tag">{status.length ? `${status.join(", ")} · ` : ""}{sideName(color, style)} · {clubShort(p.club)}{p.kind === "bot" ? " · Bot" : ""}</span></span>
           {/* The bench: the opponent's pieces this player has taken (they're the other colour). */}
           <span className="bench" aria-label={bench.length ? `Taken: ${bench.map((r) => ROLE_NAME[r]).join(", ")}` : "Nothing taken yet"}>
             {bench.map((r, i) => <span key={i} className={`bp ${color === "white" ? "b" : "w"}`}>{GLYPH[r]}{"︎"}</span>)}

@@ -214,7 +214,7 @@ export function GameScreen({ style, play, setup, view, motion = true, commentary
   const tip = tipMe ? tipFor(board0, phase, tipMe, new Set([...tipSeen, ...tipDone])) : null;
   // Once shown it counts as seen, so it never comes back in a later game.
   useEffect(() => { if (tip) markTip(tip); }, [tip]);
-  const commentaryLine = line && <p className="commentary" aria-live="polite"><Mic /><span key={line.id}>{line.text}</span></p>;
+  const commentaryLine = line && <p className="commentary" aria-live="polite" title={line.text}><Mic /><span key={line.id}>{line.text}</span></p>;
 
   return (
     <div className={`screen style-${style.id}${flipMode ? " flip-mode" : ""}${flipAll ? " flip-all" : ""}`}>
@@ -298,14 +298,23 @@ export function GameScreen({ style, play, setup, view, motion = true, commentary
         <PlayerBar game={game} color={bottom} active={active} ticking={clockOwner(game, phase)} bubble={g.bubble} bench={mat.bench[bottom]} lead={mat.score[bottom] - mat.score[top]} ebk={g.ebk[bottom]} style={style} />
 
         <div className="controls">
-          {tip && (
-            <div className="tip-bar" role="status">
-              <span>{TIP_TEXT[tip]}</span>
-              <button type="button" onClick={() => setTipDone((d) => [...d, tip])}>Got it</button>
+          {/* The board never jumps: everything here that comes and goes during play has a fixed space
+              (playtest 2026-12-04). The commentary is always two lines, the panel slot is always at least
+              as tall as the "to move" box (an invisible copy of it holds the space, so each Look sizes it
+              in its own fonts), even while the cards cover the board, and a tip lies over them. */}
+          <div className="stage">
+            {!flipMode && commentaryLine}
+            <div className="panel-slot">
+              <div className="quiz idle slot-ghost" aria-hidden="true"><div className="meta"><span>Open play</span></div><p className="q small">&nbsp;<span className="ghost-2"><br />&nbsp;</span></p></div>
+              {botTrivia ? <BotTrivia phase={phase} game={game} /> : phase.kind !== "whoami" && !panelOnBoard && <Panel g={g} phase={phase} game={game} humanToAct={humanToAct} onExit={onExit} exitLabel={exitLabel} />}
             </div>
-          )}
-          {!flipMode && commentaryLine}
-          {botTrivia ? <BotTrivia phase={phase} game={game} /> : phase.kind !== "whoami" && !panelOnBoard && <Panel g={g} phase={phase} game={game} humanToAct={humanToAct} onExit={onExit} exitLabel={exitLabel} />}
+            {tip && (
+              <div className="tip-bar" role="status">
+                <span>{TIP_TEXT[tip]}</span>
+                <button type="button" onClick={() => setTipDone((d) => [...d, tip])}>Got it</button>
+              </div>
+            )}
+          </div>
           {game.options.trivia && phase.kind !== "over" && phase.kind !== "shootout" && phase.kind !== "whoami" && (
             <PowerBar game={board0} phase={phase} color={local ? active : humans[0] ?? turn} enabled={humanToAct && phase.kind === "move"} onPick={g.choosePower} play={play} />
           )}
