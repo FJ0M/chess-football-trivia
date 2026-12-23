@@ -60,5 +60,7 @@ function assetList(): Plugin {
 export default defineConfig({
   base: "/chess-football-trivia/",
   plugins: [react(), splitQuestions(), assetList()],
+  // The Christmas shootout (xmas/) is a page of its own next to the game.
+  build: { rollupOptions: { input: { index: fileURLToPath(new URL("./index.html", import.meta.url)), xmas: fileURLToPath(new URL("./xmas/index.html", import.meta.url)) } } },
   test: { environment: "jsdom" },
 } as never);
