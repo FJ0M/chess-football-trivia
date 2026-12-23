@@ -150,8 +150,10 @@ export function Panel({ g, phase, game, humanToAct, onExit, exitLabel }: { g: G;
 
   // Waiting for a move.
   const mover = game.players[turnOf(game)];
+  // Nothing to say beyond whose move it is: short phones show the commentary here instead (app.css).
+  const routine = game.step === "normal" && phase.kind === "move";
   return (
-    <div className="quiz idle">
+    <div className={`quiz idle${routine ? " routine" : ""}`}>
       <div className="meta">
         <span>{game.step === "free-kick" ? "Free Kick" : game.step === "extra-time" ? "Extra Time" : phase.kind === "target" ? POWER_UP_BY_ID[phase.power].name : "Open play"}</span>
         <span>{mover.name} to move</span>
@@ -196,7 +198,7 @@ function WhoAmIPanel({ g, phase, game, humanToAct, timerStyle }: {
       )}
       {humanToAct && (
         <button type="button" className="cta" onClick={g.nextClue}>
-          {phase.clues < 5 ? `Next clue (${next}s): drops to a ${ROLE_NAME[WHO_AM_I_PIECES[phase.clues]]}` : `Last clue: ${next}s to guess`}
+          {phase.clues < 5 ? `Next clue (${next}s): ${WHO_AM_I_PIECES[phase.clues] === piece ? "still" : "drops to"} a ${ROLE_NAME[WHO_AM_I_PIECES[phase.clues]]}` : `Last clue: ${next}s to guess`}
         </button>
       )}
       <small className="fine">One guess. Capitals and accents don't matter, the surname is enough, and a small typo is fine. Right: that piece or any lower one. Wrong or out of time: a knight, and your opponent gets +2 Form.</small>

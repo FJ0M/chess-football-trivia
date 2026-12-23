@@ -507,7 +507,7 @@ function Install({ name }: { name?: string }) {
           {ios ? (
             <ol>
               <li>Tap <b>Kick off</b> below.</li>
-              <li>When the game opens, tap Safari's <b>Share</b> button <span className="xm-ico">⬆︎</span>.</li>
+              <li>When the game opens, tap <b>Share</b> <span className="xm-ico">⬆︎</span>. If you can't see it, it's under <span className="xm-ico">•••</span>.</li>
               <li>Choose <b>Add to Home Screen</b>.</li>
             </ol>
           ) : canPrompt && !installed ? (

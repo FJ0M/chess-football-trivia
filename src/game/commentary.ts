@@ -115,7 +115,7 @@ export function comment(i: CommentInput): Comment {
         : pick([`${who} got away with one there. That could have been costly.`, `Lucky, lucky ${who}. Nobody punished that mistake.`, `${who} is breathing a sigh of relief. That was a let-off.`], rand) };
     }
     case "kickoff":
-      return { bucket, text: pick([`We're under way! ${n.white} kick off against ${n.black}.`, `And they're off! ${n.white} v ${n.black}.`], rand) };
+      return { bucket, text: pick([`We're under way! It's ${n.white} against ${n.black}.`, `And they're off! ${n.white} v ${n.black}.`], rand) };
     case "checkmate":
       return { bucket, text: pick([`CHECKMATE! ${n[e.winner]} wins it! Scenes!`, `It's all over! ${n[e.winner]} finishes it with checkmate.`], rand) };
     case "shootout":
