@@ -1,8 +1,9 @@
 // Ryan's Christmas present: a penalty shootout that unlocks the game.
-// Five goals (each one a right answer) win the shootout; a miss goes to VAR and gets a retake.
+// Each penalty: answer the question, then flick the ball at goal. A right answer beats the keeper,
+// a wrong one is saved, goes to VAR and gets a retake. Five goals win the shootout.
 // Then a contract to sign, a knight that dribbles the game open, and how to put it on the home screen.
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent, type RefObject } from "react";
 import { playSfx } from "../audio/sfx";
 import { startCrowd } from "../audio/crowd";
 import { unlockAudio } from "../audio/engine";
@@ -10,13 +11,18 @@ import { WEST_HAM, type Question } from "./questions";
 import { SEALED } from "./sealed";
 import { openSealed, readHash, type Personal } from "./secret";
 import { Confetti, Knight, Snow } from "./Bits";
+import { SPOT, aimFrom, diveTo, keeperTarget, type Aim, type Dive, type Point, type Sample } from "./flick";
 
 /** Christmas Day, midnight UK time (GMT in December). */
 export const UNLOCK = Date.UTC(2026, 11, 25, 0, 0, 0);
 const GOALS_TO_WIN = 5;
 
-type Phase = "loading" | "locked" | "intro" | "talk" | "kick" | "shot" | "var" | "won" | "contract" | "knight" | "install";
-type Corner = "tl" | "tr" | "bl" | "br";
+type Phase = "loading" | "locked" | "intro" | "talk" | "kick" | "aim" | "shot" | "var" | "won" | "contract" | "knight" | "install";
+
+interface Shot extends Aim {
+  dive: Dive;
+  goal: boolean;
+}
 
 interface Kick {
   q: string;
@@ -70,9 +76,6 @@ const MISS_TALK: [string, string][] = [
   ["Florence Knightingale", "Oh dear. That finishing needs some care."],
 ];
 
-const CORNERS: Corner[] = ["tl", "tr", "bl", "br"];
-const opposite = (c: Corner): Corner => ({ tl: "br", tr: "bl", bl: "tr", br: "tl" } as const)[c];
-
 const realNow = () => Date.now();
 
 export function Gift({ now = realNow }: { now?: () => number }) {
@@ -83,9 +86,13 @@ export function Gift({ now = realNow }: { now?: () => number }) {
   const [kickNo, setKickNo] = useState(0);
   const [goals, setGoals] = useState(0);
   const [history, setHistory] = useState<boolean[]>([]);
-  const [shot, setShot] = useState<{ ball: Corner; keeper: Corner; goal: boolean; picked: number } | null>(null);
+  const [shot, setShot] = useState<Shot | null>(null);
+  const [picked, setPicked] = useState(-1);
+  /** How far the ball has been pulled off the spot while lining up the flick, in pixels. */
+  const [pull, setPull] = useState<Point | null>(null);
+  const pitchRef = useRef<HTMLDivElement>(null);
   const [landed, setLanded] = useState(false);
-  /** The question card drops out of the way while the ball flies, so small screens see the shot too. */
+  /** The question card drops out of the way while you shoot, so small screens see the shot too. */
   const [revealed, setRevealed] = useState(true);
   const [talk, setTalk] = useState<[string, string] | null>(null);
   const [varDone, setVarDone] = useState(false);
@@ -104,13 +111,20 @@ export function Gift({ now = realNow }: { now?: () => number }) {
 
   function answer(i: number) {
     if (phase !== "kick" || !kick) return;
-    const goal = i === kick.right;
-    const ball = pick(CORNERS);
-    const keeper = goal ? opposite(ball) : ball;
-    setShot({ ball, keeper, goal, picked: i });
+    setPicked(i);
     setLanded(false);
     setRevealed(false);
     setTalk(null);
+    setPhase("aim");
+    playSfx("tap");
+  }
+
+  function shoot(aim: Aim) {
+    const box = pitchRef.current;
+    if (phase !== "aim" || !kick || !box) return;
+    const goal = picked === kick.right;
+    setShot({ ...aim, goal, dive: diveTo(keeperTarget(aim, goal), { w: box.clientWidth, h: box.clientHeight }) });
+    setPull(null);
     setPhase("shot");
     playSfx("whoosh");
     setTimeout(() => {
@@ -126,7 +140,7 @@ export function Gift({ now = realNow }: { now?: () => number }) {
       }
       setTimeout(() => setRevealed(true), 900);
       setTimeout(() => setTalk(pick(goal ? GOAL_TALK : MISS_TALK)), 1300);
-    }, 650);
+    }, aim.ms + 50);
   }
 
   function next() {
@@ -169,7 +183,7 @@ export function Gift({ now = realNow }: { now?: () => number }) {
   }
 
   const lit = phase === "won" || phase === "contract";
-  const inMatch = phase === "intro" || phase === "talk" || phase === "kick" || phase === "shot" || phase === "var" || phase === "won" || phase === "contract";
+  const inMatch = phase === "intro" || phase === "talk" || phase === "kick" || phase === "aim" || phase === "shot" || phase === "var" || phase === "won" || phase === "contract";
 
   return (
     <div className={`xmas ${lit ? "lit" : ""}`}>
@@ -178,8 +192,8 @@ export function Gift({ now = realNow }: { now?: () => number }) {
 
       {inMatch && (
         <>
-          <Stadium goals={goals} shot={shot} landed={landed} lit={lit} />
-          <Scoreboard history={history} goals={goals} kickNo={phase === "kick" || phase === "shot" || phase === "var" ? kickNo + 1 : 0} />
+          <Stadium goals={goals} shot={shot} landed={landed} lit={lit} pull={pull} pitchRef={pitchRef} />
+          <Scoreboard history={history} goals={goals} kickNo={phase === "kick" || phase === "aim" || phase === "shot" || phase === "var" ? kickNo + 1 : 0} />
         </>
       )}
 
@@ -203,13 +217,15 @@ export function Gift({ now = realNow }: { now?: () => number }) {
         </div>
       )}
 
-      {(phase === "kick" || phase === "shot") && kick && (
+      {phase === "aim" && <Flick pitchRef={pitchRef} onPull={setPull} onShoot={shoot} />}
+
+      {(phase === "kick" || phase === "aim" || phase === "shot") && kick && (
         <div className={`xm-sheet ${revealed ? "" : "away"}`}>
           <div className="xm-card xm-q">
             <p className="xm-qtext">{kick.q}</p>
             <div className="xm-opts">
               {kick.options.map((o, i) => {
-                const state = phase === "shot" && landed ? (i === kick.right && shot?.goal ? "right" : i === shot?.picked && !shot.goal ? "wrong" : "") : "";
+                const state = phase === "shot" && landed ? (i === kick.right && shot?.goal ? "right" : i === picked && !shot?.goal ? "wrong" : "") : "";
                 return (
                   <button key={i} className={`xm-opt ${state}`} disabled={phase !== "kick"} onClick={() => answer(i)}>{o}</button>
                 );
@@ -316,8 +332,89 @@ function Locked({ now, onOpen }: { now: () => number; onOpen: () => void }) {
   );
 }
 
-function Stadium({ goals, shot, landed, lit }: { goals: number; shot: { ball: Corner; keeper: Corner; goal: boolean } | null; landed: boolean; lit: boolean }) {
-  const ballClass = shot ? (shot.goal ? `at-${shot.ball}` : landed ? `parry-${shot.ball}` : `at-${shot.ball} short`) : "";
+/** Covers the screen while it's time to shoot, so the flick can start anywhere and nothing scrolls. */
+function Flick({ pitchRef, onPull, onShoot }: { pitchRef: RefObject<HTMLDivElement>; onPull: (p: Point | null) => void; onShoot: (a: Aim) => void }) {
+  const samples = useRef<Sample[]>([]);
+  const finger = useRef<number | null>(null);
+  const [weak, setWeak] = useState(false);
+  const layer = useRef<HTMLDivElement>(null);
+  useEffect(() => layer.current?.focus({ preventScroll: true }), []);
+
+  const add = (e: PointerEvent) => samples.current.push({ x: e.clientX, y: e.clientY, t: e.timeStamp });
+
+  function down(e: PointerEvent<HTMLDivElement>) {
+    if (finger.current !== null) return;
+    finger.current = e.pointerId;
+    e.currentTarget.setPointerCapture(e.pointerId);
+    samples.current = [];
+    add(e);
+  }
+  function move(e: PointerEvent) {
+    if (e.pointerId !== finger.current) return;
+    add(e);
+    const from = samples.current[0];
+    // The ball gives a little with the finger, then flies when it's let go.
+    onPull({ x: (e.clientX - from.x) * 0.3, y: (e.clientY - from.y) * 0.3 });
+  }
+  function up(e: PointerEvent) {
+    if (e.pointerId !== finger.current) return;
+    finger.current = null;
+    add(e);
+    const box = pitchRef.current;
+    const aim = box && aimFrom(samples.current, { w: box.clientWidth, h: box.clientHeight });
+    if (aim) return onShoot(aim);
+    onPull(null);
+    setWeak(true);
+  }
+  function cancel(e: PointerEvent) {
+    if (e.pointerId !== finger.current) return;
+    finger.current = null;
+    onPull(null);
+  }
+  function key(e: KeyboardEvent) {
+    const x = ({ ArrowLeft: 23, ArrowUp: 50, ArrowRight: 77 } as Record<string, number>)[e.key];
+    if (x === undefined) return;
+    e.preventDefault();
+    onShoot({ x, y: 6 + Math.random() * 22, ms: 500 });
+  }
+
+  return (
+    <div
+      ref={layer} className="xm-flick" tabIndex={0} role="application" aria-label="Flick the ball at the goal, or press the left, up or right arrow key"
+      onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={cancel} onKeyDown={key}
+    >
+      <div className="xm-flick-hint">
+        <span className="xm-flick-arrow" aria-hidden="true">⬆︎</span>
+        <p className="xm-flick-title">{weak ? "Give it some welly!" : "Flick the ball to shoot"}</p>
+        <p className="xm-flick-sub">{weak ? "One quick swipe up towards the goal." : "Swipe where you want it. Harder goes higher."}</p>
+        <p className="xm-flick-keys">Or press ← ↑ →</p>
+      </div>
+    </div>
+  );
+}
+
+interface StadiumProps {
+  goals: number;
+  shot: Shot | null;
+  landed: boolean;
+  lit: boolean;
+  pull: Point | null;
+  pitchRef: RefObject<HTMLDivElement>;
+}
+
+function Stadium({ goals, shot, landed, lit, pull, pitchRef }: StadiumProps) {
+  let ball: CSSProperties = { left: `${SPOT.x}%`, top: `${SPOT.y}%` };
+  if (pull) ball = { ...ball, transform: `translate(calc(-50% + ${pull.x}px), calc(-50% + ${pull.y}px))`, transition: "none" };
+  if (shot) {
+    // A save is parried out past the nearer post.
+    const parried = landed && !shot.goal;
+    ball = parried
+      ? { left: shot.x < 50 ? "4%" : "96%", top: "52%", transitionDuration: "0.5s" }
+      : { left: `${shot.x}%`, top: `${shot.y}%`, transitionDuration: `${shot.ms}ms` };
+  }
+  const keeper: CSSProperties | undefined = shot
+    ? { transform: `translate(calc(-50% + ${shot.dive.dx}px), ${shot.dive.dy}px) rotate(${shot.dive.rot}deg)`, transitionDuration: `${shot.ms}ms` }
+    : undefined;
   return (
     <div className="xm-stadium">
       <div className="xm-lights">
@@ -327,30 +424,32 @@ function Stadium({ goals, shot, landed, lit }: { goals: number; shot: { ball: Co
       </div>
       <div className="xm-stand" />
       <div className="xm-pitch">
-        <div className={`xm-goal ${shot?.goal && landed ? "rippling" : ""}`}>
-          <div className="xm-net" />
-          <div className={`xm-keeper ${shot ? `dive-${shot.keeper}` : ""}`}>
-            <svg viewBox="0 0 60 80" aria-hidden="true">
-              <path d="M18 10 L30 -2 L44 12 Z" fill="#d62b2b" />
-              <circle cx="44" cy="12" r="3.2" fill="#fff" />
-              <rect x="16" y="9" width="28" height="5" rx="2.5" fill="#fff" />
-              <circle cx="30" cy="20" r="8" fill="#f1c7a0" />
-              <path d="M18 30 h24 l2 26 h-28 z" fill="#2fbf71" />
-              <path d="M18 31 L4 14 M42 31 L56 14" stroke="#2fbf71" strokeWidth="7" strokeLinecap="round" />
-              <circle cx="4" cy="12" r="5" fill="#ffd23f" />
-              <circle cx="56" cy="12" r="5" fill="#ffd23f" />
-              <path d="M22 56 v20 M38 56 v20" stroke="#1c1c1c" strokeWidth="7" strokeLinecap="round" />
+        <div className="xm-play" ref={pitchRef}>
+          <div className={`xm-goal ${shot?.goal && landed ? "rippling" : ""}`}>
+            <div className="xm-net" />
+            <div className="xm-keeper" style={keeper}>
+              <svg viewBox="0 0 60 80" aria-hidden="true">
+                <path d="M18 10 L30 -2 L44 12 Z" fill="#d62b2b" />
+                <circle cx="44" cy="12" r="3.2" fill="#fff" />
+                <rect x="16" y="9" width="28" height="5" rx="2.5" fill="#fff" />
+                <circle cx="30" cy="20" r="8" fill="#f1c7a0" />
+                <path d="M18 30 h24 l2 26 h-28 z" fill="#2fbf71" />
+                <path d="M18 31 L4 14 M42 31 L56 14" stroke="#2fbf71" strokeWidth="7" strokeLinecap="round" />
+                <circle cx="4" cy="12" r="5" fill="#ffd23f" />
+                <circle cx="56" cy="12" r="5" fill="#ffd23f" />
+                <path d="M22 56 v20 M38 56 v20" stroke="#1c1c1c" strokeWidth="7" strokeLinecap="round" />
+              </svg>
+            </div>
+          </div>
+          <div className="xm-box" />
+          <div className="xm-spot" />
+          <div className={`xm-ball ${shot ? "struck" : ""}`} style={ball}>
+            <svg viewBox="0 0 20 20" aria-hidden="true">
+              <circle cx="10" cy="10" r="9.3" fill="#fff" stroke="#222" strokeWidth="0.8" />
+              <path d="M10 6.2 l3.6 2.6 -1.4 4.2 h-4.4 l-1.4 -4.2z" fill="#222" />
+              <path d="M10 6.2 V1 M13.6 8.8 l4.8 -1.6 M12.2 13 l2.8 4.2 M7.8 13 l-2.8 4.2 M6.4 8.8 l-4.8 -1.6" stroke="#222" strokeWidth="0.8" />
             </svg>
           </div>
-        </div>
-        <div className="xm-box" />
-        <div className="xm-spot" />
-        <div className={`xm-ball ${ballClass}`}>
-          <svg viewBox="0 0 20 20" aria-hidden="true">
-            <circle cx="10" cy="10" r="9.3" fill="#fff" stroke="#222" strokeWidth="0.8" />
-            <path d="M10 6.2 l3.6 2.6 -1.4 4.2 h-4.4 l-1.4 -4.2z" fill="#222" />
-            <path d="M10 6.2 V1 M13.6 8.8 l4.8 -1.6 M12.2 13 l2.8 4.2 M7.8 13 l-2.8 4.2 M6.4 8.8 l-4.8 -1.6" stroke="#222" strokeWidth="0.8" />
-          </svg>
         </div>
       </div>
     </div>
@@ -408,7 +507,7 @@ function Install({ name }: { name?: string }) {
           {ios ? (
             <ol>
               <li>Tap <b>Kick off</b> below.</li>
-              <li>When the game opens, tap Safari's <b>Share</b> button <span className="xm-ico">⬆︎</span>.</li>
+              <li>When the game opens, tap <b>Share</b> <span className="xm-ico">⬆︎</span>. If you can't see it, it's under <span className="xm-ico">•••</span>.</li>
               <li>Choose <b>Add to Home Screen</b>.</li>
             </ol>
           ) : canPrompt && !installed ? (

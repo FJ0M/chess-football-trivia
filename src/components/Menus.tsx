@@ -114,7 +114,7 @@ export function PlayMenu({ onPick, onSeason, onRules, onBack }: { onPick: (mode:
       <ScreenHead id="play-title" title="Play" onBack={onBack} />
       {newHere && (
         <div className="new-here" role="note">
-          <button type="button" className="go" onClick={rules}>New here? How to play (1 min)</button>
+          <button type="button" className="kickoff" onClick={rules}>New here? How to play (1 min)</button>
           <button type="button" className="new-here-x" aria-label="No thanks" onClick={() => { markTip("how-to-play"); setNewHere(false); }}>×</button>
         </div>
       )}

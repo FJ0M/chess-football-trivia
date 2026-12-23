@@ -318,7 +318,7 @@ export function GameScreen({ style, play, setup, view, motion = true, commentary
           {game.options.trivia && phase.kind !== "over" && phase.kind !== "shootout" && phase.kind !== "whoami" && (
             <PowerBar game={board0} phase={phase} color={local ? active : humans[0] ?? turn} enabled={humanToAct && phase.kind === "move"} onPick={g.choosePower} play={play} />
           )}
-          {style.id === "broadcast" ? <div className="ticker"><b>LIVE</b> · {selNote ?? g.note}</div> : <p className="hint" aria-live="polite">{selNote ?? g.note}</p>}
+          {style.id === "broadcast" ? <div className="ticker"><b>LIVE</b> · {selNote ?? g.note}</div> : <p className="hint" aria-live="polite">{phase.kind === "over" ? "" : selNote ?? g.note}</p>}
           {phase.kind !== "over" && (
             <div className="game-actions">
               {confirm ? (

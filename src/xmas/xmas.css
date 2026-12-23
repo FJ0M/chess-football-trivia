@@ -49,8 +49,10 @@ button { font: inherit; cursor: pointer; }
   transition: filter 1s;
 }
 .xm-pitch { position: absolute; top: 36%; left: 0; right: 0; bottom: 0; background: repeating-linear-gradient(180deg, #13321d 0 18%, #163a22 18% 36%); transition: filter 1s; filter: brightness(0.8); }
-.lit .xm-pitch { filter: brightness(2.2) saturate(1.3); }
+.lit .xm-pitch { filter: none; background: repeating-linear-gradient(180deg, #1f8a3f 0 18%, #259a49 18% 36%); }
 .lit .xm-stand { filter: brightness(2.2); }
+/* The goal, keeper and ball: never so wide that the keeper outgrows his goal (tablets, laptops, sideways phones). */
+.xm-play { position: absolute; inset: 0; margin: 0 auto; max-width: 72vh; }
 .xm-goal { position: absolute; left: 12%; width: 76%; top: -6%; height: 44%; border: 5px solid #fff; border-bottom: 0; border-radius: 3px 3px 0 0; }
 .xm-net {
   position: absolute; inset: 0;
@@ -60,10 +62,6 @@ button { font: inherit; cursor: pointer; }
 @keyframes xm-ripple { 30% { transform: scale(1.04, 1.06); } 60% { transform: scale(0.98); } }
 .xm-keeper { position: absolute; bottom: 0; left: 50%; width: 22%; transform: translateX(-50%); transition: transform 0.45s cubic-bezier(0.3, 0.7, 0.4, 1); transform-origin: 50% 80%; }
 .xm-keeper svg { display: block; width: 100%; overflow: visible; }
-.xm-keeper.dive-tl { transform: translateX(-50%) translate(-150%, -18%) rotate(-62deg); }
-.xm-keeper.dive-tr { transform: translateX(-50%) translate(150%, -18%) rotate(62deg); }
-.xm-keeper.dive-bl { transform: translateX(-50%) translate(-140%, 12%) rotate(-85deg); }
-.xm-keeper.dive-br { transform: translateX(-50%) translate(140%, 12%) rotate(85deg); }
 .xm-box { position: absolute; left: 6%; right: 6%; top: 38%; height: 0; }
 .xm-box::before { content: ""; position: absolute; left: 0; right: 0; top: -38%; border: 2px solid rgba(255, 255, 255, 0.3); border-top: 0; height: 0; }
 .xm-pitch::after { content: ""; position: absolute; left: 0; right: 0; top: 38%; border-top: 2px solid rgba(255, 255, 255, 0.45); }
@@ -73,17 +71,20 @@ button { font: inherit; cursor: pointer; }
   transition: left 0.6s cubic-bezier(0.2, 0.7, 0.3, 1), top 0.6s cubic-bezier(0.2, 0.7, 0.3, 1), width 0.6s;
 }
 .xm-ball svg { display: block; width: 100%; }
-.xm-ball[class*="at-"], .xm-ball[class*="parry-"] { width: 6vmin; max-width: 30px; }
-.xm-ball[class*="at-"] svg { animation: xm-spin 0.6s linear; }
+.xm-ball.struck { width: 6vmin; max-width: 30px; }
+.xm-ball.struck svg { animation: xm-spin 0.6s linear; }
 @keyframes xm-spin { to { transform: rotate(720deg); } }
-.xm-ball.at-tl { left: 21%; top: 6%; }
-.xm-ball.at-tr { left: 79%; top: 6%; }
-.xm-ball.at-bl { left: 21%; top: 30%; }
-.xm-ball.at-br { left: 79%; top: 30%; }
-.xm-ball.short.at-tl, .xm-ball.short.at-bl { left: 26%; }
-.xm-ball.short.at-tr, .xm-ball.short.at-br { left: 74%; }
-.xm-ball.parry-tl, .xm-ball.parry-bl { left: 4%; top: 52%; transition-duration: 0.5s; }
-.xm-ball.parry-tr, .xm-ball.parry-br { left: 96%; top: 52%; transition-duration: 0.5s; }
+
+/* --- Flick to shoot --- */
+.xm-flick { position: absolute; inset: 0; z-index: 6; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; cursor: grab; outline: none; }
+.xm-flick:active { cursor: grabbing; }
+.xm-flick-hint { position: absolute; left: 0; right: 0; top: 60%; padding: 0 20px; text-align: center; pointer-events: none; }
+.xm-flick-arrow { display: block; font-size: 2.2rem; line-height: 1; color: var(--gold); animation: xm-flick-up 1.1s ease-out infinite; }
+@keyframes xm-flick-up { from { transform: translateY(22px); opacity: 0; } 40% { opacity: 1; } to { transform: translateY(-14px); opacity: 0; } }
+.xm-flick-title { font-family: "Permanent Marker", sans-serif; font-size: clamp(1.5rem, 7vw, 2.2rem); margin: 10px 0 0; }
+.xm-flick-sub { font-size: 1.1rem; margin: 4px 0 0; color: var(--gold); }
+.xm-flick-keys { display: none; margin: 8px 0 0; opacity: 0.75; }
+@media (hover: hover) and (pointer: fine) { .xm-flick-keys { display: block; } }
 
 /* --- Scoreboard --- */
 .xm-score {
@@ -108,6 +109,7 @@ button { font: inherit; cursor: pointer; }
 
 .xm-sheet { position: absolute; left: 0; right: 0; bottom: 0; z-index: 5; padding: 12px 12px calc(12px + env(safe-area-inset-bottom)); display: flex; justify-content: center; }
 .xm-sheet .xm-card { transition: transform 0.35s ease-in; }
+.xm-sheet.away { pointer-events: none; }
 .xm-sheet.away .xm-card { transform: translateY(115%); }
 .xm-card { width: 100%; max-width: 520px; background: var(--paper); color: var(--ink); border-radius: 18px; padding: 16px; box-shadow: 0 -6px 30px rgba(0, 0, 0, 0.45); animation: xm-up 0.35s ease-out both; }
 @keyframes xm-up { from { transform: translateY(40px); opacity: 0; } }
@@ -173,7 +175,7 @@ button { font: inherit; cursor: pointer; }
 .xm-c-done { text-align: center; font-weight: 700; margin: 10px 0 0; color: var(--claret); animation: xm-in 0.5s ease-out 1.2s both; }
 
 /* --- Knight --- */
-.xm-knight-scene { background: repeating-linear-gradient(90deg, #2e8b3e 0 12%, #34994a 12% 24%); justify-content: flex-start; padding-top: 18vh; overflow: hidden; }
+.xm-knight-scene { overflow: hidden; background: repeating-linear-gradient(90deg, #2e8b3e 0 12%, #34994a 12% 24%); justify-content: flex-start; padding-top: 18vh; overflow: hidden; }
 .xm-knight-caption { font-family: "Permanent Marker", sans-serif; font-size: clamp(1.4rem, 6vw, 2rem); text-shadow: 0 2px 0 #134a20; margin: 0; }
 .xm-knight-run { position: absolute; bottom: 22vh; left: 0; display: flex; align-items: flex-end; animation: xm-run 3s ease-in-out forwards; }
 @keyframes xm-run { from { transform: translateX(-45vw); } to { transform: translateX(32vw); } }
@@ -199,3 +201,22 @@ button { font: inherit; cursor: pointer; }
   .xm-snow { display: none; }
 }
 @media (min-height: 760px) { .xm-qtext { font-size: 1.3rem; } }
+
+/* Small phones: anything taller than the screen scrolls from its top instead of being cut off. */
+.xm-full { overflow-y: auto; justify-content: safe center; }
+.xm-contract { margin-top: auto; }
+.xm-contract-wrap { align-items: flex-start; }
+@media (max-height: 640px) {
+  .xm-install { padding: 12px 16px; gap: 2px; }
+  .xm-logo { width: 60px; height: 60px; border-radius: 14px; flex: none; }
+  .xm-install h1 { font-size: 1.6rem; margin: 6px 0; }
+  .xm-steps { padding: 10px 14px; }
+  .xm-steps h2 { font-size: 1.2rem; }
+  .xm-steps ol { font-size: 1rem; line-height: 1.4; }
+  .xm-install .xm-big { font-size: 1.4rem; padding: 10px 34px; margin-top: 10px; }
+  .xm-contract { padding: 12px 16px 10px; }
+  .xm-contract h2 { margin: 2px 0 8px; font-size: 1.15rem; }
+  .xm-contract dl { font-size: 0.88rem; gap: 2px 10px; margin-bottom: 8px; }
+  .xm-note { font-size: 1rem; line-height: 1.3; padding: 8px 10px; }
+  .xm-signline { margin-top: 6px; height: 54px; }
+}
