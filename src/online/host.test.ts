@@ -3,7 +3,7 @@ import { Host, cleanSettings, type Content } from "./host";
 import { addResult, fromSide, onlyClocks, pairKey, redact } from "./protocol";
 import { ONLINE_CLUE_MS, startMatch, step, type Match } from "../game/match";
 import { newGame } from "../game/rules";
-import type { Color, Difficulty, Question } from "../game/types";
+import type { Color, Difficulty, Question, ReplayFrame } from "../game/types";
 import type { WhoAmI } from "../game/whoami";
 
 const DIFFS: Difficulty[] = ["easy", "medium", "hard"];
@@ -242,8 +242,16 @@ describe("online: what each player can see", () => {
     expect(b.phase.kind === "whoami" && b.phase.clues).toBe(2);
   });
 
-  it("the replay is kept back until full time", () => {
-    expect(redact(online()).game.replay).toBeUndefined();
+  it("until full time only the board part of the replay is sent (to flick back through), without the questions", () => {
+    const m = online();
+    const frames: ReplayFrame[] = [
+      { kind: "start", fen: m.game.fen, text: "Kick-off", form: [0, 0], ply: 0 },
+      { kind: "answer", fen: m.game.fen, text: "Right answer", detail: "Q? Answer: A", form: [1, 0], ply: 0, good: true },
+      { kind: "move", fen: "x", text: "1. e4", detail: "Freddie", form: [1, 0], ply: 1 },
+    ];
+    const sent = redact({ ...m, game: { ...m.game, replay: frames } }).game.replay ?? [];
+    expect(sent.map((f) => f.text)).toEqual(["Kick-off", "1. e4"]);
+    expect(sent.some((f) => f.detail)).toBe(false);
   });
 
   it("only the clocks moving isn't worth sending", () => {

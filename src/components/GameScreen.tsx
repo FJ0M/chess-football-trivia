@@ -18,6 +18,7 @@ import { saveMatch, type SavedMatch } from "../game/savedMatch";
 import type { Color, GameState } from "../game/types";
 import { material } from "../game/material";
 import { useCommentary } from "../game/useCommentary";
+import { boardFrames } from "../game/replay";
 import { BoardFx, ScreenFx } from "./MatchFx";
 import { markTip, seenTips, tipFor, TIP_TEXT, type TipId } from "../game/tips";
 import { FILES, GLYPH, HotSpotIcon, MarkerArrow, ScoutEye, boardArray, checkedKing } from "./BoardArt";
@@ -131,6 +132,8 @@ export function MatchView({ g, style, play, setup, view, motion = true, commenta
   }, [board0, phase]);
 
   function tap(sq: string) {
+    // Looking back at an earlier move: a tap on the board brings it back to now.
+    if (shown) { goLive(); return; }
     if (phase.kind === "target") { g.tapTarget(sq); return; }
     if (phase.kind !== "move" || !humanToAct) return;
     const piece = pieceAt(game.fen, sq);
@@ -159,7 +162,7 @@ export function MatchView({ g, style, play, setup, view, motion = true, commenta
   const squareAt = (x: number, y: number) => document.elementFromPoint(x, y)?.closest("[data-sq]")?.getAttribute("data-sq") ?? null;
   const dragHandlers = {
     onPointerDown(e: React.PointerEvent<HTMLDivElement>) {
-      if (phase.kind !== "move" || !humanToAct || e.button > 0) return;
+      if (shown || phase.kind !== "move" || !humanToAct || e.button > 0) return;
       const from = (e.target as Element).closest("[data-sq]")?.getAttribute("data-sq");
       const piece = from ? pieceAt(game.fen, from) : null;
       dragRef.current = from && piece?.color === turn && dests.has(from) ? { from, x: e.clientX, y: e.clientY, moved: false } : null;
@@ -200,7 +203,11 @@ export function MatchView({ g, style, play, setup, view, motion = true, commenta
 
   const rows = orientation === "white" ? [7, 6, 5, 4, 3, 2, 1, 0] : [0, 1, 2, 3, 4, 5, 6, 7];
   const cols = orientation === "white" ? [0, 1, 2, 3, 4, 5, 6, 7] : [7, 6, 5, 4, 3, 2, 1, 0];
-  const board = boardArray(game.fen);
+  // Flicking back through the moves (like chess.com): only this screen looks back, the match carries on.
+  // `back` is which earlier position is showing (an index into the board frames), null for the live board.
+  const frames = useMemo(() => boardFrames(game.replay), [game.replay]);
+  const liveAt = frames.length && frames[frames.length - 1].fen === game.fen ? frames.length - 1 : frames.length;
+  const [back, setBack] = useState<number | null>(null);
   const last = game.lastMove;
   const top: Color = orientation === "white" ? "black" : "white";
   const bottom: Color = orientation;
@@ -211,7 +218,7 @@ export function MatchView({ g, style, play, setup, view, motion = true, commenta
   const fx = motion && !osReduce;
   // The piece that just moved slides in from where it came from (squares across and down, as drawn).
   const slide = useMemo(() => {
-    if (!fx || !game.lastMove) return null;
+    if (!fx || !game.lastMove || back !== null) return null;
     const [from, to] = game.lastMove;
     // A piece you dragged is already there: no slide.
     if (dropped.current === to) { dropped.current = null; return null; }
@@ -219,7 +226,7 @@ export function MatchView({ g, style, play, setup, view, motion = true, commenta
     const dx = (FILES.indexOf(from[0]) - FILES.indexOf(to[0])) * sign;
     const dy = (Number(to[1]) - Number(from[1])) * sign;
     return dx || dy ? ({ "--dx": dx, "--dy": dy } as CSSProperties) : null;
-  }, [game.lastMove, orientation, fx]);
+  }, [game.lastMove, orientation, fx, back !== null]); // eslint-disable-line react-hooks/exhaustive-deps
   const flipMode = local && view === "flip";
   // The screen never scrolls, so where there's only one column (phones and tablets held upright, and
   // "Flat on the table") questions, cards and results sit over the board instead of pushing it off the
@@ -234,8 +241,36 @@ export function MatchView({ g, style, play, setup, view, motion = true, commenta
   // A bot's question is a one-line summary under the board, never a cover over it, so you can see what it just did.
   const botTrivia = !humanToAct && (phase.kind === "cards" || phase.kind === "question" || phase.kind === "result");
   const panelOnBoard = (flipMode || !twoColumns) && !botTrivia && (phase.kind === "cards" || phase.kind === "question" || phase.kind === "result" || phase.kind === "shootout");
+  // You can look back whenever the board is on show: not under a question, a "Who am I?", penalties or full time
+  // (that has the full replay).
+  const canLook = liveAt > 0 && !panelOnBoard && phase.kind !== "whoami" && phase.kind !== "shootout" && phase.kind !== "over";
+  const shown = canLook && back !== null ? frames[Math.min(back, liveAt - 1)] : null;
+  const goLive = () => setBack(null);
+  const lookBack = () => { if (canLook) { setBack((b) => Math.max(0, (b ?? liveAt) - 1)); setSel(null); } };
+  const lookOn = () => setBack((b) => (b === null || b + 1 >= liveAt ? null : b + 1));
+  // Whenever something needs you (your move after theirs, a question, a "Who am I?"), the board comes back
+  // to now by itself, so you never answer or move without seeing the live position. While you wait, it stays put.
+  const needsYou = humanToAct ? `${phase.kind}:${game.history.length}:${game.step ?? ""}` : "";
+  useEffect(() => { if (needsYou) setBack(null); }, [needsYou]);
+  // Arrow keys on a keyboard.
+  useEffect(() => {
+    if (!canLook && back === null) return;
+    const key = (e: KeyboardEvent) => {
+      if (e.target instanceof HTMLElement && e.target.closest("input, textarea, select")) return;
+      if (e.key === "ArrowLeft") { e.preventDefault(); lookBack(); }
+      else if (e.key === "ArrowRight") { e.preventDefault(); lookOn(); }
+    };
+    window.addEventListener("keydown", key);
+    return () => window.removeEventListener("keydown", key);
+  });
   // The king in check glows (and the mated king keeps glowing at full time).
-  const checkSq = useMemo(() => checkedKing(board0), [board0]);
+  const liveCheck = useMemo(() => checkedKing(board0), [board0]);
+  // What the board draws: the live match, or the earlier position you're looking at (just the pieces and that move).
+  const board = boardArray(shown ? shown.fen : game.fen);
+  const drawnLast = shown ? shown.last : last;
+  const checkSq = shown ? null : liveCheck;
+  const hotSpots = shown ? [] : game.hotSpots;
+  const frozen = shown ? [] : game.frozen;
   // The cover waits a moment so the move that caused it is seen first: longer after a Hot Spot (Scorched Turf).
   const coverWait = useCoverWait(panelOnBoard, coverDelayMs(phase, fx));
   // One-time tips for new players: each rule the first time it matters (src/game/tips.ts).
@@ -255,7 +290,12 @@ export function MatchView({ g, style, play, setup, view, motion = true, commenta
         <div className="strip">
           <span>{game.options.chess960 ? `Chess960 · No. ${game.options.position}` : game.options.trivia ? <><em className="wide-only">Football </em>trivia</> : "Plain chess"}</span>
           <Scoreline game={game} score={mat.goals} />
-          <span>Move {Math.ceil((game.history.length + 1) / 2)}</span>
+          {/* Flick back through the moves played so far (the board goes back to now by itself when you're needed). */}
+          <span className="move-nav">
+            <button type="button" className="nav-back" aria-label="Previous move" disabled={!canLook || back === 0} onClick={lookBack}>{"\u2039"}</button>
+            <span className="now" aria-live="polite">Move {shown ? Math.max(1, Math.ceil(shown.ply / 2)) : Math.ceil((game.history.length + 1) / 2)}</span>
+            <button type="button" className="nav-on" aria-label={back === null ? "Next move" : back + 1 >= liveAt ? "Back to live" : "Next move"} disabled={!shown} onClick={lookOn}>{"\u203A"}</button>
+          </span>
         </div>
         {/* Flat on the table: the commentary sits on the far side, where there's room, facing the player who's waiting. */}
         {flipMode && commentaryLine}
@@ -266,51 +306,58 @@ export function MatchView({ g, style, play, setup, view, motion = true, commenta
       <div className="board-wrap">
         {/* During a "Who am I?" the board is hidden (and the clocks stop): it's just the footballer. */}
         {phase.kind === "whoami" && <div className="whoami-stage"><Panel g={g} phase={phase} game={game} humanToAct={humanToAct} onExit={onExit} onReplay={onReplay} exitLabel={exitLabel} overExtra={overExtra} /></div>}
-        <div className={`board${drag ? " dragging" : ""}`} role="grid" aria-label="Chess board" hidden={phase.kind === "whoami"} {...dragHandlers}>
+        <div className={`board${drag ? " dragging" : ""}${shown ? " looking-back" : ""}`} role="grid" aria-label="Chess board" hidden={phase.kind === "whoami"} {...dragHandlers}>
           {rows.map((r) => cols.map((c) => {
             const sq = FILES[c] + (r + 1);
             const p = board[r][c];
             const cls = [
               "sq", (r + c) % 2 === 1 ? "l" : "",
-              last && (last[0] === sq || last[1] === sq) ? "last" : "",
+              drawnLast && (drawnLast[0] === sq || drawnLast[1] === sq) ? "last" : "",
               sel === sq ? "sel" : "",
-              game.hotSpots.includes(sq) ? "hot" : "",
-              game.frozen.some((f) => f.square === sq) ? "frozen" : "",
-              targets.has(sq) ? "target" : "",
-              phase.kind === "target" && phase.first === sq ? "sel" : "",
-              g.overlay.attacked?.includes(sq) ? "flagged" : "",
-              g.overlay.scout === sq ? "scout" : "",
+              hotSpots.includes(sq) ? "hot" : "",
+              frozen.some((f) => f.square === sq) ? "frozen" : "",
+              !shown && targets.has(sq) ? "target" : "",
+              !shown && phase.kind === "target" && phase.first === sq ? "sel" : "",
+              !shown && g.overlay.attacked?.includes(sq) ? "flagged" : "",
+              !shown && g.overlay.scout === sq ? "scout" : "",
               checkSq === sq ? "check" : "",
             ].join(" ");
             const isDest = !!sel && !!dests.get(sel)?.includes(sq);
             const states = [
               checkSq === sq ? "in check" : "",
-              game.hotSpots.includes(sq) ? "Hot Spot" : "",
-              game.frozen.some((f) => f.square === sq) ? "frozen" : "",
+              hotSpots.includes(sq) ? "Hot Spot" : "",
+              frozen.some((f) => f.square === sq) ? "frozen" : "",
               sel === sq ? "selected" : "",
               isDest ? (p ? "can capture here" : "can move here") : "",
-              targets.has(sq) ? "power-up target" : "",
+              !shown && targets.has(sq) ? "power-up target" : "",
             ].filter(Boolean);
             // Coordinates sit inside the edge squares: files along the bottom row, ranks up the left column.
             const fileMark = r === rows[7] ? FILES[c] : null;
             const rankMark = c === cols[0] ? String(r + 1) : null;
             return (
               <button key={sq} type="button" className={`${cls}${drag?.from === sq ? " drag-from" : ""}`} data-sq={sq} onClick={() => tap(sq)} aria-label={`${sq}${p ? ` ${p.color} ${ROLE_NAME[p.role]}` : ""}${states.length ? ` (${states.join(", ")})` : ""}`}>
-                {game.hotSpots.includes(sq) && <HotSpotIcon />}
+                {hotSpots.includes(sq) && <HotSpotIcon />}
                 {p && <span className={`pc ${p.color === "white" ? "w" : "b"}${slide && last && last[1] === sq ? " slide" : ""}${drag?.from === sq ? " held" : ""}`}
                   style={drag?.from === sq ? { transform: `translate(${drag.dx}px, ${drag.dy}px) scale(1.15)` } : slide && last && last[1] === sq ? slide : undefined}>{GLYPH[p.role]}{"︎"}</span>}
                 {isDest && <span className={p ? "dot cap" : "dot"} />}
                 {rankMark && <span className="coord rank" aria-hidden="true">{rankMark}</span>}
                 {fileMark && <span className="coord file" aria-hidden="true">{fileMark}</span>}
-                {g.overlay.scout === sq && <span className="scout-tag" aria-hidden="true"><ScoutEye /></span>}
+                {!shown && g.overlay.scout === sq && <span className="scout-tag" aria-hidden="true"><ScoutEye /></span>}
               </button>
             );
           }))}
           {/* No last-move arrow while a Scout Report is showing, so the only marking is the scouted piece. */}
-          {style.id === "tactics" && last && !g.overlay.scout && <MarkerArrow from={last[0]} to={last[1]} orientation={orientation} color="#fff7a8" id="ah" />}
-          {g.overlay.tip && <MarkerArrow from={g.overlay.tip[0]} to={g.overlay.tip[1]} orientation={orientation} color="#ff2d95" id="tip" outline />}
-          {fx && <BoardFx events={g.events} now={g.now} orientation={orientation} />}
+          {style.id === "tactics" && drawnLast && (shown || !g.overlay.scout) && <MarkerArrow from={drawnLast[0]} to={drawnLast[1]} orientation={orientation} color="#fff7a8" id="ah" />}
+          {!shown && g.overlay.tip && <MarkerArrow from={g.overlay.tip[0]} to={g.overlay.tip[1]} orientation={orientation} color="#ff2d95" id="tip" outline />}
+          {fx && !shown && <BoardFx events={g.events} now={g.now} orientation={orientation} />}
         </div>
+        {/* Looking back: what this position was, and the way back to now (it lies over the board, so nothing moves). */}
+        {shown && (
+          <button type="button" className="live-pill" onClick={goLive}>
+            <span className="was">{shown.text}</span>
+            <span className="go">Back to live <span aria-hidden="true">{"\u23E9\uFE0E"}</span></span>
+          </button>
+        )}
         {/* After a Hot Spot the cards wait a moment, so the Scorched Turf animation shows before they cover the board. */}
         {panelOnBoard && (
           <div className={`board-cover${coverWait ? " waiting" : ""}${peek ? " peek" : ""}`}>
