@@ -32558,6 +32558,2131 @@
       "source": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League"
     },
     {
+      "id": "sea-0001",
+      "question": "Who replaced Pep Guardiola as Manchester City manager in June 2026?",
+      "options": [
+        "Xabi Alonso",
+        "Enzo Maresca",
+        "Vincent Kompany",
+        "Mikel Arteta"
+      ],
+      "answer": 1,
+      "difficulty": "easy",
+      "topic": "2026-27 season",
+      "club": null,
+      "verified": true,
+      "explanation": "Guardiola resigned after ten years; Maresca had previously managed Chelsea.",
+      "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Premier_League"
+    },
+    {
+      "id": "sea-0002",
+      "question": "Who did Liverpool appoint in June 2026 after sacking Arne Slot?",
+      "options": [
+        "Marco Silva",
+        "Andoni Iraola",
+        "Thomas Frank",
+        "Xabi Alonso"
+      ],
+      "answer": 1,
+      "difficulty": "easy",
+      "topic": "2026-27 season",
+      "club": null,
+      "verified": true,
+      "explanation": "Iraola had just left Bournemouth when his contract ran out.",
+      "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Premier_League"
+    },
+    {
+      "id": "sea-0003",
+      "question": "Which club appointed Xabi Alonso as head coach in July 2026?",
+      "options": [
+        "Liverpool",
+        "Chelsea",
+        "Manchester City",
+        "Tottenham Hotspur"
+      ],
+      "answer": 1,
+      "difficulty": "easy",
+      "topic": "2026-27 season",
+      "club": null,
+      "verified": true,
+      "explanation": "He took over from interim boss Calum McFarlane.",
+      "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Premier_League"
+    },
+    {
+      "id": "sea-0004",
+      "question": "Who became Manchester United manager in November 2026?",
+      "options": [
+        "Mauricio Pochettino",
+        "Thomas Tuchel",
+        "Zinedine Zidane",
+        "Gareth Southgate"
+      ],
+      "answer": 0,
+      "difficulty": "easy",
+      "topic": "2026-27 season",
+      "club": null,
+      "verified": true,
+      "explanation": "He replaced Michael Carrick, who was sacked with United 18th.",
+      "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Premier_League"
+    },
+    {
+      "id": "sea-0005",
+      "question": "Which former Chelsea midfielder managed Coventry City in their first Premier League season for 25 years?",
+      "options": [
+        "Wayne Rooney",
+        "John Terry",
+        "Steven Gerrard",
+        "Frank Lampard"
+      ],
+      "answer": 3,
+      "difficulty": "easy",
+      "topic": "2026-27 season",
+      "club": null,
+      "verified": true,
+      "explanation": "Coventry had been out of the top flight since 2001.",
+      "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Premier_League"
+    },
+    {
+      "id": "sea-0006",
+      "question": "Which manager did Manchester United sack on 12 November 2026?",
+      "options": [
+        "Michael Carrick",
+        "Erik ten Hag",
+        "Ole Gunnar Solskjær",
+        "Ruben Amorim"
+      ],
+      "answer": 0,
+      "difficulty": "medium",
+      "topic": "2026-27 season",
+      "club": null,
+      "verified": true,
+      "explanation": "United were 18th at the time. Mauricio Pochettino replaced him.",
+      "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Premier_League"
+    },
+    {
+      "id": "sea-0007",
+      "question": "Mauricio Pochettino left which job to become Manchester United manager in November 2026?",
+      "options": [
+        "USA national team coach",
+        "Paris Saint-Germain manager",
+        "Tottenham Hotspur manager",
+        "Chelsea manager"
+      ],
+      "answer": 0,
+      "difficulty": "medium",
+      "topic": "2026-27 season",
+      "club": null,
+      "verified": true,
+      "explanation": "He had led the USA at their home World Cup in the summer.",
+      "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Premier_League"
+    },
+    {
+      "id": "sea-0008",
+      "question": "Who replaced Eddie Howe as Newcastle head coach in August 2026?",
+      "options": [
+        "Matthias Jaissle",
+        "Thomas Frank",
+        "Marco Rose",
+        "Oliver Glasner"
+      ],
+      "answer": 0,
+      "difficulty": "medium",
+      "topic": "2026-27 season",
+      "club": null,
+      "verified": true,
+      "explanation": "Howe resigned on 30 July 2026, three weeks before the season began.",
+      "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Premier_League"
+    },
+    {
+      "id": "sea-0009",
+      "question": "Which German replaced Andoni Iraola as Bournemouth manager in June 2026?",
+      "options": [
+        "Marco Rose",
+        "Daniel Farke",
+        "Matthias Jaissle",
+        "Fabian Hürzeler"
+      ],
+      "answer": 0,
+      "difficulty": "medium",
+      "topic": "2026-27 season",
+      "club": null,
+      "verified": true,
+      "explanation": "Iraola left for Liverpool.",
+      "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Premier_League"
+    },
+    {
+      "id": "sea-0010",
+      "question": "Oliver Glasner left Crystal Palace in 2026 and took over which club in July?",
+      "options": [
+        "Everton",
+        "Newcastle United",
+        "Tottenham Hotspur",
+        "Nottingham Forest"
+      ],
+      "answer": 3,
+      "difficulty": "medium",
+      "topic": "2026-27 season",
+      "club": null,
+      "verified": true,
+      "explanation": "Forest had sacked Vítor Pereira four days earlier.",
+      "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Premier_League"
+    },
+    {
+      "id": "sea-0011",
+      "question": "Which former Real Madrid defender became Fulham manager in July 2026?",
+      "options": [
+        "Raúl Albiol",
+        "Álvaro Arbeloa",
+        "Xabi Alonso",
+        "Sergio Ramos"
+      ],
+      "answer": 1,
+      "difficulty": "medium",
+      "topic": "2026-27 season",
+      "club": null,
+      "verified": true,
+      "explanation": "He replaced Marco Silva, whose contract had ended.",
+      "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Premier_League"
+    },
+    {
+      "id": "sea-0012",
+      "question": "Who replaced Pierre Sage as Crystal Palace manager in November 2026?",
+      "options": [
+        "Roy Hodgson",
+        "Oliver Glasner",
+        "Gary O'Neil",
+        "Thomas Frank"
+      ],
+      "answer": 3,
+      "difficulty": "medium",
+      "topic": "2026-27 season",
+      "club": null,
+      "verified": true,
+      "explanation": "Palace were bottom of the table when Sage was sacked.",
+      "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Premier_League"
+    },
+    {
+      "id": "sea-0013",
+      "question": "Who became Ipswich Town manager in June 2026 after Kieran McKenna resigned?",
+      "options": [
+        "Frank Lampard",
+        "Scott Parker",
+        "Gary O'Neil",
+        "Steve Cooper"
+      ],
+      "answer": 2,
+      "difficulty": "medium",
+      "topic": "2026-27 season",
+      "club": null,
+      "verified": true,
+      "explanation": "O'Neil was sacked on 20 December 2026 with Ipswich 19th.",
+      "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Premier_League"
+    },
+    {
+      "id": "sea-0014",
+      "question": "Which Brighton manager was Premier League Manager of the Month for September 2026?",
+      "options": [
+        "Roberto De Zerbi",
+        "Daniel Farke",
+        "Fabian Hürzeler",
+        "Andoni Iraola"
+      ],
+      "answer": 2,
+      "difficulty": "medium",
+      "topic": "2026-27 season",
+      "club": null,
+      "verified": true,
+      "explanation": "His midfielder Pascal Groß was Player of the Month.",
+      "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Premier_League"
+    },
+    {
+      "id": "sea-0015",
+      "question": "Which Tottenham manager was Premier League Manager of the Month for October 2026?",
+      "options": [
+        "Roberto De Zerbi",
+        "Ange Postecoglou",
+        "Enzo Maresca",
+        "Thomas Frank"
+      ],
+      "answer": 0,
+      "difficulty": "medium",
+      "topic": "2026-27 season",
+      "club": null,
+      "verified": true,
+      "explanation": "He had managed Brighton from 2022 to 2024.",
+      "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Premier_League"
+    },
+    {
+      "id": "sea-0016",
+      "question": "Which manager did Nottingham Forest sack in July 2026 before appointing Oliver Glasner?",
+      "options": [
+        "Vítor Pereira",
+        "Ange Postecoglou",
+        "Sean Dyche",
+        "Nuno Espírito Santo"
+      ],
+      "answer": 0,
+      "difficulty": "hard",
+      "topic": "2026-27 season",
+      "club": null,
+      "verified": true,
+      "explanation": "Pereira was sacked on 2 July 2026.",
+      "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Premier_League"
+    },
+    {
+      "id": "sea-0017",
+      "question": "Who did Crystal Palace appoint in June 2026 to replace Oliver Glasner?",
+      "options": [
+        "Marco Rose",
+        "Thomas Frank",
+        "Álvaro Arbeloa",
+        "Pierre Sage"
+      ],
+      "answer": 3,
+      "difficulty": "hard",
+      "topic": "2026-27 season",
+      "club": null,
+      "verified": true,
+      "explanation": "Sage was sacked in November with Palace bottom.",
+      "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Premier_League"
+    },
+    {
+      "id": "sea-0018",
+      "question": "Where were Manchester United in the table when Michael Carrick was sacked in November 2026?",
+      "options": [
+        "20th",
+        "15th",
+        "18th",
+        "12th"
+      ],
+      "answer": 2,
+      "difficulty": "hard",
+      "topic": "2026-27 season",
+      "club": null,
+      "verified": true,
+      "explanation": "Mauricio Pochettino was appointed six days later.",
+      "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Premier_League"
+    },
+    {
+      "id": "sea-0019",
+      "question": "Which Hull City manager was the first Premier League Manager of the Month of 2026-27?",
+      "options": [
+        "Frank Lampard",
+        "Fabian Hürzeler",
+        "Sergej Jakirović",
+        "Daniel Farke"
+      ],
+      "answer": 2,
+      "difficulty": "hard",
+      "topic": "2026-27 season",
+      "club": null,
+      "verified": true,
+      "explanation": "He won the award for August 2026.",
+      "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Premier_League"
+    },
+    {
+      "id": "sea-0020",
+      "question": "Which Leeds manager was Premier League Manager of the Month for November 2026?",
+      "options": [
+        "Keith Andrews",
+        "Marco Rose",
+        "Daniel Farke",
+        "Sergej Jakirović"
+      ],
+      "answer": 2,
+      "difficulty": "hard",
+      "topic": "2026-27 season",
+      "club": null,
+      "verified": true,
+      "explanation": "Florian Wirtz was Player of the Month.",
+      "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Premier_League"
+    },
+    {
+      "id": "sea-0021",
+      "question": "Who was Chelsea's interim head coach before Xabi Alonso took over in July 2026?",
+      "options": [
+        "Calum McFarlane",
+        "Frank Lampard",
+        "Bruno Saltor",
+        "Enzo Maresca"
+      ],
+      "answer": 0,
+      "difficulty": "hard",
+      "topic": "2026-27 season",
+      "club": null,
+      "verified": true,
+      "explanation": "His interim spell ended when Alonso arrived on 1 July.",
+      "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Premier_League"
+    },
+    {
+      "id": "sea-0022",
+      "question": "Which club signed Enzo Fernández from Chelsea on deadline day in September 2026?",
+      "options": [
+        "Arsenal",
+        "Manchester City",
+        "Real Madrid",
+        "Liverpool"
+      ],
+      "answer": 1,
+      "difficulty": "easy",
+      "topic": "2026-27 season",
+      "club": null,
+      "verified": true,
+      "explanation": "The reported fee of £125m equalled the British transfer record.",
+      "source": "https://en.wikipedia.org/wiki/List_of_English_football_transfers_summer_2026"
+    },
+    {
+      "id": "sea-0023",
+      "question": "Chelsea signed which Aston Villa forward for a reported £117m in July 2026?",
+      "options": [
+        "Ollie Watkins",
+        "Leon Bailey",
+        "Jacob Ramsey",
+        "Morgan Rogers"
+      ],
+      "answer": 3,
+      "difficulty": "easy",
+      "topic": "2026-27 season",
+      "club": null,
+      "verified": true,
+      "explanation": "Rogers had scored in the 2026 Europa League final.",
+      "source": "https://en.wikipedia.org/wiki/List_of_English_football_transfers_summer_2026"
+    },
+    {
+      "id": "sea-0024",
+      "question": "Which club signed Newcastle captain Bruno Guimarães in August 2026?",
+      "options": [
+        "Real Madrid",
+        "Manchester City",
+        "Liverpool",
+        "Arsenal"
+      ],
+      "answer": 3,
+      "difficulty": "easy",
+      "topic": "2026-27 season",
+      "club": null,
+      "verified": true,
+      "explanation": "The reported fee was £75m.",
+      "source": "https://en.wikipedia.org/wiki/List_of_English_football_transfers_summer_2026"
+    },
+    {
+      "id": "sea-0025",
+      "question": "Which club did Rodri join from Manchester City in August 2026?",
+      "options": [
+        "Atlético Madrid",
+        "Barcelona",
+        "Bayern Munich",
+        "Real Madrid"
+      ],
+      "answer": 1,
+      "difficulty": "easy",
+      "topic": "2026-27 season",
+      "club": null,
+      "verified": true,
+      "explanation": "He had won the Ballon d'Or in 2024.",
+      "source": "https://en.wikipedia.org/wiki/List_of_English_football_transfers_summer_2026"
+    },
+    {
+      "id": "sea-0026",
+      "question": "Which club signed Elliot Anderson from Nottingham Forest in July 2026?",
+      "options": [
+        "Manchester United",
+        "Manchester City",
+        "Newcastle United",
+        "Arsenal"
+      ],
+      "answer": 1,
+      "difficulty": "medium",
+      "topic": "2026-27 season",
+      "club": null,
+      "verified": true,
+      "explanation": "The reported fee was £116m.",
+      "source": "https://en.wikipedia.org/wiki/List_of_English_football_transfers_summer_2026"
+    },
+    {
+      "id": "sea-0027",
+      "question": "Liverpool signed which Paris Saint-Germain winger on 31 August 2026?",
+      "options": [
+        "Khvicha Kvaratskhelia",
+        "Ousmane Dembélé",
+        "Bradley Barcola",
+        "Désiré Doué"
+      ],
+      "answer": 2,
+      "difficulty": "medium",
+      "topic": "2026-27 season",
+      "club": null,
+      "verified": true,
+      "explanation": "The reported fee was £106m.",
+      "source": "https://en.wikipedia.org/wiki/List_of_English_football_transfers_summer_2026"
+    },
+    {
+      "id": "sea-0028",
+      "question": "Which club signed Sandro Tonali from Newcastle in July 2026?",
+      "options": [
+        "Arsenal",
+        "AC Milan",
+        "Juventus",
+        "Tottenham Hotspur"
+      ],
+      "answer": 3,
+      "difficulty": "medium",
+      "topic": "2026-27 season",
+      "club": null,
+      "verified": true,
+      "explanation": "The reported fee was £92.5m.",
+      "source": "https://en.wikipedia.org/wiki/List_of_English_football_transfers_summer_2026"
+    },
+    {
+      "id": "sea-0029",
+      "question": "Which Spanish club signed Anthony Gordon from Newcastle in July 2026?",
+      "options": [
+        "Atlético Madrid",
+        "Barcelona",
+        "Sevilla",
+        "Real Madrid"
+      ],
+      "answer": 1,
+      "difficulty": "medium",
+      "topic": "2026-27 season",
+      "club": null,
+      "verified": true,
+      "explanation": "The reported fee was £69.3m.",
+      "source": "https://en.wikipedia.org/wiki/List_of_English_football_transfers_summer_2026"
+    },
+    {
+      "id": "sea-0030",
+      "question": "Which Saudi club signed Ollie Watkins from Aston Villa in August 2026?",
+      "options": [
+        "Al-Ahli",
+        "Al Nassr",
+        "Al-Hilal",
+        "Al-Ittihad"
+      ],
+      "answer": 2,
+      "difficulty": "medium",
+      "topic": "2026-27 season",
+      "club": null,
+      "verified": true,
+      "explanation": "He signed a three-year contract.",
+      "source": "https://en.wikipedia.org/wiki/List_of_English_football_transfers_summer_2026"
+    },
+    {
+      "id": "sea-0031",
+      "question": "Arsenal signed which Aston Villa and England defender in August 2026?",
+      "options": [
+        "Tyrone Mings",
+        "Marc Guéhi",
+        "Ezri Konsa",
+        "Matty Cash"
+      ],
+      "answer": 2,
+      "difficulty": "medium",
+      "topic": "2026-27 season",
+      "club": null,
+      "verified": true,
+      "explanation": "The reported fee was £51m.",
+      "source": "https://en.wikipedia.org/wiki/List_of_English_football_transfers_summer_2026"
+    },
+    {
+      "id": "sea-0032",
+      "question": "Which club signed Marc Cucurella from Chelsea in June 2026?",
+      "options": [
+        "Real Madrid",
+        "Barcelona",
+        "Atlético Madrid",
+        "Bayern Munich"
+      ],
+      "answer": 0,
+      "difficulty": "medium",
+      "topic": "2026-27 season",
+      "club": null,
+      "verified": true,
+      "explanation": "The reported fee was £47.5m.",
+      "source": "https://en.wikipedia.org/wiki/List_of_English_football_transfers_summer_2026"
+    },
+    {
+      "id": "sea-0033",
+      "question": "Which club bought Carlos Baleba from Brighton in August 2026?",
+      "options": [
+        "Manchester City",
+        "Liverpool",
+        "Chelsea",
+        "Manchester United"
+      ],
+      "answer": 3,
+      "difficulty": "medium",
+      "topic": "2026-27 season",
+      "club": null,
+      "verified": true,
+      "explanation": "The reported fee was £65m.",
+      "source": "https://en.wikipedia.org/wiki/List_of_English_football_transfers_summer_2026"
+    },
+    {
+      "id": "sea-0034",
+      "question": "Nicolas Jackson left Chelsea for which club in August 2026?",
+      "options": [
+        "Newcastle United",
+        "Tottenham Hotspur",
+        "Aston Villa",
+        "Bayern Munich"
+      ],
+      "answer": 2,
+      "difficulty": "medium",
+      "topic": "2026-27 season",
+      "club": null,
+      "verified": true,
+      "explanation": "He scored a hat-trick for Villa at Coventry in December.",
+      "source": "https://en.wikipedia.org/wiki/List_of_English_football_transfers_summer_2026"
+    },
+    {
+      "id": "sea-0035",
+      "question": "Which Manchester City winger, known as Savinho, joined Tottenham in August 2026?",
+      "options": [
+        "Jack Grealish",
+        "Sávio",
+        "Jérémy Doku",
+        "Oscar Bobb"
+      ],
+      "answer": 1,
+      "difficulty": "medium",
+      "topic": "2026-27 season",
+      "club": null,
+      "verified": true,
+      "explanation": "The reported fee was £75m.",
+      "source": "https://en.wikipedia.org/wiki/List_of_English_football_transfers_summer_2026"
+    },
+    {
+      "id": "sea-0036",
+      "question": "Which club did Iliman Ndiaye join from Everton on deadline day in 2026?",
+      "options": [
+        "Manchester City",
+        "Tottenham Hotspur",
+        "Liverpool",
+        "Arsenal"
+      ],
+      "answer": 0,
+      "difficulty": "hard",
+      "topic": "2026-27 season",
+      "club": null,
+      "verified": true,
+      "explanation": "City also signed Enzo Fernández that day.",
+      "source": "https://en.wikipedia.org/wiki/List_of_English_football_transfers_summer_2026"
+    },
+    {
+      "id": "sea-0037",
+      "question": "Which goalkeeper did Leeds United sign from Manchester City in August 2026?",
+      "options": [
+        "Stefan Ortega",
+        "James Trafford",
+        "Ederson",
+        "Aaron Ramsdale"
+      ],
+      "answer": 1,
+      "difficulty": "hard",
+      "topic": "2026-27 season",
+      "club": null,
+      "verified": true,
+      "explanation": "The reported fee was £45m.",
+      "source": "https://en.wikipedia.org/wiki/List_of_English_football_transfers_summer_2026"
+    },
+    {
+      "id": "sea-0038",
+      "question": "Liam Delap joined which club from Chelsea in August 2026?",
+      "options": [
+        "Ipswich Town",
+        "Aston Villa",
+        "Nottingham Forest",
+        "Everton"
+      ],
+      "answer": 2,
+      "difficulty": "hard",
+      "topic": "2026-27 season",
+      "club": null,
+      "verified": true,
+      "explanation": "The reported fee was £45m.",
+      "source": "https://en.wikipedia.org/wiki/List_of_English_football_transfers_summer_2026"
+    },
+    {
+      "id": "sea-0039",
+      "question": "Which Aston Villa midfielder joined Manchester United in July 2026?",
+      "options": [
+        "John McGinn",
+        "Amadou Onana",
+        "Youri Tielemans",
+        "Boubacar Kamara"
+      ],
+      "answer": 2,
+      "difficulty": "hard",
+      "topic": "2026-27 season",
+      "club": null,
+      "verified": true,
+      "explanation": "He had scored in the 2026 Europa League final.",
+      "source": "https://en.wikipedia.org/wiki/List_of_English_football_transfers_summer_2026"
+    },
+    {
+      "id": "sea-0040",
+      "question": "Which club did Cristian Romero join from Tottenham in August 2026?",
+      "options": [
+        "Inter Milan",
+        "Real Madrid",
+        "Atlético Madrid",
+        "Juventus"
+      ],
+      "answer": 2,
+      "difficulty": "hard",
+      "topic": "2026-27 season",
+      "club": null,
+      "verified": true,
+      "explanation": "The reported fee was £34.2m.",
+      "source": "https://en.wikipedia.org/wiki/List_of_English_football_transfers_summer_2026"
+    },
+    {
+      "id": "sea-0041",
+      "question": "Curtis Jones left Liverpool for which club in August 2026?",
+      "options": [
+        "Juventus",
+        "Inter Milan",
+        "AC Milan",
+        "Napoli"
+      ],
+      "answer": 1,
+      "difficulty": "hard",
+      "topic": "2026-27 season",
+      "club": null,
+      "verified": true,
+      "explanation": "He had come through Liverpool's academy.",
+      "source": "https://en.wikipedia.org/wiki/List_of_English_football_transfers_summer_2026"
+    },
+    {
+      "id": "sea-0042",
+      "question": "Which Brighton defender joined Tottenham in June 2026?",
+      "options": [
+        "Joël Veltman",
+        "Igor Julio",
+        "Lewis Dunk",
+        "Jan Paul van Hecke"
+      ],
+      "answer": 3,
+      "difficulty": "hard",
+      "topic": "2026-27 season",
+      "club": null,
+      "verified": true,
+      "explanation": "The reported fee was £52m.",
+      "source": "https://en.wikipedia.org/wiki/List_of_English_football_transfers_summer_2026"
+    },
+    {
+      "id": "sea-0043",
+      "question": "Arsenal signed Christos Tzolis in July 2026 from which club?",
+      "options": [
+        "Fortuna Düsseldorf",
+        "PAOK",
+        "Norwich City",
+        "Club Brugge"
+      ],
+      "answer": 3,
+      "difficulty": "hard",
+      "topic": "2026-27 season",
+      "club": null,
+      "verified": true,
+      "explanation": "He set up two goals in the 2026 Community Shield.",
+      "source": "https://en.wikipedia.org/wiki/List_of_English_football_transfers_summer_2026"
+    },
+    {
+      "id": "sea-0044",
+      "question": "Which Lyon winger joined Sunderland on deadline day in 2026?",
+      "options": [
+        "Ernest Nuamah",
+        "Saïd Benrahma",
+        "Malick Fofana",
+        "Rayan Cherki"
+      ],
+      "answer": 2,
+      "difficulty": "hard",
+      "topic": "2026-27 season",
+      "club": null,
+      "verified": true,
+      "explanation": "The reported fee was £30m.",
+      "source": "https://en.wikipedia.org/wiki/List_of_English_football_transfers_summer_2026"
+    },
+    {
+      "id": "sea-0045",
+      "question": "Which Saudi club signed Tijjani Reijnders from Manchester City in August 2026?",
+      "options": [
+        "Al-Hilal",
+        "Al-Qadsiah",
+        "Al-Ittihad",
+        "Al Nassr"
+      ],
+      "answer": 1,
+      "difficulty": "hard",
+      "topic": "2026-27 season",
+      "club": null,
+      "verified": true,
+      "explanation": "He had joined City only a year earlier.",
+      "source": "https://en.wikipedia.org/wiki/List_of_English_football_transfers_summer_2026"
+    },
+    {
+      "id": "sea-0046",
+      "question": "Maxence Lacroix moved from Crystal Palace to which club in July 2026?",
+      "options": [
+        "Tottenham Hotspur",
+        "Newcastle United",
+        "Chelsea",
+        "Arsenal"
+      ],
+      "answer": 2,
+      "difficulty": "hard",
+      "topic": "2026-27 season",
+      "club": null,
+      "verified": true,
+      "explanation": "The reported fee was £52m.",
+      "source": "https://en.wikipedia.org/wiki/List_of_English_football_transfers_summer_2026"
+    },
+    {
+      "id": "sea-0047",
+      "question": "Which club did Rasmus Højlund join permanently from Manchester United in June 2026?",
+      "options": [
+        "Atalanta",
+        "Napoli",
+        "Juventus",
+        "AC Milan"
+      ],
+      "answer": 1,
+      "difficulty": "hard",
+      "topic": "2026-27 season",
+      "club": null,
+      "verified": true,
+      "explanation": "He had spent 2025-26 on loan there.",
+      "source": "https://en.wikipedia.org/wiki/List_of_English_football_transfers_summer_2026"
+    },
+    {
+      "id": "sea-0048",
+      "question": "Which Chelsea midfielder joined Manchester United in July 2026?",
+      "options": [
+        "Kiernan Dewsbury-Hall",
+        "Andrey Santos",
+        "Moisés Caicedo",
+        "Roméo Lavia"
+      ],
+      "answer": 1,
+      "difficulty": "hard",
+      "topic": "2026-27 season",
+      "club": null,
+      "verified": true,
+      "explanation": "The reported fee was £48m.",
+      "source": "https://en.wikipedia.org/wiki/List_of_English_football_transfers_summer_2026"
+    },
+    {
+      "id": "sea-0049",
+      "question": "Fulham signed which striker from Real Madrid in August 2026?",
+      "options": [
+        "Endrick",
+        "Joselu",
+        "Gonzalo García",
+        "Brahim Díaz"
+      ],
+      "answer": 2,
+      "difficulty": "hard",
+      "topic": "2026-27 season",
+      "club": null,
+      "verified": true,
+      "explanation": "The reported fee was £34m.",
+      "source": "https://en.wikipedia.org/wiki/List_of_English_football_transfers_summer_2026"
+    },
+    {
+      "id": "sea-0050",
+      "question": "Who won the 2026 Ballon d'Or?",
+      "options": [
+        "Kylian Mbappé",
+        "Rodri",
+        "Lamine Yamal",
+        "Harry Kane"
+      ],
+      "answer": 3,
+      "difficulty": "easy",
+      "topic": "2026-27 season",
+      "club": null,
+      "verified": true,
+      "explanation": "He was the first English winner for 25 years.",
+      "source": "https://en.wikipedia.org/wiki/2026_Ballon_d%27Or"
+    },
+    {
+      "id": "sea-0051",
+      "question": "Harry Kane won the 2026 Ballon d'Or while playing for which club?",
+      "options": [
+        "Tottenham Hotspur",
+        "Bayern Munich",
+        "Real Madrid",
+        "Manchester City"
+      ],
+      "answer": 1,
+      "difficulty": "easy",
+      "topic": "2026-27 season",
+      "club": null,
+      "verified": true,
+      "explanation": "He won the Bundesliga with Bayern in 2025-26.",
+      "source": "https://en.wikipedia.org/wiki/2026_Ballon_d%27Or"
+    },
+    {
+      "id": "sea-0052",
+      "question": "In which city was the 2026 Ballon d'Or ceremony held, the first outside France or Switzerland?",
+      "options": [
+        "London",
+        "Madrid",
+        "Munich",
+        "New York"
+      ],
+      "answer": 0,
+      "difficulty": "medium",
+      "topic": "2026-27 season",
+      "club": null,
+      "verified": true,
+      "explanation": "It took place at the London Palladium on 26 October 2026.",
+      "source": "https://en.wikipedia.org/wiki/2026_Ballon_d%27Or"
+    },
+    {
+      "id": "sea-0053",
+      "question": "Harry Kane was the first Englishman to win the Ballon d'Or since who, in 2001?",
+      "options": [
+        "David Beckham",
+        "Alan Shearer",
+        "Paul Scholes",
+        "Michael Owen"
+      ],
+      "answer": 3,
+      "difficulty": "medium",
+      "topic": "2026-27 season",
+      "club": null,
+      "verified": true,
+      "explanation": "Kane was the fifth English winner.",
+      "source": "https://en.wikipedia.org/wiki/2026_Ballon_d%27Or"
+    },
+    {
+      "id": "sea-0054",
+      "question": "Who finished second to Harry Kane in the 2026 Ballon d'Or?",
+      "options": [
+        "Kylian Mbappé",
+        "Lionel Messi",
+        "Lamine Yamal",
+        "Rodri"
+      ],
+      "answer": 0,
+      "difficulty": "medium",
+      "topic": "2026-27 season",
+      "club": null,
+      "verified": true,
+      "explanation": "Lamine Yamal was third.",
+      "source": "https://en.wikipedia.org/wiki/2026_Ballon_d%27Or"
+    },
+    {
+      "id": "sea-0055",
+      "question": "Who won the 2026 women's Ballon d'Or?",
+      "options": [
+        "Aitana Bonmatí",
+        "Alexia Putellas",
+        "Ewa Pajor",
+        "Khadija Shaw"
+      ],
+      "answer": 1,
+      "difficulty": "medium",
+      "topic": "2026-27 season",
+      "club": null,
+      "verified": true,
+      "explanation": "It was her third win, after helping Barcelona win a quadruple.",
+      "source": "https://en.wikipedia.org/wiki/2026_Ballon_d%27Or"
+    },
+    {
+      "id": "sea-0056",
+      "question": "How many goals did Harry Kane score for club and country in 2025-26, the season that won him the Ballon d'Or?",
+      "options": [
+        "61",
+        "82",
+        "73",
+        "55"
+      ],
+      "answer": 2,
+      "difficulty": "hard",
+      "topic": "2026-27 season",
+      "club": null,
+      "verified": true,
+      "explanation": "He won the Bundesliga with Bayern Munich.",
+      "source": "https://en.wikipedia.org/wiki/2026_Ballon_d%27Or"
+    },
+    {
+      "id": "sea-0057",
+      "question": "Which Spain goalkeeper won the 2026 Yashin Trophy?",
+      "options": [
+        "David de Gea",
+        "Joan García",
+        "Unai Simón",
+        "David Raya"
+      ],
+      "answer": 2,
+      "difficulty": "hard",
+      "topic": "2026-27 season",
+      "club": null,
+      "verified": true,
+      "explanation": "It was his first Yashin Trophy.",
+      "source": "https://en.wikipedia.org/wiki/2026_Ballon_d%27Or"
+    },
+    {
+      "id": "sea-0058",
+      "question": "Who won the Kopa Trophy, for the best young player, for a third time in 2026?",
+      "options": [
+        "Désiré Doué",
+        "Lamine Yamal",
+        "Jude Bellingham",
+        "Pau Cubarsí"
+      ],
+      "answer": 1,
+      "difficulty": "hard",
+      "topic": "2026-27 season",
+      "club": null,
+      "verified": true,
+      "explanation": "He was also third in the Ballon d'Or vote.",
+      "source": "https://en.wikipedia.org/wiki/2026_Ballon_d%27Or"
+    },
+    {
+      "id": "sea-0059",
+      "question": "Who won the 2026 Community Shield?",
+      "options": [
+        "Liverpool",
+        "Arsenal",
+        "Crystal Palace",
+        "Manchester City"
+      ],
+      "answer": 1,
+      "difficulty": "easy",
+      "topic": "2026-27 season",
+      "club": null,
+      "verified": true,
+      "explanation": "They beat FA Cup winners Manchester City 3-0.",
+      "source": "https://en.wikipedia.org/wiki/2026_FA_Community_Shield"
+    },
+    {
+      "id": "sea-0060",
+      "question": "Where was the 2026 Community Shield played?",
+      "options": [
+        "Wembley Stadium",
+        "Villa Park",
+        "Old Trafford",
+        "Millennium Stadium, Cardiff"
+      ],
+      "answer": 3,
+      "difficulty": "medium",
+      "topic": "2026-27 season",
+      "club": null,
+      "verified": true,
+      "explanation": "Wembley was booked for a concert by The Weeknd.",
+      "source": "https://en.wikipedia.org/wiki/2026_FA_Community_Shield"
+    },
+    {
+      "id": "sea-0061",
+      "question": "What was the score in the 2026 Community Shield between Arsenal and Manchester City?",
+      "options": [
+        "1-1, Arsenal won on penalties",
+        "Arsenal 2-1 Man City",
+        "Man City 2-0 Arsenal",
+        "Arsenal 3-0 Man City"
+      ],
+      "answer": 3,
+      "difficulty": "medium",
+      "topic": "2026-27 season",
+      "club": null,
+      "verified": true,
+      "explanation": "Calafiori, Havertz and Ødegaard scored.",
+      "source": "https://en.wikipedia.org/wiki/2026_FA_Community_Shield"
+    },
+    {
+      "id": "sea-0062",
+      "question": "Who scored after 23 seconds of the 2026 Community Shield, the fastest goal in its history?",
+      "options": [
+        "Riccardo Calafiori",
+        "Kai Havertz",
+        "Martin Ødegaard",
+        "Bukayo Saka"
+      ],
+      "answer": 0,
+      "difficulty": "hard",
+      "topic": "2026-27 season",
+      "club": null,
+      "verified": true,
+      "explanation": "Myles Lewis-Skelly made the pass.",
+      "source": "https://en.wikipedia.org/wiki/2026_FA_Community_Shield"
+    },
+    {
+      "id": "sea-0063",
+      "question": "How many Community Shields had Arsenal won after beating Manchester City in 2026?",
+      "options": [
+        "21",
+        "18",
+        "14",
+        "16"
+      ],
+      "answer": 1,
+      "difficulty": "hard",
+      "topic": "2026-27 season",
+      "club": null,
+      "verified": true,
+      "explanation": "One of the 18 was shared.",
+      "source": "https://en.wikipedia.org/wiki/2026_FA_Community_Shield"
+    },
+    {
+      "id": "sea-0064",
+      "question": "Which three clubs were promoted to the Premier League for 2026-27?",
+      "options": [
+        "Coventry, Middlesbrough and Hull",
+        "Ipswich, Sheffield United and Coventry",
+        "Leicester, Southampton and Hull",
+        "Coventry, Ipswich and Hull"
+      ],
+      "answer": 3,
+      "difficulty": "easy",
+      "topic": "2026-27 season",
+      "club": null,
+      "verified": true,
+      "explanation": "They replaced West Ham, Burnley and Wolves.",
+      "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Premier_League"
+    },
+    {
+      "id": "sea-0065",
+      "question": "Coventry City's return to the Premier League in 2026 ended an absence of how many years?",
+      "options": [
+        "30",
+        "9",
+        "18",
+        "25"
+      ],
+      "answer": 3,
+      "difficulty": "medium",
+      "topic": "2026-27 season",
+      "club": null,
+      "verified": true,
+      "explanation": "It was the longest gap before a return in the Premier League era.",
+      "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Premier_League"
+    },
+    {
+      "id": "sea-0066",
+      "question": "Why did the 2026-27 Premier League start later than usual, on 21 August?",
+      "options": [
+        "A players' strike",
+        "The 2026 World Cup",
+        "Building work at Wembley",
+        "A new TV deal"
+      ],
+      "answer": 1,
+      "difficulty": "medium",
+      "topic": "2026-27 season",
+      "club": null,
+      "verified": true,
+      "explanation": "The opening fixtures were pushed back a week.",
+      "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Premier_League"
+    },
+    {
+      "id": "sea-0067",
+      "question": "From 2026-27, which kind of sponsor was banned from the front of Premier League shirts?",
+      "options": [
+        "Gambling companies",
+        "Airlines",
+        "Energy drinks",
+        "Car makers"
+      ],
+      "answer": 0,
+      "difficulty": "medium",
+      "topic": "2026-27 season",
+      "club": null,
+      "verified": true,
+      "explanation": "Betting firms can still go on sleeves and training kit.",
+      "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Premier_League"
+    },
+    {
+      "id": "sea-0068",
+      "question": "Which ground had its capacity cut for 2026-27 while its North Stand is rebuilt?",
+      "options": [
+        "Villa Park",
+        "Elland Road",
+        "Stamford Bridge",
+        "Anfield"
+      ],
+      "answer": 0,
+      "difficulty": "hard",
+      "topic": "2026-27 season",
+      "club": null,
+      "verified": true,
+      "explanation": "Its capacity was 36,887 for the season.",
+      "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Premier_League"
+    },
+    {
+      "id": "sea-0069",
+      "question": "Which club had the smallest ground in the 2026-27 Premier League?",
+      "options": [
+        "Brentford",
+        "Crystal Palace",
+        "Hull City",
+        "Bournemouth"
+      ],
+      "answer": 3,
+      "difficulty": "hard",
+      "topic": "2026-27 season",
+      "club": null,
+      "verified": true,
+      "explanation": "Dean Court held 12,357 while it was redeveloped.",
+      "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Premier_League"
+    },
+    {
+      "id": "sea-0070",
+      "question": "How many international breaks did the 2026-27 Premier League season have, one fewer than before?",
+      "options": [
+        "Six",
+        "Three",
+        "Five",
+        "Four"
+      ],
+      "answer": 3,
+      "difficulty": "hard",
+      "topic": "2026-27 season",
+      "club": null,
+      "verified": true,
+      "explanation": "It included a three-week break in late September and early October.",
+      "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Premier_League"
+    },
+    {
+      "id": "sea-0071",
+      "question": "Which Manchester United captain scored a hat-trick against Ipswich in August 2026?",
+      "options": [
+        "Matheus Cunha",
+        "Bruno Fernandes",
+        "Mason Mount",
+        "Bryan Mbeumo"
+      ],
+      "answer": 1,
+      "difficulty": "easy",
+      "topic": "2026-27 season",
+      "club": null,
+      "verified": true,
+      "explanation": "United won 5-2 at Old Trafford on 30 August.",
+      "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Premier_League"
+    },
+    {
+      "id": "sea-0072",
+      "question": "Aston Villa won 6-0 away at which club on 13 December 2026?",
+      "options": [
+        "Hull City",
+        "Coventry City",
+        "Sunderland",
+        "Ipswich Town"
+      ],
+      "answer": 1,
+      "difficulty": "medium",
+      "topic": "2026-27 season",
+      "club": null,
+      "verified": true,
+      "explanation": "Nicolas Jackson scored a hat-trick.",
+      "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Premier_League"
+    },
+    {
+      "id": "sea-0073",
+      "question": "Brighton beat which club 5-0 at the Amex on 18 October 2026?",
+      "options": [
+        "Ipswich Town",
+        "Fulham",
+        "Crystal Palace",
+        "Coventry City"
+      ],
+      "answer": 2,
+      "difficulty": "medium",
+      "topic": "2026-27 season",
+      "club": null,
+      "verified": true,
+      "explanation": "It was the biggest home win of the season's first half.",
+      "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Premier_League"
+    },
+    {
+      "id": "sea-0074",
+      "question": "Brighton beat the defending champions 3-0 at the Amex in 2026-27. Who were they?",
+      "options": [
+        "Liverpool",
+        "Arsenal",
+        "Chelsea",
+        "Manchester City"
+      ],
+      "answer": 1,
+      "difficulty": "medium",
+      "topic": "2026-27 season",
+      "club": null,
+      "verified": true,
+      "explanation": "Arsenal had won the 2025-26 title.",
+      "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Premier_League"
+    },
+    {
+      "id": "sea-0075",
+      "question": "Manchester United drew 4-4 with which club at Old Trafford on 8 November 2026?",
+      "options": [
+        "Chelsea",
+        "Newcastle United",
+        "Aston Villa",
+        "Tottenham Hotspur"
+      ],
+      "answer": 2,
+      "difficulty": "medium",
+      "topic": "2026-27 season",
+      "club": null,
+      "verified": true,
+      "explanation": "Carrick was sacked four days later.",
+      "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Premier_League"
+    },
+    {
+      "id": "sea-0076",
+      "question": "What was the score in the Manchester derby at Old Trafford on 13 September 2026?",
+      "options": [
+        "Man City won 1-0",
+        "Man City won 3-0",
+        "2-2",
+        "Man United won 2-1"
+      ],
+      "answer": 0,
+      "difficulty": "medium",
+      "topic": "2026-27 season",
+      "club": null,
+      "verified": true,
+      "explanation": "74,161 watched, the biggest crowd of the season's first half.",
+      "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Premier_League"
+    },
+    {
+      "id": "sea-0077",
+      "question": "Who scored a hat-trick for Aston Villa in their 6-0 win at Coventry in December 2026?",
+      "options": [
+        "Nicolas Jackson",
+        "Ollie Watkins",
+        "Jhon Durán",
+        "Leon Bailey"
+      ],
+      "answer": 0,
+      "difficulty": "hard",
+      "topic": "2026-27 season",
+      "club": null,
+      "verified": true,
+      "explanation": "Jackson had joined from Chelsea in August.",
+      "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Premier_League"
+    },
+    {
+      "id": "sea-0078",
+      "question": "Which Sunderland striker scored a hat-trick but still lost 5-3 at Manchester City in September 2026?",
+      "options": [
+        "Marc Guiu",
+        "Eliezer Mayenda",
+        "Wilson Isidor",
+        "Brian Brobbey"
+      ],
+      "answer": 3,
+      "difficulty": "hard",
+      "topic": "2026-27 season",
+      "club": null,
+      "verified": true,
+      "explanation": "It was the highest-scoring game of the season's first half, with Man United 4-4 Aston Villa.",
+      "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Premier_League"
+    },
+    {
+      "id": "sea-0079",
+      "question": "By what score did Liverpool beat Manchester United at Anfield in 2026-27?",
+      "options": [
+        "2-0",
+        "4-0",
+        "2-1",
+        "3-0"
+      ],
+      "answer": 1,
+      "difficulty": "hard",
+      "topic": "2026-27 season",
+      "club": null,
+      "verified": true,
+      "explanation": "United were winless in 11 games at one stage.",
+      "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Premier_League"
+    },
+    {
+      "id": "sea-0080",
+      "question": "Brentford won 4-0 away at which club in 2026-27?",
+      "options": [
+        "Tottenham Hotspur",
+        "Manchester United",
+        "Crystal Palace",
+        "Chelsea"
+      ],
+      "answer": 1,
+      "difficulty": "hard",
+      "topic": "2026-27 season",
+      "club": null,
+      "verified": true,
+      "explanation": "They also beat Everton 4-0 at home.",
+      "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Premier_League"
+    },
+    {
+      "id": "sea-0081",
+      "question": "Leeds United won 4-1 away at which club in 2026-27?",
+      "options": [
+        "Manchester City",
+        "Liverpool",
+        "Tottenham Hotspur",
+        "Chelsea"
+      ],
+      "answer": 3,
+      "difficulty": "hard",
+      "topic": "2026-27 season",
+      "club": null,
+      "verified": true,
+      "explanation": "Leeds also beat Newcastle 4-1 at Elland Road.",
+      "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Premier_League"
+    },
+    {
+      "id": "sea-0082",
+      "question": "Which newly promoted club beat Newcastle 4-1 at home in 2026-27?",
+      "options": [
+        "Coventry City",
+        "Ipswich Town",
+        "Sunderland",
+        "Hull City"
+      ],
+      "answer": 0,
+      "difficulty": "hard",
+      "topic": "2026-27 season",
+      "club": null,
+      "verified": true,
+      "explanation": "Newcastle had lost Eddie Howe in the summer.",
+      "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Premier_League"
+    },
+    {
+      "id": "sea-0083",
+      "question": "Which Chelsea forward was Premier League Player of the Month for August 2026?",
+      "options": [
+        "Liam Delap",
+        "Pedro Neto",
+        "Cole Palmer",
+        "João Pedro"
+      ],
+      "answer": 3,
+      "difficulty": "medium",
+      "topic": "2026-27 season",
+      "club": null,
+      "verified": true,
+      "explanation": "He joined Chelsea from Brighton in 2025.",
+      "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Premier_League"
+    },
+    {
+      "id": "sea-0084",
+      "question": "Who was Premier League Player of the Month for November 2026?",
+      "options": [
+        "Cody Gakpo",
+        "Florian Wirtz",
+        "Alexander Isak",
+        "Mohamed Salah"
+      ],
+      "answer": 1,
+      "difficulty": "medium",
+      "topic": "2026-27 season",
+      "club": null,
+      "verified": true,
+      "explanation": "Liverpool goalkeeper Alisson won Save of the Month too.",
+      "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Premier_League"
+    },
+    {
+      "id": "sea-0085",
+      "question": "Which Brighton midfielder was Premier League Player of the Month for September 2026?",
+      "options": [
+        "Yasin Ayari",
+        "Jack Hinshelwood",
+        "Pascal Groß",
+        "Kaoru Mitoma"
+      ],
+      "answer": 2,
+      "difficulty": "hard",
+      "topic": "2026-27 season",
+      "club": null,
+      "verified": true,
+      "explanation": "He had rejoined Brighton from Borussia Dortmund.",
+      "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Premier_League"
+    },
+    {
+      "id": "sea-0086",
+      "question": "Which Brighton captain won Goal of the Month for September 2026?",
+      "options": [
+        "Lewis Dunk",
+        "Pascal Groß",
+        "Danny Welbeck",
+        "Jan Paul van Hecke"
+      ],
+      "answer": 0,
+      "difficulty": "hard",
+      "topic": "2026-27 season",
+      "club": null,
+      "verified": true,
+      "explanation": "Brighton then won it again in October and November.",
+      "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Premier_League"
+    },
+    {
+      "id": "sea-0087",
+      "question": "Which Brighton player won Goal of the Month for both October and November 2026?",
+      "options": [
+        "Georginio Rutter",
+        "Pascal Groß",
+        "Kaoru Mitoma",
+        "Diego Gómez"
+      ],
+      "answer": 3,
+      "difficulty": "hard",
+      "topic": "2026-27 season",
+      "club": null,
+      "verified": true,
+      "explanation": "It was Brighton's third Goal of the Month in a row.",
+      "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Premier_League"
+    },
+    {
+      "id": "sea-0088",
+      "question": "Which Aston Villa striker was Premier League Player of the Month for October 2026?",
+      "options": [
+        "Morgan Rogers",
+        "Donyell Malen",
+        "Nicolas Jackson",
+        "Ollie Watkins"
+      ],
+      "answer": 2,
+      "difficulty": "hard",
+      "topic": "2026-27 season",
+      "club": null,
+      "verified": true,
+      "explanation": "Roberto De Zerbi was Manager of the Month.",
+      "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Premier_League"
+    },
+    {
+      "id": "sea-0089",
+      "question": "Which Newcastle winger won Goal of the Month for August 2026?",
+      "options": [
+        "Anthony Elanga",
+        "Jacob Murphy",
+        "Harvey Barnes",
+        "Anthony Gordon"
+      ],
+      "answer": 0,
+      "difficulty": "hard",
+      "topic": "2026-27 season",
+      "club": null,
+      "verified": true,
+      "explanation": "Elanga had joined Newcastle from Nottingham Forest in 2025.",
+      "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Premier_League"
+    },
+    {
+      "id": "sea-0090",
+      "question": "Which League Two club knocked Arsenal out of the League Cup in October 2026?",
+      "options": [
+        "Barnsley",
+        "Fleetwood Town",
+        "Wrexham",
+        "Bradford City"
+      ],
+      "answer": 1,
+      "difficulty": "easy",
+      "topic": "2026-27 season",
+      "club": null,
+      "verified": true,
+      "explanation": "It finished 1-1 and Fleetwood won the shoot-out.",
+      "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_EFL_Cup"
+    },
+    {
+      "id": "sea-0091",
+      "question": "Liverpool knocked which club out of the League Cup on penalties in October 2026?",
+      "options": [
+        "Everton",
+        "Arsenal",
+        "Chelsea",
+        "Newcastle United"
+      ],
+      "answer": 2,
+      "difficulty": "medium",
+      "topic": "2026-27 season",
+      "club": null,
+      "verified": true,
+      "explanation": "It finished 1-1, then 6-5 on penalties.",
+      "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_EFL_Cup"
+    },
+    {
+      "id": "sea-0092",
+      "question": "Liverpool were drawn against which club in the 2026-27 League Cup semi-finals?",
+      "options": [
+        "Manchester City",
+        "Bournemouth",
+        "Crystal Palace",
+        "Everton"
+      ],
+      "answer": 2,
+      "difficulty": "medium",
+      "topic": "2026-27 season",
+      "club": null,
+      "verified": true,
+      "explanation": "The other semi-final is Everton v Manchester City.",
+      "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_EFL_Cup"
+    },
+    {
+      "id": "sea-0093",
+      "question": "By what score did Fleetwood Town beat Arsenal on penalties in October 2026?",
+      "options": [
+        "4-2",
+        "3-1",
+        "6-5",
+        "5-3"
+      ],
+      "answer": 3,
+      "difficulty": "hard",
+      "topic": "2026-27 season",
+      "club": null,
+      "verified": true,
+      "explanation": "It was Fleetwood's first ever League Cup quarter-final.",
+      "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_EFL_Cup"
+    },
+    {
+      "id": "sea-0094",
+      "question": "Who knocked Fleetwood Town out in the 2026-27 League Cup quarter-finals?",
+      "options": [
+        "Liverpool",
+        "Crystal Palace",
+        "Manchester City",
+        "Everton"
+      ],
+      "answer": 3,
+      "difficulty": "hard",
+      "topic": "2026-27 season",
+      "club": null,
+      "verified": true,
+      "explanation": "Everton won 4-0 at Highbury Stadium.",
+      "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_EFL_Cup"
+    },
+    {
+      "id": "sea-0095",
+      "question": "Which Everton striker scored a League Cup hat-trick at Preston in August 2026?",
+      "options": [
+        "Dominic Calvert-Lewin",
+        "Beto",
+        "Thierno Barry",
+        "Iliman Ndiaye"
+      ],
+      "answer": 2,
+      "difficulty": "hard",
+      "topic": "2026-27 season",
+      "club": null,
+      "verified": true,
+      "explanation": "Everton won 4-0.",
+      "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_EFL_Cup"
+    },
+    {
+      "id": "sea-0096",
+      "question": "Manchester City beat which League One club 5-0 in the 2026-27 League Cup quarter-finals?",
+      "options": [
+        "Bolton Wanderers",
+        "Bradford City",
+        "Peterborough United",
+        "Barnsley"
+      ],
+      "answer": 1,
+      "difficulty": "hard",
+      "topic": "2026-27 season",
+      "club": null,
+      "verified": true,
+      "explanation": "Five different players scored.",
+      "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_EFL_Cup"
+    },
+    {
+      "id": "sea-0097",
+      "question": "Which club, Premier League champions in 2016, were relegated to League One in 2026?",
+      "options": [
+        "Leicester City",
+        "Oxford United",
+        "Sheffield Wednesday",
+        "Blackburn Rovers"
+      ],
+      "answer": 0,
+      "difficulty": "medium",
+      "topic": "2026-27 season",
+      "club": null,
+      "verified": true,
+      "explanation": "Oxford and Sheffield Wednesday went down with them.",
+      "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_EFL_Championship"
+    },
+    {
+      "id": "sea-0098",
+      "question": "Which three clubs were promoted from League One to the Championship for 2026-27?",
+      "options": [
+        "Lincoln, Wigan and Bolton",
+        "Lincoln, Cardiff and Bolton",
+        "Bolton, Wrexham and Lincoln",
+        "Cardiff, Barnsley and Stockport"
+      ],
+      "answer": 1,
+      "difficulty": "medium",
+      "topic": "2026-27 season",
+      "club": null,
+      "verified": true,
+      "explanation": "They replaced Oxford, Leicester and Sheffield Wednesday.",
+      "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_EFL_Championship"
+    },
+    {
+      "id": "sea-0099",
+      "question": "What changed about the Championship play-offs from 2026-27?",
+      "options": [
+        "They grew from four teams to six",
+        "The final moved to Old Trafford",
+        "They were scrapped",
+        "The final became two legs"
+      ],
+      "answer": 0,
+      "difficulty": "hard",
+      "topic": "2026-27 season",
+      "club": null,
+      "verified": true,
+      "explanation": "Places 3rd to 8th now go into the play-offs.",
+      "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_EFL_Championship"
+    },
+    {
+      "id": "sea-0100",
+      "question": "Which stadium will host the 2027 Champions League final?",
+      "options": [
+        "Wembley Stadium",
+        "Allianz Arena",
+        "Metropolitano Stadium, Madrid",
+        "San Siro"
+      ],
+      "answer": 2,
+      "difficulty": "medium",
+      "topic": "2026-27 season",
+      "club": null,
+      "verified": true,
+      "explanation": "It also hosted the 2019 final.",
+      "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_UEFA_Champions_League"
+    },
+    {
+      "id": "whu-0272",
+      "question": "Which club did West Ham sell Mateus Fernandes to for a reported £85m in July 2026?",
+      "options": [
+        "Tottenham Hotspur",
+        "Arsenal",
+        "Chelsea",
+        "Manchester United"
+      ],
+      "answer": 0,
+      "difficulty": "easy",
+      "topic": "West Ham moments",
+      "club": "west-ham",
+      "verified": true,
+      "explanation": "He had joined West Ham from Southampton in 2025.",
+      "source": "https://en.wikipedia.org/wiki/List_of_English_football_transfers_summer_2026"
+    },
+    {
+      "id": "whu-0273",
+      "question": "West Ham beat which club 6-0 at the London Stadium on 11 September 2026?",
+      "options": [
+        "Charlton Athletic",
+        "Millwall",
+        "Derby County",
+        "Wrexham"
+      ],
+      "answer": 3,
+      "difficulty": "easy",
+      "topic": "West Ham moments",
+      "club": "west-ham",
+      "verified": true,
+      "explanation": "It took them top of the Championship.",
+      "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_West_Ham_United_F.C._season"
+    },
+    {
+      "id": "whu-0274",
+      "question": "West Ham's 2026-27 Championship season was their first in that division since which season?",
+      "options": [
+        "2003-04",
+        "2012-13",
+        "2005-06",
+        "2011-12"
+      ],
+      "answer": 3,
+      "difficulty": "medium",
+      "topic": "West Ham moments",
+      "club": "west-ham",
+      "verified": true,
+      "explanation": "They won the play-off final at the end of 2011-12.",
+      "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_West_Ham_United_F.C._season"
+    },
+    {
+      "id": "whu-0275",
+      "question": "Which club did West Ham play on the opening day of 2026-27, drawing 2-2?",
+      "options": [
+        "Wolverhampton Wanderers",
+        "Sheffield United",
+        "Derby County",
+        "Burnley"
+      ],
+      "answer": 3,
+      "difficulty": "medium",
+      "topic": "West Ham moments",
+      "club": "west-ham",
+      "verified": true,
+      "explanation": "Burnley had been relegated with West Ham.",
+      "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_West_Ham_United_F.C._season"
+    },
+    {
+      "id": "whu-0276",
+      "question": "Which London club won 2-1 at the London Stadium in West Ham's first home league game of 2026-27?",
+      "options": [
+        "Millwall",
+        "Charlton Athletic",
+        "Watford",
+        "Queens Park Rangers"
+      ],
+      "answer": 1,
+      "difficulty": "medium",
+      "topic": "West Ham moments",
+      "club": "west-ham",
+      "verified": true,
+      "explanation": "It was the clubs' first league meeting since February 2007.",
+      "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_West_Ham_United_F.C._season"
+    },
+    {
+      "id": "whu-0277",
+      "question": "Which club knocked West Ham out of the League Cup in September 2026?",
+      "options": [
+        "Southampton",
+        "Portsmouth",
+        "Crystal Palace",
+        "Fulham"
+      ],
+      "answer": 3,
+      "difficulty": "medium",
+      "topic": "West Ham moments",
+      "club": "west-ham",
+      "verified": true,
+      "explanation": "Fulham won 3-2 at the London Stadium.",
+      "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_West_Ham_United_F.C._season"
+    },
+    {
+      "id": "whu-0278",
+      "question": "Who became West Ham chairman on 11 December 2026?",
+      "options": [
+        "Vanessa Gold",
+        "Daniel Křetínský",
+        "David Sullivan",
+        "Karren Brady"
+      ],
+      "answer": 1,
+      "difficulty": "medium",
+      "topic": "West Ham moments",
+      "club": "west-ham",
+      "verified": true,
+      "explanation": "He took over from Vanessa Gold.",
+      "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_West_Ham_United_F.C._season"
+    },
+    {
+      "id": "whu-0279",
+      "question": "West Ham beat which fellow relegated club 4-2 in August 2026, ending their unbeaten start?",
+      "options": [
+        "Burnley",
+        "Wolverhampton Wanderers",
+        "Sheffield United",
+        "Leicester City"
+      ],
+      "answer": 1,
+      "difficulty": "medium",
+      "topic": "West Ham moments",
+      "club": "west-ham",
+      "verified": true,
+      "explanation": "Divine Mukasa scored twice.",
+      "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_West_Ham_United_F.C._season"
+    },
+    {
+      "id": "whu-0280",
+      "question": "Which West Ham winger joined Al-Hilal for a reported £55m in July 2026?",
+      "options": [
+        "Jarrod Bowen",
+        "Luis Guilherme",
+        "Mohammed Kudus",
+        "Crysencio Summerville"
+      ],
+      "answer": 3,
+      "difficulty": "medium",
+      "topic": "West Ham players",
+      "club": "west-ham",
+      "verified": true,
+      "explanation": "West Ham sold several players after relegation.",
+      "source": "https://en.wikipedia.org/wiki/List_of_English_football_transfers_summer_2026"
+    },
+    {
+      "id": "whu-0281",
+      "question": "El Hadji Malick Diouf left West Ham for which club in August 2026?",
+      "options": [
+        "Everton",
+        "Brentford",
+        "Fulham",
+        "Crystal Palace"
+      ],
+      "answer": 1,
+      "difficulty": "medium",
+      "topic": "West Ham players",
+      "club": "west-ham",
+      "verified": true,
+      "explanation": "The reported fee was £35m.",
+      "source": "https://en.wikipedia.org/wiki/List_of_English_football_transfers_summer_2026"
+    },
+    {
+      "id": "whu-0282",
+      "question": "West Ham signed Arne Engels in summer 2026 from which club?",
+      "options": [
+        "Rangers",
+        "Celtic",
+        "Augsburg",
+        "Club Brugge"
+      ],
+      "answer": 1,
+      "difficulty": "medium",
+      "topic": "West Ham players",
+      "club": "west-ham",
+      "verified": true,
+      "explanation": "The Belgian can play in midfield or at right-back.",
+      "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_West_Ham_United_F.C._season"
+    },
+    {
+      "id": "whu-0283",
+      "question": "Where were West Ham in the Championship when Nuno Espírito Santo was sacked on 3 November 2026?",
+      "options": [
+        "12th",
+        "2nd",
+        "8th",
+        "15th"
+      ],
+      "answer": 2,
+      "difficulty": "hard",
+      "topic": "West Ham moments",
+      "club": "west-ham",
+      "verified": true,
+      "explanation": "Scott Parker was appointed the next day.",
+      "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_West_Ham_United_F.C._season"
+    },
+    {
+      "id": "whu-0284",
+      "question": "Why was West Ham's 6-0 win over Wrexham in September 2026 a club first?",
+      "options": [
+        "Six goals before half-time",
+        "Six headed goals",
+        "Six academy players started",
+        "Six different players scored"
+      ],
+      "answer": 3,
+      "difficulty": "hard",
+      "topic": "West Ham moments",
+      "club": "west-ham",
+      "verified": true,
+      "explanation": "It was also their biggest league win since April 2012.",
+      "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_West_Ham_United_F.C._season"
+    },
+    {
+      "id": "whu-0285",
+      "question": "Which Charlton captain scored an overhead kick at the London Stadium in August 2026?",
+      "options": [
+        "Lloyd Jones",
+        "Conor Coventry",
+        "Greg Docherty",
+        "Tyreece Campbell"
+      ],
+      "answer": 0,
+      "difficulty": "hard",
+      "topic": "West Ham moments",
+      "club": "west-ham",
+      "verified": true,
+      "explanation": "Charlton won 2-1.",
+      "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_West_Ham_United_F.C._season"
+    },
+    {
+      "id": "whu-0286",
+      "question": "Who hit the post with a 93rd-minute penalty in West Ham's 2-1 home defeat by Charlton in August 2026?",
+      "options": [
+        "Taty Castellanos",
+        "Konstantinos Mavropanos",
+        "Jarrod Bowen",
+        "Joël Piroe"
+      ],
+      "answer": 0,
+      "difficulty": "hard",
+      "topic": "West Ham moments",
+      "club": "west-ham",
+      "verified": true,
+      "explanation": "Former Hammer Conor Coventry had handled in the box.",
+      "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_West_Ham_United_F.C._season"
+    },
+    {
+      "id": "whu-0287",
+      "question": "Who headed in his first West Ham goal at Burnley on the opening day of 2026-27?",
+      "options": [
+        "Max Kilman",
+        "Jarrod Bowen",
+        "Konstantinos Mavropanos",
+        "Morato"
+      ],
+      "answer": 0,
+      "difficulty": "hard",
+      "topic": "West Ham moments",
+      "club": "west-ham",
+      "verified": true,
+      "explanation": "Manor Solomon also scored on his debut.",
+      "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_West_Ham_United_F.C._season"
+    },
+    {
+      "id": "whu-0288",
+      "question": "Before the League Cup tie with Fulham in September 2026, West Ham paid tribute to which former goalkeeper?",
+      "options": [
+        "Luděk Mikloško",
+        "Shaka Hislop",
+        "Phil Parkes",
+        "Robert Green"
+      ],
+      "answer": 0,
+      "difficulty": "hard",
+      "topic": "West Ham moments",
+      "club": "west-ham",
+      "verified": true,
+      "explanation": "Mikloško had died after an illness.",
+      "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_West_Ham_United_F.C._season"
+    },
+    {
+      "id": "whu-0289",
+      "question": "West Ham's 2-2 draw at Millwall in September 2026 was the clubs' which competitive meeting?",
+      "options": [
+        "100th",
+        "75th",
+        "150th",
+        "50th"
+      ],
+      "answer": 0,
+      "difficulty": "hard",
+      "topic": "West Ham moments",
+      "club": "west-ham",
+      "verified": true,
+      "explanation": "West Ham came from 2-0 down.",
+      "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_West_Ham_United_F.C._season"
+    },
+    {
+      "id": "whu-0290",
+      "question": "In September 2026 West Ham won 3-2 at which club, their first ever win at its current stadium?",
+      "options": [
+        "Middlesbrough",
+        "Derby County",
+        "Watford",
+        "Bolton Wanderers"
+      ],
+      "answer": 3,
+      "difficulty": "hard",
+      "topic": "West Ham moments",
+      "club": "west-ham",
+      "verified": true,
+      "explanation": "Their last league win at Bolton had come at Burnden Park in 1995.",
+      "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_West_Ham_United_F.C._season"
+    },
+    {
+      "id": "whu-0291",
+      "question": "Which 19-year-old scored twice as West Ham won 4-1 at Southampton in the League Cup in August 2026?",
+      "options": [
+        "Josh Ajala",
+        "Lewis Orford",
+        "Ezra Mayers",
+        "Divine Mukasa"
+      ],
+      "answer": 0,
+      "difficulty": "hard",
+      "topic": "West Ham moments",
+      "club": "west-ham",
+      "verified": true,
+      "explanation": "They were his first senior goals.",
+      "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_West_Ham_United_F.C._season"
+    },
+    {
+      "id": "whu-0292",
+      "question": "Who scored twice, including a 25-yard strike, as West Ham beat Wolves 4-2 in August 2026?",
+      "options": [
+        "Joël Piroe",
+        "Mohamadou Kanté",
+        "Jarrod Bowen",
+        "Divine Mukasa"
+      ],
+      "answer": 3,
+      "difficulty": "hard",
+      "topic": "West Ham moments",
+      "club": "west-ham",
+      "verified": true,
+      "explanation": "It was West Ham's first league win of the season.",
+      "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_West_Ham_United_F.C._season"
+    },
+    {
+      "id": "whu-0293",
+      "question": "West Ham won 6-0 away at which club on 14 October 2026?",
+      "options": [
+        "Cardiff City",
+        "Bolton Wanderers",
+        "Lincoln City",
+        "Wrexham"
+      ],
+      "answer": 2,
+      "difficulty": "hard",
+      "topic": "West Ham moments",
+      "club": "west-ham",
+      "verified": true,
+      "explanation": "Lincoln had just been promoted from League One.",
+      "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_West_Ham_United_F.C._season"
+    },
+    {
+      "id": "whu-0294",
+      "question": "Which Cardiff player scored a hat-trick in a 3-3 draw with West Ham in November 2026?",
+      "options": [
+        "Callum Robinson",
+        "Jack Moylan",
+        "Yousef Salech",
+        "Rubin Colwill"
+      ],
+      "answer": 1,
+      "difficulty": "hard",
+      "topic": "West Ham moments",
+      "club": "west-ham",
+      "verified": true,
+      "explanation": "The game was played on 4 November 2026.",
+      "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_EFL_Championship"
+    },
+    {
+      "id": "whu-0295",
+      "question": "Adama Boiro joined West Ham on loan on deadline day 2026 from which club?",
+      "options": [
+        "Osasuna",
+        "Athletic Bilbao",
+        "Real Sociedad",
+        "Villarreal"
+      ],
+      "answer": 1,
+      "difficulty": "hard",
+      "topic": "West Ham players",
+      "club": "west-ham",
+      "verified": true,
+      "explanation": "The Spaniard plays at left-back.",
+      "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_West_Ham_United_F.C._season"
+    },
+    {
+      "id": "whu-0296",
+      "question": "James Ward-Prowse rejoined which former club permanently in summer 2026?",
+      "options": [
+        "Nottingham Forest",
+        "Leicester City",
+        "Southampton",
+        "Celtic"
+      ],
+      "answer": 2,
+      "difficulty": "hard",
+      "topic": "West Ham players",
+      "club": "west-ham",
+      "verified": true,
+      "explanation": "He had been at Southampton from the age of eight.",
+      "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_West_Ham_United_F.C._season"
+    },
+    {
       "id": "brighton-0001",
       "question": "What is Brighton's nickname?",
       "options": [
