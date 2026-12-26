@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { Host, cleanSettings, type Content } from "./host";
-import { redact, onlyClocks } from "./protocol";
+import { addResult, fromSide, onlyClocks, pairKey, redact } from "./protocol";
 import { ONLINE_CLUE_MS, startMatch, step, type Match } from "../game/match";
 import { newGame } from "../game/rules";
 import type { Color, Difficulty, Question } from "../game/types";
@@ -281,5 +281,27 @@ describe("online host: draws and rematches", () => {
     expect(next.colorOf(white)).toBeNull();
     expect(next.colorOf(host.view("black", 2000).rematch!.token)).toBe("white");
     expect(next.colorOf(black)).toBeNull();
+  });
+});
+
+describe("online: the running score", () => {
+  it("is kept by name, whoever's White, and capitals don't matter", () => {
+    let t = addResult(null, "Freddie", "Ryan", "Ryan", 0);
+    t = addResult(t, "ryan ", "FREDDIE", "FREDDIE", 0);
+    t = addResult(t, "Ryan", "Freddie", null, 0);
+    expect(pairKey("Freddie", "Ryan")).toBe(pairKey(" ryan", "freddie"));
+    expect(fromSide(t, "Freddie", "Ryan")).toEqual({ you: 1, them: 1, draws: 1 });
+  });
+
+  it("a finished match is handed over for the score once, and both sides see it from their side", () => {
+    const { host } = room();
+    host.connect("white", 1000); host.connect("black", 1000);
+    act(host, "black", { type: "resign" }, 1100);
+    expect(host.resultToRecord()).toEqual({ a: "Freddie", b: "Ryan", winner: "Freddie" });
+    host.s.h2hDone = true;
+    host.s.h2h = addResult({ wins: { freddie: 2, ryan: 4 }, draws: 1, at: 0 }, "Freddie", "Ryan", "Freddie", 0);
+    expect(host.resultToRecord()).toBeNull();
+    expect(host.view("white", 0).h2h).toEqual({ you: 3, them: 4, draws: 1 });
+    expect(host.status("black").h2h).toEqual({ you: 4, them: 3, draws: 1 });
   });
 });

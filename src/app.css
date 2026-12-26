@@ -932,3 +932,5 @@ button.htp-power:focus-visible, .htp-close:focus-visible { outline: 3px solid #1
 .online-offer button { font: inherit; font-weight: 700; padding: 4px 12px; border-radius: 10px; border: 2px solid #18304a; background: #fff; color: #18304a; cursor: pointer; }
 .online-offer button:first-of-type { background: #2e9d4f; color: #fff; }
 .online-rematch { margin-top: 6px; display: grid; }
+.online-h2h { font-weight: 700; color: #1f5fbf; margin: 0; }
+.online-rematch .online-h2h { text-align: center; font-size: 14px; }

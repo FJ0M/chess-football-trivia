@@ -16,6 +16,7 @@ import { WhoAmIBank, type WhoAmI } from "../game/whoami";
 import type { Color, PromoRole, Question } from "../game/types";
 import {
   PLAYER_ACTIONS, onlineOptions, onlyClocks, redact,
+  fromSide, type Tally,
   type ClientMessage, type CreateRequest, type JoinRequest, type OnlineSettings, type RoomInfo, type RoomStatus, type View,
 } from "./protocol";
 import { TIME_CONTROLS } from "../game/powerups";
@@ -69,6 +70,9 @@ export interface RoomState {
   drawOffer?: Color | null;
   /** At full time: who wants a rematch, and once both do, the new match. */
   rematch?: { want: Color[]; id?: string; tokens?: Record<Color, string> };
+  /** The two players' running score (from the server's ledger), and whether this match is in it yet. */
+  h2h?: Tally | null;
+  h2hDone?: boolean;
 }
 
 /** The questions and "Who am I?" sets (loaded once per server, shared by every match on it). */
@@ -278,6 +282,7 @@ export class Host {
       yourMove: !!m && !o && actorOf(m) === color, over: !!o,
       ...(o ? { result: winner ? (winner === color ? "won" : "lost") : "drawn" } : {}),
       moves: m ? Math.ceil(m.game.history.length / 2) : 0,
+      h2h: this.h2h(color),
       updatedAt: this.s.updatedAt || now,
     } as RoomStatus;
   }
@@ -289,7 +294,22 @@ export class Host {
       drawOffer: this.s.drawOffer ?? null, rematchWant: this.s.rematch?.want ?? [],
       // In the rematch the colours swap: your seat there is the other colour.
       rematch: this.s.rematch?.id && this.s.rematch.tokens ? { id: this.s.rematch.id, token: this.s.rematch.tokens[color], color: other(color) } : null,
+      h2h: this.h2h(color),
     };
+  }
+
+  /** The running score from one side (null until both have joined). */
+  h2h(color: Color) {
+    const me = this.s.seats[color], them = this.s.seats[other(color)];
+    return me && them ? fromSide(this.s.h2h ?? { wins: {}, draws: 0, at: 0 }, me.name, them.name) : null;
+  }
+
+  /** Full time, not yet in the running score: the winner's name (null for a draw), for the ledger. */
+  resultToRecord(): { a: string; b: string; winner: string | null } | null {
+    const o = this.s.match?.game.outcome;
+    if (!o || this.s.h2hDone) return null;
+    const w = this.s.seats.white!.name, b = this.s.seats.black!.name;
+    return { a: w, b, winner: "winner" in o ? (o.winner === "white" ? w : b) : null };
   }
 
   // ------------------------------------------------------------ the engine

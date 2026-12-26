@@ -18,6 +18,23 @@ Online only, a "Who am I?" has a timer again: a new clue every 15 seconds (`ONLI
 - Manager's Tip and Scout Report need the chess engine, which runs on the phone of whoever used them: the server asks that phone and waits.
 - Questions you've already had on your phone are sent when you make or join a match, so they don't come up again.
 
+## Your-move notifications
+
+**Play online → Your-move alerts → Turn on.** The server sends a notification when it becomes your move (or your kick, or your question), when your mate joins, offers a draw or asks for a rematch, and at full time, but only while you don't have the match open. Tapping it opens the match.
+
+- iPhone and iPad: web apps only get notifications from the Home Screen (iOS 16.4 or later). In Safari the app says so: Share → Add to Home Screen, then open it from there and turn alerts on. The Home Screen app keeps its own storage, so matches started in Safari stay in Safari.
+- The messages are encrypted for the phone (RFC 8291) and signed with the server's VAPID key (RFC 8292), all with WebCrypto in `src/online/webpush.ts`. The encryption test is the RFC's own worked example. The keys are made once and kept by the `Ledger` Durable Object.
+- Each seat keeps up to four phones' subscriptions; one the push service says has gone is dropped.
+
+## Draws and rematches
+
+- **Offer draw** asks your mate on their phone (Accept / No thanks). The offer lapses when a move is made. With trivia on, an agreed draw goes to a Penalty Shootout, as in Pass and Play.
+- At full time, **Rematch**: once both ask, a new match starts with the same rules and colours swapped (a new Chess960 position if it's Chess960), and both phones go straight to it.
+
+## Head to head
+
+The server keeps a running score for each pair of players, by **name** (capitals, accents and spaces don't matter): wins each and draws, across every online match, live or taking turns. It shows at full time and on Play online. Because there are no accounts, names are what tie matches together: play under the same names and it carries on, whichever phone or browser you use (Safari or the Home Screen app). A different name starts a new score, and anyone else playing under the same two names would add to it.
+
 Online games go in Game history with their replay. They don't change your ratings or badges (those are for games against the bots).
 
 ## Hosting
@@ -26,7 +43,3 @@ Cloudflare's free plan covers it (Durable Objects on the SQLite backend). The de
 
 One-off setup in Cloudflare: open Workers & Pages once (and pick a `workers.dev` subdomain if asked), create an API token from the **Edit Cloudflare Workers** template, and add it plus the account ID as the repo's Actions secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
 
-## Not yet
-
-- A notification when it's your move in a taking-turns match (Web Push; on iPhone it needs the app added to the Home Screen).
-- Offering a draw online, and a rematch button.

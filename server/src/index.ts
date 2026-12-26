@@ -13,7 +13,7 @@
 import { DurableObject } from "cloudflare:workers";
 import { Host, randomToken, type Content, type Notice, type Out, type RoomState } from "../../src/online/host";
 import { cleanSubscription, makeVapidKeys, sendPush, type VapidKeys } from "../../src/online/webpush";
-import type { ClientMessage, CreateRequest, JoinRequest, ServerMessage } from "../../src/online/protocol";
+import { addResult, pairKey, type ClientMessage, type CreateRequest, type JoinRequest, type ServerMessage, type Tally } from "../../src/online/protocol";
 import type { Color, Question } from "../../src/game/types";
 import type { WhoAmI } from "../../src/game/whoami";
 import type { Action } from "../../src/game/match";
@@ -151,6 +151,7 @@ export class Room extends DurableObject<Env> {
       const seat = host.join(req, now);
       if (!seat) return json({ error: "Someone's already taken that seat" }, 409);
       this.notify(host.joinedNotice());
+      await this.loadScore();
       await this.save(true);
       // The inviter may be waiting on the link screen: kick off.
       this.broadcast({ changed: true, fx: [{ kind: "sfx", sound: "kickoff" }], later: [], lookup: null, notify: [] });
@@ -241,7 +242,32 @@ export class Room extends DurableObject<Env> {
     await this.load();
     if (this.host) return;
     this.host = new Host(state, loadContent);
+    await this.loadScore();
     await this.save(true);
+  }
+
+  private ledger() { return this.env.LEDGER.get(this.env.LEDGER.idFromName("scores")); }
+  private pair(): string | null {
+    const s = this.host?.s;
+    return s?.seats.white && s.seats.black ? pairKey(s.seats.white.name, s.seats.black.name) : null;
+  }
+  /** The two players' running score so far, for the match screen and the list. */
+  private async loadScore() {
+    const key = this.pair();
+    if (key && this.host) this.host.s.h2h = await this.ledger().tally(key).catch(() => null);
+  }
+  /** Full time: the result goes into the running score (once). */
+  private async recordScore() {
+    const host = this.host;
+    const r = host?.resultToRecord();
+    const key = this.pair();
+    if (!host || !r || !key) return;
+    host.s.h2hDone = true;
+    try {
+      host.s.h2h = await this.ledger().record(key, r.a, r.b, r.winner);
+    } catch { host.s.h2hDone = false; return; }
+    await this.save(true);
+    this.broadcast({ changed: true, fx: [], later: [], lookup: null, notify: [] });
   }
 
   /** Sends notifications to the phones of players who are away (and forgets phones that have unsubscribed). */
@@ -265,6 +291,7 @@ export class Room extends DurableObject<Env> {
     if (out.lookup) for (const [ws, c] of this.sockets) if (c === out.lookup.color) this.send(ws, { t: "lookup", e: out.lookup });
     if (out.notify.length) this.notify(out.notify);
     if (out.rematch) void this.startRematch();
+    if (host.s.match?.game.outcome && !host.s.h2hDone) void this.recordScore();
     for (const l of out.later) setTimeout(() => this.host && this.carryOut(this.host.later(l.action as Action, Date.now())), l.delayMs);
     if (out.changed) void this.save(true);
     else if (host.running()) void this.save();
@@ -273,8 +300,17 @@ export class Room extends DurableObject<Env> {
   }
 }
 
-/** Things kept once for the whole server: the notification keys. */
+/** Things kept once for the whole server: the notification keys, and each pair of players' running score. */
 export class Ledger extends DurableObject<Env> {
+  async tally(key: string): Promise<Tally | null> {
+    return (await this.ctx.storage.get<Tally>(`h2h:${key}`)) ?? null;
+  }
+  async record(key: string, a: string, b: string, winner: string | null): Promise<Tally> {
+    const t = addResult(await this.tally(key), a, b, winner, Date.now());
+    await this.ctx.storage.put(`h2h:${key}`, t);
+    return t;
+  }
+
   async vapidKeys(): Promise<VapidKeys> {
     let keys = await this.ctx.storage.get<VapidKeys>("vapid");
     if (!keys) {

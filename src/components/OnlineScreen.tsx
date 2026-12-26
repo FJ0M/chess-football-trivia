@@ -17,7 +17,7 @@ import {
   createRoom, forgetGame, inviteLink, joinRoom, loadGames, loadOnlineName, onlineAvailable, rememberGame, roomInfo, roomStatus, saveOnlineName, seenIds,
   type MyGame,
 } from "../online/client";
-import type { OnlineKind, RoomInfo, RoomStatus } from "../online/protocol";
+import type { HeadToHead, OnlineKind, RoomInfo, RoomStatus } from "../online/protocol";
 import { useOnlineGame } from "../online/useOnlineGame";
 import { pushState, signUpMatch, turnOffPush, turnOnPush, type PushState } from "../online/push";
 
@@ -28,6 +28,13 @@ function lastClub(): string {
 }
 
 const KIND_TEXT: Record<OnlineKind, string> = { live: "Live", turns: "Taking turns" };
+
+/** "Head to head: you 3, Ryan 1, 2 drawn" (every online match under your two names). */
+export function scoreLine(h: HeadToHead, opp: string): string {
+  const played = h.you + h.them + h.draws;
+  if (!played) return `First match against ${opp}`;
+  return `Head to head: you ${h.you}, ${opp} ${h.them}${h.draws ? `, ${h.draws} drawn` : ""}`;
+}
 
 // ---------------------------------------------------------------- the lobby
 
@@ -68,6 +75,14 @@ function MyGames({ onOpen, onNew, onBack }: { onOpen: (g: MyGame) => void; onNew
   // Your move first, then waiting on them, then finished.
   const rank = (g: MyGame) => { const s = status[g.id]; return typeof s === "object" ? (s.over ? 2 : s.yourMove ? 0 : 1) : 1; };
   const sorted = [...games].sort((a, b) => rank(a) - rank(b) || b.createdAt - a.createdAt);
+  // The latest running score with each opponent (an older match only knows the score as it was then).
+  const best = new Map<string, HeadToHead>();
+  for (const st of Object.values(status)) {
+    if (typeof st !== "object" || !st.opponent || !st.h2h) continue;
+    const n = (h: HeadToHead) => h.you + h.them + h.draws;
+    const cur = best.get(st.opponent);
+    if (n(st.h2h) > 0 && (!cur || n(st.h2h) > n(cur))) best.set(st.opponent, st.h2h);
+  }
   return (
     <section className="setup online" aria-labelledby="online-title">
       <ScreenHead id="online-title" title="Play online" onBack={onBack} />
@@ -91,6 +106,7 @@ function MyGames({ onOpen, onNew, onBack }: { onOpen: (g: MyGame) => void; onNew
                 <b>{typeof s === "object" && s.opponent ? `vs ${s.opponent}` : g.opponent ? `vs ${g.opponent}` : "Invite sent"}</b>
                 <span>{KIND_TEXT[g.kind]} · {g.color === "white" ? "White" : "Black"}{typeof s === "object" && s.moves ? ` · move ${s.moves}` : ""}</span>
                 <small>{line}</small>
+                {typeof s === "object" && s.opponent && best.get(s.opponent) && <small className="online-h2h">{scoreLine(best.get(s.opponent)!, s.opponent)}</small>}
               </button>
               {(s === "gone" || (typeof s === "object" && s.over)) && <button type="button" className="ghost" aria-label="Remove from the list" onClick={() => drop(g.id)}>×</button>}
             </li>
@@ -292,6 +308,7 @@ export function OnlineMatch({ entry, onFinish, onExit, onLive, onOpen, ...rest }
     const want = view.rematchWant;
     const overExtra = (
       <div className="online-rematch">
+        {view.h2h && <p className="online-h2h">{scoreLine(view.h2h, opp)}</p>}
         {want.includes(me) ? <p className="fine" role="status">Rematch asked for. Waiting for {opp}…</p> : (
           <button type="button" className="cta" onClick={() => send({ t: "rematch" })}>{want.length ? `${opp} wants a rematch: play again` : "Rematch (swap colours)"}</button>
         )}
