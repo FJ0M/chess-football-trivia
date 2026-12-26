@@ -13,6 +13,7 @@ import { seasonResult, type SetupChoice } from "./game/match";
 import type { GameState } from "./game/types";
 import { clearMatch, loadMatch, matchLabel, type SavedMatch } from "./game/savedMatch";
 import { RulesScreen } from "./components/HowToPlay";
+import { DailyScreen } from "./components/DailyScreen";
 import { SeasonScreen } from "./components/SeasonScreen";
 import { applyResult, honourOf, loadSeason, saveSeason } from "./game/season";
 import { SettingsPanel } from "./components/SettingsPanel";
@@ -30,7 +31,7 @@ const BUZZ: Partial<Record<SfxName, number | number[]>> = { capture: 25, bigCapt
 export function App() {
   const [settings, setSettings] = useState<Settings>(() => loadSettings());
   const [open, setOpen] = useState(false);
-  const [screen, setScreen] = useState<"menu" | "play" | "setup" | "season" | "game" | "achievements" | "rules">("menu");
+  const [screen, setScreen] = useState<"menu" | "play" | "setup" | "season" | "game" | "achievements" | "rules" | "daily">("menu");
   const [tab, setTab] = useState<AchievementsTab>("cabinet");
   const [mode, setMode] = useState<"bot" | "local">("bot");
   const [setup, setSetup] = useState<SetupChoice | null>(null);
@@ -121,7 +122,7 @@ export function App() {
       {screen === "menu" && <MainMenu
         resume={saved ? { label: matchLabel(saved), onResume: () => { setSetup(saved.setup); setResume(saved); setGameKey((k) => k + 1); setPaused(true); setScreen("game"); } } : undefined}
         onPlay={() => setScreen("play")} onAchievements={() => setScreen("achievements")} onScores={() => { setTab("scores"); setScreen("achievements"); }} onSettings={() => setOpen(true)} />}
-      {screen === "play" && <PlayMenu onPick={(m) => { setMode(m); setScreen("setup"); }} onSeason={() => setScreen("season")} onRules={() => setScreen("rules")} onBack={() => setScreen("menu")} />}
+      {screen === "play" && <PlayMenu onPick={(m) => { setMode(m); setScreen("setup"); }} onSeason={() => setScreen("season")} onDaily={() => setScreen("daily")} onRules={() => setScreen("rules")} onBack={() => setScreen("menu")} />}
       {screen === "setup" && <SetupScreen mode={mode} onBack={() => setScreen("play")} onStart={start} />}
       {screen === "season" && <SeasonScreen onBack={() => setScreen("play")} onStart={start} />}
       {screen === "achievements" && (() => {
@@ -131,6 +132,7 @@ export function App() {
         if (tab === "history") return <HistoryScreen onBack={back} head={head} />;
         return <CabinetScreen onBack={back} head={head} />;
       })()}
+      {screen === "daily" && <DailyScreen styleId={style.id} play={play} onBack={() => setScreen("play")} />}
       {screen === "rules" && <RulesScreen onBack={() => setScreen("play")} />}
       {screen === "game" && setup && (
         <GameScreen key={gameKey} resume={resume} style={style} play={play} setup={setup} view={settings.passAndPlayView} motion={!settings.reduceMotion} commentary={settings.commentary} paused={paused || open}

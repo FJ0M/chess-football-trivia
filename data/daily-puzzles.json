@@ -1,0 +1,2221 @@
+{
+"note": "Built by tools/build_daily_puzzles.py. Append only: the day's puzzle is its index.",
+"puzzles": [
+{
+"fen": "3r2k1/pp3pp1/3n3p/3p4/Pq1P4/1P1Q1P1P/3B1KP1/R3r3 b - - 1 24",
+"moves": [
+"b4d2",
+"d3d2",
+"e1a1"
+],
+"kind": "advantage",
+"length": 2
+},
+{
+"fen": "3r4/pq3Ppk/8/1prNQP1B/4K3/3P3P/1p6/1R6 w - - 0 38",
+"moves": [
+"h5g6",
+"h7h8",
+"e5e8",
+"d8e8",
+"f7e8q"
+],
+"kind": "mate",
+"length": 3
+},
+{
+"fen": "r4rk1/p1q3p1/1p2pp1p/8/1n1P1N1P/4BN2/1P2BP1K/1R3R2 b - - 3 23",
+"moves": [
+"b4d5"
+],
+"kind": "advantage",
+"length": 1
+},
+{
+"fen": "5k2/6R1/5p2/5N1p/4n2P/8/1r4PK/8 b - - 1 47",
+"moves": [
+"b2f2"
+],
+"kind": "advantage",
+"length": 1
+},
+{
+"fen": "5R2/8/8/2pp4/p7/P7/4K2p/6k1 b - - 5 63",
+"moves": [
+"h2h1q"
+],
+"kind": "material",
+"length": 1
+},
+{
+"fen": "2k5/7R/8/2P3p1/4B3/1p2P3/3r4/3b2K1 b - - 1 36",
+"moves": [
+"d1c2"
+],
+"kind": "advantage",
+"length": 1
+},
+{
+"fen": "r1b1k1nr/ppp3pp/1n6/4N3/1bB1P2q/8/PPPN1PPP/R1BQK2R b KQkq - 0 10",
+"moves": [
+"b6c4"
+],
+"kind": "material",
+"length": 1
+},
+{
+"fen": "8/5p2/8/2kBK3/2b5/5P2/8/3r4 b - - 5 79",
+"moves": [
+"c4d5"
+],
+"kind": "material",
+"length": 1
+},
+{
+"fen": "rnbq1rk1/p4ppp/1p1ppn2/2b5/8/PP2PN2/2P1BPPP/RNBQ1RK1 w - - 0 9",
+"moves": [
+"b3b4"
+],
+"kind": "advantage",
+"length": 1
+},
+{
+"fen": "2R1k2r/7P/3q1p2/p3P3/3P4/6P1/P4P2/6K1 b - - 0 36",
+"moves": [
+"d6d8",
+"c8d8",
+"e8d8"
+],
+"kind": "advantage",
+"length": 2
+},
+{
+"fen": "5r1k/5npp/p4p2/q2Bp3/4P2P/P2Q4/5PPK/3R4 w - - 6 38",
+"moves": [
+"d5f7"
+],
+"kind": "material",
+"length": 1
+},
+{
+"fen": "6Q1/2R5/8/8/7p/7P/1K3k2/5q2 w - - 2 79",
+"moves": [
+"c7f7"
+],
+"kind": "advantage",
+"length": 1
+},
+{
+"fen": "7r/4kpp1/1pBrpn1p/1P6/N4Q1b/1P1P3q/P3KP2/R4R2 b - - 6 29",
+"moves": [
+"h3d3"
+],
+"kind": "advantage",
+"length": 1
+},
+{
+"fen": "8/4rpk1/p1B3pQ/1p6/2p5/2Pp3P/2P3P1/1qBK4 b - - 2 37",
+"moves": [
+"g7g8"
+],
+"kind": "advantage",
+"length": 1
+},
+{
+"fen": "5rk1/2R5/1R6/8/1pp5/7r/1PK5/8 b - - 1 61",
+"moves": [
+"h3h2",
+"c2b1",
+"h2h1",
+"b1a2",
+"f8a8",
+"c7a7",
+"a8a7"
+],
+"kind": "material",
+"length": 4
+},
+{
+"fen": "r3n2r/p6p/2p3pk/6q1/2B1PR2/2Q1P2b/PP1N2P1/R5K1 w - - 1 23",
+"moves": [
+"c4f1"
+],
+"kind": "advantage",
+"length": 1
+},
+{
+"fen": "3r3k/1p3pp1/1b1r2qp/n1p5/P3B3/B1RPP3/5PPP/1Q1R2K1 b - - 0 29",
+"moves": [
+"g6e4"
+],
+"kind": "material",
+"length": 1
+},
+{
+"fen": "6r1/6pk/p2r1p1p/1b1PpP1q/4P1N1/5QR1/3R2P1/6K1 w - - 3 47",
+"moves": [
+"g4f6"
+],
+"kind": "advantage",
+"length": 1
+},
+{
+"fen": "1k4Q1/p6p/1r4p1/8/3B4/2P1bq2/1P4rP/R6K b - - 4 31",
+"moves": [
+"b8b7"
+],
+"kind": "advantage",
+"length": 1
+},
+{
+"fen": "3rrbk1/1pN2p2/6p1/p3pNQn/P3P3/1qP2P2/1P1R3P/3R3K w - - 1 32",
+"moves": [
+"d2d8"
+],
+"kind": "advantage",
+"length": 1
+},
+{
+"fen": "rn1qk2r/4bppp/1pP1pn2/3b4/p2P4/P3PN2/1BQN1PPP/R3KB1R w KQkq - 0 13",
+"moves": [
+"c6c7"
+],
+"kind": "advantage",
+"length": 1
+},
+{
+"fen": "3k4/3P4/1K5p/4p3/7P/5bP1/2B5/8 b - - 6 51",
+"moves": [
+"e5e4"
+],
+"kind": "advantage",
+"length": 1
+},
+{
+"fen": "8/5p1k/3q2p1/r1rp3p/1Q2p3/4P2P/5PP1/R2R2K1 b - - 4 34",
+"moves": [
+"a5a1",
+"d1a1",
+"c5c1",
+"a1c1",
+"d6b4"
+],
+"kind": "material",
+"length": 3
+},
+{
+"fen": "8/4bp2/P4k1p/2rR4/8/5B1P/7K/8 w - - 10 71",
+"moves": [
+"a6a7",
+"c5c2",
+"h2g3",
+"c2a2",
+"d5d7",
+"e7d6",
+"d7d6"
+],
+"kind": "material",
+"length": 4
+},
+{
+"fen": "2r1r1k1/1p1b1pp1/p2p3p/4p3/PqNP4/1P1Q4/2P2PPP/RR4K1 w - - 1 21",
+"moves": [
+"c2c3"
+],
+"kind": "advantage",
+"length": 1
+},
+{
+"fen": "8/4q1p1/b2k4/7Q/p2B3P/5P2/6P1/6K1 w - - 2 56",
+"moves": [
+"d4c5"
+],
+"kind": "advantage",
+"length": 1
+},
+{
+"fen": "3r1rk1/pbp3p1/1p1pP3/3P1pp1/1B6/1P4P1/1P1R1P1P/4R1K1 w - - 1 25",
+"moves": [
+"e6e7"
+],
+"kind": "advantage",
+"length": 1
+},
+{
+"fen": "8/8/5k2/4n1b1/4R2p/6r1/2B5/7K b - - 25 68",
+"moves": [
+"e5f3",
+"e4e1",
+"f3e1"
+],
+"kind": "material",
+"length": 2
+},
+{
+"fen": "8/5pk1/4p1p1/r2n3p/1p6/p4NPP/PPR2P2/7K b - - 1 34",
+"moves": [
+"b4b3"
+],
+"kind": "advantage",
+"length": 1
+},
+{
+"fen": "r1b1r1k1/p2p1ppp/1p2pq2/2n5/1PP1n3/P3PN2/3B1PPP/R2QKB1R b KQ - 2 13",
+"moves": [
+"c5b3",
+"a1a2",
+"b3d2"
+],
+"kind": "advantage",
+"length": 2
+},
+{
+"fen": "3r2k1/p4p2/4ppnP/1Pp1q3/P1Pb4/6N1/4QP1P/2BR2K1 b - - 1 35",
+"moves": [
+"e5e2",
+"g3e2",
+"d4f2",
+"g1f2",
+"d8d1"
+],
+"kind": "material",
+"length": 3
+},
+{
+"fen": "2r3k1/r4p2/3q2p1/4n2p/P1BpP3/1P4Q1/6PP/1RR3K1 w - - 10 39",
+"moves": [
+"c4f7",
+"a7f7",
+"c1c8"
+],
+"kind": "material",
+"length": 2
+},
+{
+"fen": "r4rk1/1pq2pp1/p1n2n1p/2p5/P1N2Bb1/2PP2P1/1P2Q1BP/R4RK1 w - - 1 19",
+"moves": [
+"e2g4",
+"f6g4",
+"f4c7"
+],
+"kind": "material",
+"length": 2
+},
+{
+"fen": "6k1/1p4r1/p6p/3PR3/7r/P4Pp1/1P4K1/6R1 b - - 3 35",
+"moves": [
+"h4h2",
+"g2f1",
+"h2f2"
+],
+"kind": "advantage",
+"length": 2
+},
+{
+"fen": "5rk1/p1pq4/1p5p/1P1p4/2n3p1/P5N1/4QPPP/3R2K1 w - - 1 35",
+"moves": [
+"e2c4",
+"d5c4",
+"d1d7"
+],
+"kind": "material",
+"length": 2
+},
+{
+"fen": "r1b2rk1/pp1n1pp1/1b3n2/q2Pp2p/7P/P1N1P3/1P1BNPP1/R2QKB1R w KQ - 3 11",
+"moves": [
+"b2b4",
+"a5d5",
+"c3d5"
+],
+"kind": "material",
+"length": 2
+},
+{
+"fen": "r7/1p4k1/p1nP4/6q1/1PPnQN1p/8/P5PP/R5K1 b - - 2 29",
+"moves": [
+"g5f4"
+],
+"kind": "material",
+"length": 1
+},
+{
+"fen": "r2r4/4q1bk/ppn1pnpp/2ppp3/P3P3/3PB2P/1PPNBPP1/1R1Q1RK1 b - - 5 20",
+"moves": [
+"d5d4"
+],
+"kind": "advantage",
+"length": 1
+},
+{
+"fen": "rnb2knr/p1p2pp1/1p2p3/3p3p/P2P1q2/B1P1P3/2P2PPP/R3KBNR b KQ - 1 10",
+"moves": [
+"f4d6",
+"a3d6",
+"c7d6"
+],
+"kind": "advantage",
+"length": 2
+},
+{
+"fen": "8/4k3/2r5/4B1K1/5N2/1p4P1/8/8 b - - 9 56",
+"moves": [
+"c6c5"
+],
+"kind": "advantage",
+"length": 1
+},
+{
+"fen": "1Q4k1/5pp1/2N1pn1p/8/2P5/4P2P/6P1/r2q1BK1 b - - 4 42",
+"moves": [
+"g8h7"
+],
+"kind": "advantage",
+"length": 1
+},
+{
+"fen": "q5k1/5ppp/p4n2/8/3p1P1P/1N3rP1/P1R5/5QK1 w - - 0 38",
+"moves": [
+"f1f3"
+],
+"kind": "material",
+"length": 1
+},
+{
+"fen": "3r4/8/5pk1/6p1/PP6/4P2p/7P/2KR4 b - - 0 37",
+"moves": [
+"d8d1",
+"c1d1",
+"g5g4"
+],
+"kind": "advantage",
+"length": 2
+},
+{
+"fen": "2bQ1bk1/2B1n1p1/6q1/1p3p2/2Pp1P1P/PP4r1/5RB1/6K1 b - - 2 34",
+"moves": [
+"c8b7"
+],
+"kind": "advantage",
+"length": 1
+},
+{
+"fen": "6k1/8/7p/p1p1rpp1/P7/2P2q1P/1P3B2/3R1QK1 w - - 2 37",
+"moves": [
+"f1c4"
+],
+"kind": "advantage",
+"length": 1
+},
+{
+"fen": "1rr2qk1/1b3pp1/p1nbp2p/1pp5/4P3/PPQ1P2P/1B2BPP1/2RRN1K1 w - - 2 22",
+"moves": [
+"d1d6"
+],
+"kind": "material",
+"length": 1
+},
+{
+"fen": "rnbq1rk1/1ppp1ppp/4pn2/8/pbPP4/1PN1PNP1/PB3P1P/R2QKB1R b KQ - 0 8",
+"moves": [
+"a4a3",
+"b2c1",
+"b4c3"
+],
+"kind": "material",
+"length": 2
+},
+{
+"fen": "8/5pk1/4p1p1/2R1P2p/3p1PbP/4b1P1/8/1B2K3 b - - 59 71",
+"moves": [
+"d4d3",
+"b1d3",
+"e3c5"
+],
+"kind": "material",
+"length": 2
+},
+{
+"fen": "r5k1/2Q3p1/p3p1qp/2Bb4/1P1P3P/p5p1/2PR4/2R3K1 b - - 0 36",
+"moves": [
+"g6e4",
+"c7g3",
+"e4h1",
+"g1f2",
+"h1c1"
+],
+"kind": "material",
+"length": 3
+},
+{
+"fen": "r2k3r/pp1Pp1b1/8/1Bp2p2/5Bn1/P2P2P1/1P4K1/3RR3 b - - 1 28",
+"moves": [
+"h8h2"
+],
+"kind": "advantage",
+"length": 1
+},
+{
+"fen": "2r1rbk1/5p1p/6p1/8/1PN2p2/2Q4P/3RqPP1/2R3K1 b - - 5 27",
+"moves": [
+"c8c4",
+"d2e2",
+"c4c3",
+"c1c3",
+"e8e2"
+],
+"kind": "material",
+"length": 3
+},
+{
+"fen": "5R2/Q5pp/2p1p3/1p4kP/4n1P1/8/5K2/1q5R w - - 5 50",
+"moves": [
+"f2g2"
+],
+"kind": "advantage",
+"length": 1
+},
+{
+"fen": "3r4/7Q/5kp1/P1p5/6K1/3r3P/P5P1/8 b - - 6 40",
+"moves": [
+"d8d4"
+],
+"kind": "mate",
+"length": 1
+},
+{
+"fen": "1rb1qrk1/2p3pp/1p1p1n2/4Pp2/PnP5/5NP1/1Q2PPBP/R3K2R b KQ - 0 16",
+"moves": [
+"c7c5"
+],
+"kind": "advantage",
+"length": 1
+},
+{
+"fen": "3R4/1r4K1/7P/8/1p2k3/8/8/8 w - - 8 66",
+"moves": [
+"g7g8",
+"b7b5",
+"h6h7"
+],
+"kind": "advantage",
+"length": 2
+},
+{
+"fen": "2r2rk1/ppq2pbp/n5p1/3n1b2/1P2p3/PQ2P2P/1B1N1PP1/RN1R1BK1 w - - 2 20",
+"moves": [
+"b2g7"
+],
+"kind": "advantage",
+"length": 1
+},
+{
+"fen": "rnb2k1r/pp2ppbp/5np1/3q4/Q7/P2B1N1P/1P3pP1/RNBR3K b - - 1 12",
+"moves": [
+"d5d3"
+],
+"kind": "material",
+"length": 1
+},
+{
+"fen": "8/4k3/3N4/2B3p1/5pP1/3b1P2/1b3K2/8 w - - 8 68",
+"moves": [
+"d6c4",
+"e7e6",
+"c4b2"
+],
+"kind": "material",
+"length": 2
+},
+{
+"fen": "2k5/pp6/7p/3p1p1P/1P3P1N/2B2RP1/4rq2/3K4 b - - 4 37",
+"moves": [
+"f2h2"
+],
+"kind": "advantage",
+"length": 1
+},
+{
+"fen": "4r1k1/3q1pp1/pp3bBR/r2pn3/5Q2/B1P1Pb2/5P2/R5K1 w - - 9 50",
+"moves": [
+"h6h8",
+"g8h8",
+"f4h2",
+"d7h3",
+"h2h3",
+"f6h4",
+"h3h4"
+],
+"kind": "material",
+"length": 4
+},
+{
+"fen": "4r2k/7p/4qN2/1pR2pp1/p4b2/P4P2/1P4PP/3R3K b - - 4 41",
+"moves": [
+"e6e1",
+"d1e1",
+"e8e1"
+],
+"kind": "mate",
+"length": 2
+},
+{
+"fen": "r1b2rk1/1pqp1pp1/p3p3/8/5R2/4R1QP/2P3PK/8 w - - 1 24",
+"moves": [
+"g3g7",
+"g8g7",
+"e3g3",
+"g7h8",
+"f4h4"
+],
+"kind": "mate",
+"length": 3
+},
+{
+"fen": "r6r/3qppk1/p2p2p1/2p4P/2PbP3/1P3QRP/P2B1P2/6RK w - - 9 30",
+"moves": [
+"g3g6",
+"g7f8",
+"d2h6",
+"d4g7",
+"g6g7",
+"d7h3",
+"f3h3"
+],
+"kind": "material",
+"length": 4
+},
+{
+"fen": "r6r/ppk1qnR1/1b1ppp2/1B6/7P/2P4P/PP1Q4/1K1R4 w - - 3 30",
+"moves": [
+"g7f7",
+"e7f7",
+"d2d6",
+"c7c8",
+"b5d7",
+"f7d7",
+"d6d7"
+],
+"kind": "material",
+"length": 4
+},
+{
+"fen": "8/1p2k3/1P6/3p4/p2P4/2P2K2/1P6/8 w - - 31 76",
+"moves": [
+"f3g4",
+"e7e6",
+"g4g5"
+],
+"kind": "advantage",
+"length": 2
+},
+{
+"fen": "6k1/6p1/1Q2pp2/P2r1n2/8/B7/4q1PP/6RK b - - 16 49",
+"moves": [
+"f5g3",
+"h2g3",
+"d5h5"
+],
+"kind": "mate",
+"length": 2
+},
+{
+"fen": "3r2k1/1p2rNp1/2n1P1B1/pR5p/8/7P/6P1/6K1 w - - 6 39",
+"moves": [
+"b5h5",
+"e7f7",
+"e6f7"
+],
+"kind": "material",
+"length": 2
+},
+{
+"fen": "2rr2k1/p4pp1/1b2pn1p/1p2N3/1P6/4P2P/1P3PP1/R1R1B1K1 w - - 5 23",
+"moves": [
+"e5c6",
+"c8c6",
+"c1c6"
+],
+"kind": "material",
+"length": 2
+},
+{
+"fen": "r5k1/1b4pp/1p1b1p2/p2N4/n1P2PB1/8/P5PP/B2R2K1 w - - 3 29",
+"moves": [
+"d5f6",
+"g7f6",
+"d1d6"
+],
+"kind": "advantage",
+"length": 2
+},
+{
+"fen": "rnbqr1k1/ppp2pbp/3p1np1/8/4P2B/1NNB4/PPP2PPP/R2QK2R b KQ - 7 9",
+"moves": [
+"f6e4",
+"c3e4",
+"d8h4"
+],
+"kind": "advantage",
+"length": 2
+},
+{
+"fen": "2r3k1/1p2bpp1/pB5p/Pb1rp3/6P1/2P2P2/1P1N2P1/2RR2K1 b - - 1 35",
+"moves": [
+"b5e2",
+"g1f2",
+"e2d1"
+],
+"kind": "material",
+"length": 2
+},
+{
+"fen": "8/8/p1p1r3/P3nk1P/2R3p1/2PN4/5K2/8 w - - 2 60",
+"moves": [
+"c4c5"
+],
+"kind": "advantage",
+"length": 1
+},
+{
+"fen": "r4r2/pp2qpkp/5N2/4Pb2/3p2pP/P7/1P1Q1PBP/3R2K1 w - - 6 28",
+"moves": [
+"d2g5",
+"f5g6",
+"f6h5",
+"g7g8",
+"g5e7"
+],
+"kind": "material",
+"length": 3
+},
+{
+"fen": "r7/P1b5/R5pk/8/8/4K3/5P2/8 b - - 12 67",
+"moves": [
+"a8a7"
+],
+"kind": "advantage",
+"length": 1
+},
+{
+"fen": "8/1p3k2/2br1p2/6p1/p7/PP2Q3/8/4K3 b - - 2 53",
+"moves": [
+"d6e6",
+"e3e6",
+"f7e6"
+],
+"kind": "material",
+"length": 2
+},
+{
+"fen": "8/2k5/p3bp1N/1p4p1/1P2K1P1/Pn5P/2B5/8 w - - 3 60",
+"moves": [
+"c2b3",
+"e6b3",
+"e4f5"
+],
+"kind": "advantage",
+"length": 2
+},
+{
+"fen": "5r2/2P5/3N4/3K4/5k2/3P4/8/8 w - - 1 67",
+"moves": [
+"c7c8q",
+"f8c8",
+"d6c8"
+],
+"kind": "material",
+"length": 2
+},
+{
+"fen": "8/2kn4/p5pp/2pP4/2PP2PP/P1R5/1r2r3/5RK1 b - - 0 38",
+"moves": [
+"e2g2",
+"g1h1",
+"g2h2",
+"h1g1",
+"b2g2"
+],
+"kind": "mate",
+"length": 3
+},
+{
+"fen": "8/kpQ5/4p3/3pN1q1/8/P7/1P6/K7 w - - 2 52",
+"moves": [
+"e5c6",
+"a7a8",
+"c7a5"
+],
+"kind": "mate",
+"length": 2
+},
+{
+"fen": "2r3k1/4bpp1/2N5/7p/1p5P/1P1R1PB1/P5P1/2K5 w - - 0 36",
+"moves": [
+"d3c3"
+],
+"kind": "advantage",
+"length": 1
+},
+{
+"fen": "4r1k1/5pbp/p1n3p1/3qp1N1/8/Pr6/3PBPPP/B1Q1R1K1 w - - 6 25",
+"moves": [
+"e2c4"
+],
+"kind": "advantage",
+"length": 1
+},
+{
+"fen": "4r1k1/5p1p/3Rb3/R6p/8/6P1/r2B1PK1/8 w - - 1 64",
+"moves": [
+"d6e6",
+"e8e6",
+"a5a2"
+],
+"kind": "material",
+"length": 2
+},
+{
+"fen": "r1bqk2r/1p1nbppp/p7/2p5/1PPp1B2/3P1N2/P4PPP/RN1QR1K1 w - - 1 13",
+"moves": [
+"f4d6"
+],
+"kind": "advantage",
+"length": 1
+},
+{
+"fen": "1rb2r1k/2p1q2p/p1pp1Pp1/7Q/8/P1N2N1P/1PP5/2K1R1R1 b - - 0 22",
+"moves": [
+"e7e1",
+"g1e1",
+"g6h5"
+],
+"kind": "material",
+"length": 2
+},
+{
+"fen": "4k3/2R5/8/5p2/5P2/4P3/5K2/1r6 w - - 47 79",
+"moves": [
+"c7c5",
+"e8f7",
+"c5f5"
+],
+"kind": "advantage",
+"length": 2
+},
+{
+"fen": "8/3r4/6P1/p1b2k2/7R/8/4B3/5K2 w - - 1 70",
+"moves": [
+"e2g4",
+"f5g6",
+"g4d7"
+],
+"kind": "material",
+"length": 2
+},
+{
+"fen": "8/8/8/k6p/6r1/P4K2/7p/4R3 b - - 3 58",
+"moves": [
+"g4g1"
+],
+"kind": "advantage",
+"length": 1
+},
+{
+"fen": "r3r1k1/1p3pp1/p6p/3P4/2R2b2/2R1B2P/5PP1/q4QK1 b - - 4 29",
+"moves": [
+"f4h2",
+"g1h2",
+"a1f1"
+],
+"kind": "material",
+"length": 2
+},
+{
+"fen": "r1bq1rk1/pp2ppbp/6p1/n7/3N1n2/2NBP2P/PP3PP1/R2QBRK1 b - - 6 13",
+"moves": [
+"f4d3",
+"d1d3",
+"e7e5",
+"a1d1",
+"e5d4"
+],
+"kind": "material",
+"length": 3
+},
+{
+"fen": "r5k1/3b1ppp/1p3n2/3p4/p2P1q2/PPrBRN1P/5PP1/R2Q2K1 w - - 0 24",
+"moves": [
+"d3h7",
+"g8h7",
+"e3c3"
+],
+"kind": "material",
+"length": 2
+},
+{
+"fen": "r1bnk1nr/pp1q1pbp/3p2p1/2p1p1N1/2B1P3/1QPPB3/PP3PPP/RN2K2R w KQkq - 4 9",
+"moves": [
+"g5f7"
+],
+"kind": "advantage",
+"length": 1
+},
+{
+"fen": "6k1/ppnbbrp1/1q2p1Qp/2pnP3/3P4/P1NB1r2/1P1B1PPP/3RR1K1 w - - 0 20",
+"moves": [
+"g6h7",
+"g8f8",
+"h7h8"
+],
+"kind": "mate",
+"length": 2
+},
+{
+"fen": "r4r2/1p1b2k1/p6p/8/3Q4/1P2q2P/P3P1B1/3R3K b - - 0 31",
+"moves": [
+"e3d4"
+],
+"kind": "advantage",
+"length": 1
+},
+{
+"fen": "rnbqk1nr/pp3ppp/8/3pQ1b1/8/2N2N2/PP2PPPP/R3KB1R b KQkq - 1 8",
+"moves": [
+"g5e7",
+"e5g7",
+"e7f6"
+],
+"kind": "advantage",
+"length": 2
+},
+{
+"fen": "3r3k/Q5b1/7p/5p2/4qN2/3pP3/P2R2PP/6K1 b - - 3 39",
+"moves": [
+"g7d4"
+],
+"kind": "advantage",
+"length": 1
+},
+{
+"fen": "5k1b/3R3P/pnr3p1/6N1/8/3P4/5PK1/8 w - - 11 49",
+"moves": [
+"d7d8",
+"f8g7",
+"d8g8",
+"g7h6",
+"g8h8"
+],
+"kind": "material",
+"length": 3
+},
+{
+"fen": "3r2k1/ppp2ppp/8/4rb2/1q6/1BN2QP1/PP5P/R1K4R b - - 1 20",
+"moves": [
+"d8d3",
+"f3d3",
+"f5d3"
+],
+"kind": "material",
+"length": 2
+},
+{
+"fen": "3n3k/p6p/6p1/4N1Pb/2Bp3r/P1b5/2K4P/5RB1 w - - 0 41",
+"moves": [
+"f1f8",
+"h8g7",
+"f8g8"
+],
+"kind": "mate",
+"length": 2
+},
+{
+"fen": "2r4k/pR4p1/3P3p/2P1r3/8/8/P2qpQPP/4R2K b - - 0 34",
+"moves": [
+"e5f5",
+"f2e2",
+"d2e2"
+],
+"kind": "material",
+"length": 2
+},
+{
+"fen": "2r2nk1/1p2bp2/p5pp/3b4/1n1NN1P1/BP2P2P/P3KP2/RB6 w - - 4 24",
+"moves": [
+"a3b4"
+],
+"kind": "advantage",
+"length": 1
+},
+{
+"fen": "6R1/8/1b3k2/1B6/p7/2P5/6K1/3r4 b - - 2 52",
+"moves": [
+"d1g1",
+"g2f3",
+"g1g8"
+],
+"kind": "material",
+"length": 2
+},
+{
+"fen": "8/1r3p2/1k3K2/8/5R2/8/6P1/8 w - - 4 64",
+"moves": [
+"f4b4",
+"b6c6",
+"b4b7"
+],
+"kind": "advantage",
+"length": 2
+},
+{
+"fen": "rnbq1rk1/4bppp/pp2pn2/8/3QN3/1P2PN1P/PB2BPP1/R3K2R b KQ - 0 13",
+"moves": [
+"d8d4",
+"f3d4",
+"f6e4"
+],
+"kind": "material",
+"length": 2
+},
+{
+"fen": "r2q1k1r/3n1pb1/p2B2p1/2p4p/P1Qp2P1/1P3b1P/2P2P2/4R1K1 b - - 3 23",
+"moves": [
+"f8g8"
+],
+"kind": "advantage",
+"length": 1
+},
+{
+"fen": "5r2/3k2p1/R3p3/1pp1q1Bp/2P5/1P1P3P/6Q1/7K b - - 6 36",
+"moves": [
+"e5e1",
+"h1h2",
+"f8f2"
+],
+"kind": "advantage",
+"length": 2
+},
+{
+"fen": "r2k3r/pp1Pppb1/8/1Bp2q2/5Bn1/P2Q2P1/1PP3K1/R3R3 b - - 2 26",
+"moves": [
+"h8h2"
+],
+"kind": "advantage",
+"length": 1
+},
+{
+"fen": "5n2/q4k2/2Q2Pp1/4p2p/2Nb3B/7P/r4P2/3R2K1 w - - 2 39",
+"moves": [
+"c6d5"
+],
+"kind": "advantage",
+"length": 1
+},
+{
+"fen": "8/4kp2/5b1p/1B4pP/4K1P1/2p5/8/8 b - - 3 58",
+"moves": [
+"c3c2"
+],
+"kind": "advantage",
+"length": 1
+},
+{
+"fen": "r3k2r/3bbppp/1qNp1n2/pB6/2Q1Pp2/2P2P2/PP4PP/RN2K2R b KQkq - 2 16",
+"moves": [
+"a8c8"
+],
+"kind": "advantage",
+"length": 1
+},
+{
+"fen": "3rqr2/p1p3k1/1p3bp1/3Bp1P1/b3P3/2PQ3R/P4P2/2R3K1 w - - 2 30",
+"moves": [
+"h3h7",
+"g7h7",
+"d3h3",
+"h7g7",
+"h3h6"
+],
+"kind": "mate",
+"length": 3
+},
+{
+"fen": "2r2rk1/1q1n1ppp/ppN1pn2/2b5/8/1P2PB1P/PB3PP1/1QR2RK1 w - - 4 20",
+"moves": [
+"c6e7"
+],
+"kind": "advantage",
+"length": 1
+},
+{
+"fen": "r6k/p1b3p1/2p5/Pp5p/1PPpNpq1/3Q4/5P2/R3RK2 b - - 2 32",
+"moves": [
+"f4f3"
+],
+"kind": "advantage",
+"length": 1
+},
+{
+"fen": "3k4/8/8/5q2/7K/R4PB1/8/8 b - - 8 72",
+"moves": [
+"f5h7",
+"h4g4",
+"h7d7"
+],
+"kind": "advantage",
+"length": 2
+},
+{
+"fen": "5k2/2pb1P1q/1pnp1Bp1/6Q1/2P2P1p/pP2R2P/P5P1/7K w - - 0 40",
+"moves": [
+"f6e7",
+"c6e7",
+"g5e7",
+"f8g7",
+"f7f8q"
+],
+"kind": "mate",
+"length": 3
+},
+{
+"fen": "4rk2/5p2/p2p4/2q1bQ1p/2P4P/P2R4/2B1PP2/6K1 b - - 9 35",
+"moves": [
+"e5h2",
+"g1h2",
+"c5f5"
+],
+"kind": "material",
+"length": 2
+},
+{
+"fen": "1r4k1/5p1p/4p1p1/pqQ5/8/4P2P/5PP1/3R2K1 w - - 0 39",
+"moves": [
+"d1d8",
+"b8d8",
+"c5b5"
+],
+"kind": "material",
+"length": 2
+},
+{
+"fen": "2rnk1r1/1p3p2/p3bp2/3p2q1/1R1N3p/P1P2R1P/2P2QP1/5BK1 w - - 5 32",
+"moves": [
+"d4e6",
+"d8e6",
+"b4g4"
+],
+"kind": "advantage",
+"length": 2
+},
+{
+"fen": "8/8/p5RR/P2k3p/4r3/5K2/6P1/7r w - - 10 53",
+"moves": [
+"g6d6"
+],
+"kind": "advantage",
+"length": 1
+},
+{
+"fen": "2r3k1/6p1/N4p1p/2p5/P7/1bP3P1/5PP1/5RK1 b - - 5 29",
+"moves": [
+"b3c4",
+"f1d1",
+"c4a6"
+],
+"kind": "material",
+"length": 2
+},
+{
+"fen": "2k5/2p1rppp/bp6/1N1r2q1/P3p3/4P1P1/1Q3PP1/2R2RK1 w - - 1 29",
+"moves": [
+"b5c7",
+"e7c7",
+"b2b6",
+"a6c4",
+"c1c4",
+"c7c4",
+"b6a6"
+],
+"kind": "advantage",
+"length": 4
+},
+{
+"fen": "2Rb1rk1/3P1pp1/pp5p/3qN1n1/8/Q5BP/6P1/6K1 w - - 1 37",
+"moves": [
+"a3f8",
+"g8f8",
+"c8d8",
+"f8e7",
+"d8e8"
+],
+"kind": "advantage",
+"length": 3
+},
+{
+"fen": "5b2/4r1kp/1p4p1/1B2p1N1/1P2P1nP/1Q6/4qPK1/8 b - - 1 35",
+"moves": [
+"e2f2",
+"g2h3",
+"f2h2",
+"h3g4",
+"h2g2",
+"b3g3",
+"h7h5"
+],
+"kind": "mate",
+"length": 4
+},
+{
+"fen": "8/8/8/5qk1/8/P5K1/1R6/8 b - - 17 79",
+"moves": [
+"f5e5"
+],
+"kind": "advantage",
+"length": 1
+},
+{
+"fen": "r1b3kr/4bpp1/1qp1pn2/pp5p/3PPB1P/P1N3PQ/1PB2P2/3RR1K1 b - - 5 23",
+"moves": [
+"e6e5",
+"h3g2",
+"e5f4"
+],
+"kind": "material",
+"length": 2
+},
+{
+"fen": "r2r2k1/p3pp1p/2Q3pq/4P3/8/P1P4P/5PP1/3RRnK1 b - - 0 25",
+"moves": [
+"f1d2"
+],
+"kind": "advantage",
+"length": 1
+},
+{
+"fen": "1b6/5k2/PKN4p/7P/3B4/3n4/5p2/8 w - - 0 68",
+"moves": [
+"d4f2"
+],
+"kind": "advantage",
+"length": 1
+},
+{
+"fen": "2rb1k2/6Rp/3pp1pB/4p3/2P1P3/5P1P/6PK/8 w - - 2 52",
+"moves": [
+"g7c7",
+"f8e8",
+"c7c8"
+],
+"kind": "material",
+"length": 2
+},
+{
+"fen": "r5k1/p3rpp1/1p2b3/1Bp1n1P1/3pPq2/5PP1/PP1N1Q2/R3R1K1 b - - 0 22",
+"moves": [
+"f4d2"
+],
+"kind": "material",
+"length": 1
+},
+{
+"fen": "3r4/5k1p/p5p1/PpqnRp2/3N1P2/7P/1PPQ2PK/8 w - - 6 35",
+"moves": [
+"d4e6"
+],
+"kind": "advantage",
+"length": 1
+},
+{
+"fen": "2R2Q2/5ppk/7p/5P2/r2p4/1b2r1P1/1K5P/8 b - - 4 45",
+"moves": [
+"a4a2",
+"b2b1",
+"e3e1"
+],
+"kind": "advantage",
+"length": 2
+},
+{
+"fen": "2b5/2R4p/1R5B/4kp2/P1P1r3/8/3KB2r/8 w - - 13 58",
+"moves": [
+"c7c5",
+"e5d4",
+"c5d5"
+],
+"kind": "mate",
+"length": 2
+},
+{
+"fen": "5rk1/5pp1/1q6/1r5P/6Q1/4R3/R4KP1/8 b - - 6 44",
+"moves": [
+"f8e8"
+],
+"kind": "advantage",
+"length": 1
+},
+{
+"fen": "5r1k/1bqn3p/4p3/6Q1/2P5/N3pBP1/P3P1K1/7R w - - 1 29",
+"moves": [
+"g5e7",
+"b7e4",
+"f3e4"
+],
+"kind": "material",
+"length": 2
+},
+{
+"fen": "8/4b3/3p4/1B4kp/2n2N2/7P/5Pp1/6K1 w - - 2 51",
+"moves": [
+"f4e6",
+"g5h4",
+"b5c4"
+],
+"kind": "material",
+"length": 2
+},
+{
+"fen": "5r2/3p2kp/r1pq4/pb3pN1/1b5R/2N2P2/1PPB2P1/Q1KR4 w - - 4 28",
+"moves": [
+"h4h7"
+],
+"kind": "advantage",
+"length": 1
+},
+{
+"fen": "4k3/4b3/4bp1p/Q7/P1pBPP1r/2P5/4K3/1r6 b - - 0 34",
+"moves": [
+"b1b2",
+"e2f1",
+"h4h1",
+"d4g1",
+"e6h3",
+"f1e1",
+"h1g1"
+],
+"kind": "mate",
+"length": 4
+},
+{
+"fen": "6k1/1p2Q3/3p4/p3n2p/P3P3/1Pq5/2PR4/4K3 b - - 17 52",
+"moves": [
+"c3e3",
+"e1f1",
+"e3d2"
+],
+"kind": "material",
+"length": 2
+},
+{
+"fen": "k7/ppb5/2n2r2/2P3q1/3PQ1p1/P7/2P1N1B1/1R1K4 w - - 0 40",
+"moves": [
+"e4e8",
+"c7b8",
+"e8d7",
+"f6f1",
+"g2f1"
+],
+"kind": "material",
+"length": 3
+},
+{
+"fen": "7k/6p1/7p/5p2/3P2PK/2RBr3/1q3P1P/2R5 b - - 0 42",
+"moves": [
+"b2f2",
+"h4h5",
+"f2h2",
+"h5g6",
+"h2d6",
+"g6f5",
+"d6f6"
+],
+"kind": "mate",
+"length": 4
+},
+{
+"fen": "1b2B3/4p1k1/1p2p2r/p3P3/P1qp1P2/6P1/3RQ1K1/8 b - - 1 42",
+"moves": [
+"c4d5",
+"e2f3",
+"h6h2",
+"g2h2",
+"d5f3"
+],
+"kind": "material",
+"length": 3
+},
+{
+"fen": "r3k2r/3nppbn/1q1p2p1/p1pP3p/4PP2/R1NQ3P/1PP3P1/2BB1RK1 b kq - 0 16",
+"moves": [
+"c5c4"
+],
+"kind": "advantage",
+"length": 1
+},
+{
+"fen": "8/8/2P5/p1k5/P7/1K6/4B3/8 w - - 1 58",
+"moves": [
+"c6c7"
+],
+"kind": "advantage",
+"length": 1
+},
+{
+"fen": "r1qr2k1/pb2b1pp/1pn1pn2/1Npp1p2/P2P4/BPPNPPP1/6BP/1R1QK2R b K - 6 15",
+"moves": [
+"a7a6"
+],
+"kind": "advantage",
+"length": 1
+},
+{
+"fen": "8/4Ppk1/3P2p1/1p6/8/3K4/6P1/4r3 b - - 2 60",
+"moves": [
+"g7f6"
+],
+"kind": "advantage",
+"length": 1
+},
+{
+"fen": "1r6/2pk4/p1qpb2B/4p3/7Q/8/PPP2P2/1K2R3 b - - 0 32",
+"moves": [
+"c6c3"
+],
+"kind": "advantage",
+"length": 1
+},
+{
+"fen": "r3b1k1/ppq2ppp/n3p3/8/1r6/1P2N1P1/4PPBP/R1Q2RK1 w - - 0 19",
+"moves": [
+"a1a6",
+"c7c1",
+"f1c1"
+],
+"kind": "material",
+"length": 2
+},
+{
+"fen": "r1bqkb1r/1pp2p2/p2p1Bpp/8/4P3/2N2n2/PPP1BPPP/R3QRK1 w kq - 0 11",
+"moves": [
+"e2f3",
+"d8f6",
+"c3d5"
+],
+"kind": "advantage",
+"length": 2
+},
+{
+"fen": "8/5pk1/2br2pp/p2Nr3/2R1PpP1/3R4/PP4P1/6K1 b - - 11 39",
+"moves": [
+"c6b5"
+],
+"kind": "advantage",
+"length": 1
+},
+{
+"fen": "r3k2r/3n1pp1/p1qbp2p/1p1p1b2/PP1Pn3/2N1P2P/1B2BPP1/2RQ1RK1 w kq - 0 18",
+"moves": [
+"c3e4"
+],
+"kind": "material",
+"length": 1
+},
+{
+"fen": "3Q1b2/k7/p4Pp1/N1p3P1/4q3/pP6/2P5/1KB2r2 w - - 8 60",
+"moves": [
+"d8d7",
+"a7a8",
+"d7c8"
+],
+"kind": "advantage",
+"length": 2
+},
+{
+"fen": "4r3/4k3/7Q/p7/PPP1qp2/8/7P/3R2K1 w - - 3 61",
+"moves": [
+"h6g7",
+"e7e6",
+"g7d7",
+"e6f6",
+"d1d6"
+],
+"kind": "advantage",
+"length": 3
+},
+{
+"fen": "r1bq1rk1/p3bppp/1pn1p3/2pp4/P1PPn3/1P1QPN2/3NBPPP/R1B2RK1 b - - 4 10",
+"moves": [
+"c6b4",
+"d2e4",
+"b4d3"
+],
+"kind": "material",
+"length": 2
+},
+{
+"fen": "4r2k/5ppb/2pP3p/4q2P/8/4Q2P/1p3PBN/1N3RK1 w - - 10 36",
+"moves": [
+"e3e5",
+"e8e5",
+"d6d7"
+],
+"kind": "advantage",
+"length": 2
+},
+{
+"fen": "8/4P1pk/2N3np/p4Q2/P7/6P1/7K/4q3 w - - 0 50",
+"moves": [
+"c6e5"
+],
+"kind": "advantage",
+"length": 1
+},
+{
+"fen": "8/8/8/8/1K1k4/1B2n3/3p4/8 b - - 5 61",
+"moves": [
+"d4d3"
+],
+"kind": "advantage",
+"length": 1
+},
+{
+"fen": "5r1k/p1p4P/2pp2R1/8/7r/3B4/P1P1KP1b/7R w - - 5 36",
+"moves": [
+"g6g2"
+],
+"kind": "advantage",
+"length": 1
+},
+{
+"fen": "1r6/KPN5/7k/8/6p1/8/8/8 b - - 1 80",
+"moves": [
+"b8b7",
+"a7b7",
+"g4g3",
+"c7e6",
+"g3g2",
+"b7c6",
+"g2g1q"
+],
+"kind": "material",
+"length": 4
+},
+{
+"fen": "8/8/8/8/1p4Q1/1P1k4/3b4/5K2 w - - 13 69",
+"moves": [
+"g4c4"
+],
+"kind": "advantage",
+"length": 1
+},
+{
+"fen": "1b1r1qrk/1p3ppp/5n2/p3p1B1/3nN3/P1R1Q1PB/1P3P1P/2R3K1 w - - 2 25",
+"moves": [
+"e4f6"
+],
+"kind": "material",
+"length": 1
+},
+{
+"fen": "1R6/5p1p/2q3p1/2k5/p5P1/p2Q3K/1b6/8 w - - 1 68",
+"moves": [
+"d3c2",
+"c5d6",
+"b8d8",
+"d6e7",
+"c2c6"
+],
+"kind": "material",
+"length": 3
+},
+{
+"fen": "8/2R5/8/8/8/5K2/8/3k4 w - - 33 81",
+"moves": [
+"f3e3",
+"d1e1",
+"c7c1"
+],
+"kind": "mate",
+"length": 2
+},
+{
+"fen": "4n3/5ppp/1brpk3/8/NPr1P3/6BP/5PP1/R2R2K1 w - - 1 30",
+"moves": [
+"b4b5"
+],
+"kind": "advantage",
+"length": 1
+},
+{
+"fen": "2r1kb1r/p1pnppp1/8/1Q1NP2p/4q3/4B3/PP3PPP/3RK2R w Kk - 0 16",
+"moves": [
+"d5f6",
+"g7f6",
+"b5d7"
+],
+"kind": "mate",
+"length": 2
+},
+{
+"fen": "8/2r4k/1R5P/pP6/P7/2r2BK1/8/8 b - - 4 74",
+"moves": [
+"c7f7"
+],
+"kind": "advantage",
+"length": 1
+},
+{
+"fen": "r7/8/8/2k3K1/7n/8/3R4/8 b - - 13 72",
+"moves": [
+"h4f3",
+"g5g4",
+"f3d2"
+],
+"kind": "material",
+"length": 2
+},
+{
+"fen": "7k/1Q2P1bp/p5pn/8/8/7R/7K/r1N1r3 w - - 2 72",
+"moves": [
+"h3h6"
+],
+"kind": "material",
+"length": 1
+},
+{
+"fen": "8/8/8/5Bp1/8/4kP2/6K1/8 w - - 1 56",
+"moves": [
+"g2g3"
+],
+"kind": "advantage",
+"length": 1
+},
+{
+"fen": "3R1bk1/p1r2ppp/1p3q2/8/8/4PN1P/P4PP1/2rR1QK1 w - - 7 28",
+"moves": [
+"d8f8",
+"g8f8",
+"d1c1",
+"c7c1",
+"f1c1"
+],
+"kind": "advantage",
+"length": 3
+},
+{
+"fen": "5R2/k1B5/8/6p1/7p/7P/6PK/8 w - - 1 63",
+"moves": [
+"c7d8"
+],
+"kind": "advantage",
+"length": 1
+},
+{
+"fen": "8/4p2k/2q2pp1/1p1Rn2p/1P3Q1P/rB4P1/P7/6K1 w - - 0 42",
+"moves": [
+"d5e5"
+],
+"kind": "material",
+"length": 1
+},
+{
+"fen": "R1bqn1k1/1p4bp/3np1p1/1PNp4/3P1r2/1Q3N2/1B2BPPP/6K1 w - - 2 21",
+"moves": [
+"c5e6"
+],
+"kind": "advantage",
+"length": 1
+},
+{
+"fen": "8/8/5k2/6qP/5p2/5P1K/8/3Q4 b - - 9 72",
+"moves": [
+"g5g3"
+],
+"kind": "mate",
+"length": 1
+},
+{
+"fen": "6k1/6p1/2p1p2p/1pP2p1q/1P1Pp3/3Nn1P1/1Q4PB/4R2K b - - 0 38",
+"moves": [
+"e3g4"
+],
+"kind": "advantage",
+"length": 1
+},
+{
+"fen": "2kr3r/1ppbq1b1/p1npp2p/P5pn/N2Pp3/3Q1N1P/2P1BPPB/RR4K1 w - - 0 18",
+"moves": [
+"d3a6",
+"d8f8",
+"a6a8",
+"c6b8",
+"b1b7",
+"c8d8",
+"b7b8"
+],
+"kind": "material",
+"length": 4
+},
+{
+"fen": "r4rk1/3b1p1p/p1n1pR2/2p4Q/8/P2P4/1pP3PP/6K1 b - - 0 23",
+"moves": [
+"b2b1q"
+],
+"kind": "material",
+"length": 1
+},
+{
+"fen": "8/4k3/1n2p1p1/1KN1P2p/pp6/1P6/5P1P/8 b - - 1 48",
+"moves": [
+"a4a3"
+],
+"kind": "advantage",
+"length": 1
+},
+{
+"fen": "k1r1b1r1/1p2Pp2/p7/P4pPK/P7/8/8/3Q4 b - - 0 52",
+"moves": [
+"g8h8"
+],
+"kind": "mate",
+"length": 1
+},
+{
+"fen": "3r1rk1/5pp1/8/4p2p/PQ5P/6P1/1P2pP2/5RK1 w - - 0 30",
+"moves": [
+"f1e1"
+],
+"kind": "advantage",
+"length": 1
+},
+{
+"fen": "r4rk1/2qn1pb1/b2p2pp/1p2p3/p2PP1n1/B1P2NP1/P1N1QPBP/1R2R1K1 b - - 4 19",
+"moves": [
+"b5b4"
+],
+"kind": "advantage",
+"length": 1
+},
+{
+"fen": "8/1k5p/5p2/2P5/5QPP/1P2P3/1r2N1K1/4q3 w - - 17 74",
+"moves": [
+"c5c6",
+"b7c8",
+"f4f5"
+],
+"kind": "advantage",
+"length": 2
+},
+{
+"fen": "8/8/R7/4k1r1/7p/5p2/7K/8 b - - 7 78",
+"moves": [
+"g5g2"
+],
+"kind": "advantage",
+"length": 1
+},
+{
+"fen": "3r4/b4k2/4pp1p/1Br5/P2q3P/1Q1p2P1/3P1PK1/2B1R3 b - - 1 27",
+"moves": [
+"d4f2",
+"g2f2",
+"c5b5",
+"f2g2",
+"b5b3"
+],
+"kind": "material",
+"length": 3
+},
+{
+"fen": "8/8/6pk/7p/R4PpK/7P/5r2/8 b - - 5 63",
+"moves": [
+"f2h2",
+"h4g3",
+"h2h3"
+],
+"kind": "advantage",
+"length": 2
+},
+{
+"fen": "r3r3/bp3pk1/p1b4p/4q3/5p1Q/2NR1B2/PP3PPP/2R3K1 b - - 3 27",
+"moves": [
+"e5e1",
+"c1e1",
+"e8e1"
+],
+"kind": "mate",
+"length": 2
+},
+{
+"fen": "rnb1k2r/1p3ppp/p3pn2/q2pN3/1bPQ1B2/P1NBP3/1P3PPP/R3K2R b KQkq - 5 10",
+"moves": [
+"b4c5"
+],
+"kind": "advantage",
+"length": 1
+},
+{
+"fen": "8/3k4/3P1p2/p4rP1/3K2R1/5P2/8/8 w - - 3 56",
+"moves": [
+"g5g6"
+],
+"kind": "advantage",
+"length": 1
+},
+{
+"fen": "3k3r/p1p3b1/2p5/5R1p/6rP/P7/2P2B2/1R3K2 w - - 0 34",
+"moves": [
+"f5f7"
+],
+"kind": "advantage",
+"length": 1
+},
+{
+"fen": "8/pr6/7k/3N1Q2/P6P/P3K3/2r5/8 w - - 4 43",
+"moves": [
+"f5g5",
+"h6h7",
+"d5f6",
+"h7h8",
+"g5g8"
+],
+"kind": "mate",
+"length": 3
+},
+{
+"fen": "1kr1r3/2pnqp2/2P1b3/p6p/Qb1B2p1/4P2P/P2N1PP1/2R1R1K1 w - - 0 28",
+"moves": [
+"a4b5",
+"d7b6",
+"b5a6",
+"g4g3",
+"a6b7"
+],
+"kind": "mate",
+"length": 3
+},
+{
+"fen": "8/6k1/8/2r4p/5N1K/6P1/8/R7 w - - 6 56",
+"moves": [
+"f4e6",
+"g7f6",
+"e6c5"
+],
+"kind": "material",
+"length": 2
+},
+{
+"fen": "rq2rbk1/1ppn1pp1/2b2n1p/4p3/p2PP2P/P1N1B1P1/1P2QPBN/3RR1K1 w - - 2 21",
+"moves": [
+"d4d5"
+],
+"kind": "advantage",
+"length": 1
+},
+{
+"fen": "3r2k1/1p1b1p1p/p4p1Q/8/4r2B/5N2/PPP2PPP/3K4 b - - 0 22",
+"moves": [
+"d7g4"
+],
+"kind": "advantage",
+"length": 1
+},
+{
+"fen": "8/8/7p/p1b1kP1P/P2N4/3K4/8/8 b - - 7 78",
+"moves": [
+"c5d4"
+],
+"kind": "material",
+"length": 1
+},
+{
+"fen": "6k1/1pR3p1/p1n5/6Qp/P2q3P/8/1P1B2PK/5r2 b - - 2 32",
+"moves": [
+"d4d6",
+"d2f4",
+"d6f4",
+"g5f4",
+"f1f4"
+],
+"kind": "material",
+"length": 3
+},
+{
+"fen": "1R6/1P1pk3/7p/1r1np2P/4N3/8/8/4K3 w - - 0 46",
+"moves": [
+"b8e8",
+"e7e8",
+"e4d6",
+"e8e7",
+"d6b5"
+],
+"kind": "advantage",
+"length": 3
+},
+{
+"fen": "4r3/8/8/p7/2k1NB2/4K3/8/8 b - - 11 73",
+"moves": [
+"c4d5",
+"e3d3",
+"e8e4"
+],
+"kind": "material",
+"length": 2
+},
+{
+"fen": "8/1p6/p1nNn1k1/2P1p2p/1P3prP/P5PK/1B1r4/2R3R1 b - - 1 42",
+"moves": [
+"f4g3",
+"a3a4",
+"e6f4"
+],
+"kind": "mate",
+"length": 2
+},
+{
+"fen": "1r1qkbnr/ppp2ppp/8/3p4/3P2b1/1QP1Pn1P/PP3PP1/RNBK1B1R b k - 2 8",
+"moves": [
+"f3d4",
+"h3g4",
+"d4b3"
+],
+"kind": "material",
+"length": 2
+},
+{
+"fen": "7k/1p4p1/p6p/P1p5/2PbQN2/1P1P2q1/5p2/5R1K b - - 7 42",
+"moves": [
+"g3g1",
+"f1g1",
+"f2g1q"
+],
+"kind": "mate",
+"length": 2
+},
+{
+"fen": "1r1q2k1/2R1ppbp/r5p1/3p1b2/1B1P4/2Q3P1/PP2PPBP/5RK1 b - - 0 20",
+"moves": [
+"b8b4",
+"c3b4",
+"d8c7"
+],
+"kind": "material",
+"length": 2
+},
+{
+"fen": "Qbk5/1p3ppp/1Pp3r1/P7/8/2P2N1P/4qPP1/1R4K1 w - - 3 33",
+"moves": [
+"b1e1",
+"e2e1",
+"f3e1"
+],
+"kind": "material",
+"length": 2
+},
+{
+"fen": "3rrbk1/1b1nnp1p/p2pp1p1/1p6/4PPP1/1P2B2P/q1PQN1BK/3R1RN1 w - - 0 24",
+"moves": [
+"d1a1",
+"a2a1",
+"f1a1"
+],
+"kind": "material",
+"length": 2
+},
+{
+"fen": "3r2k1/ppp2ppp/1q6/4rb2/1PB5/2N2QP1/PP5P/R1K4R b - - 1 19",
+"moves": [
+"b6h6",
+"f3f4",
+"h6h2"
+],
+"kind": "advantage",
+"length": 2
+},
+{
+"fen": "2kr3r/pp3p2/3b1p1p/1b2n3/3Q4/8/PPP2PPP/R3R1K1 b - - 1 19",
+"moves": [
+"e5f3",
+"g2f3",
+"d6h2",
+"g1h2",
+"d8d4"
+],
+"kind": "material",
+"length": 3
+},
+{
+"fen": "8/5k2/8/4Rp2/4r1p1/4P3/5P1K/8 w - - 1 81",
+"moves": [
+"e5e4"
+],
+"kind": "material",
+"length": 1
+},
+{
+"fen": "8/8/8/P1bPk1pp/3r4/4NK1P/8/4R3 w - - 4 65",
+"moves": [
+"e3c2",
+"e5d5",
+"c2d4"
+],
+"kind": "advantage",
+"length": 2
+},
+{
+"fen": "8/8/2p2Q2/6p1/4p2k/4P3/5K1p/4R2q b - - 1 58",
+"moves": [
+"h1e1",
+"f2e1",
+"h2h1q"
+],
+"kind": "material",
+"length": 2
+},
+{
+"fen": "1rr3k1/1b3p1p/1Q2p1p1/p1n3q1/P2P4/BP4P1/4BP1P/R4RK1 b - - 0 27",
+"moves": [
+"g5d5"
+],
+"kind": "advantage",
+"length": 1
+},
+{
+"fen": "5rk1/1R5p/p4bp1/P2p4/6rP/6B1/5P2/2R2K2 b - - 3 34",
+"moves": [
+"g4g3"
+],
+"kind": "advantage",
+"length": 1
+},
+{
+"fen": "8/6pk/6p1/1Q1Pp3/8/6bP/2q1Q3/3q1B1K b - - 1 45",
+"moves": [
+"d1f1",
+"e2f1",
+"c2h2"
+],
+"kind": "mate",
+"length": 2
+},
+{
+"fen": "4kb1r/5p2/P1p2n2/3p1q2/1P1Pp2p/2P1P2p/4NPP1/1NBQ1RK1 w k - 0 18",
+"moves": [
+"a6a7"
+],
+"kind": "advantage",
+"length": 1
+},
+{
+"fen": "8/8/6k1/1B1p2Pr/5b2/8/6K1/6R1 w - - 1 56",
+"moves": [
+"b5e8",
+"g6g5",
+"g2f3",
+"g5f6",
+"e8h5"
+],
+"kind": "material",
+"length": 3
+},
+{
+"fen": "4r1k1/4rppp/2p4q/7P/1Q2pR2/4P1P1/5PK1/3R4 w - - 4 37",
+"moves": [
+"b4e7"
+],
+"kind": "material",
+"length": 1
+},
+{
+"fen": "7k/3q2p1/p4p2/8/1P5P/4R2P/2B2P2/5K2 w - - 0 44",
+"moves": [
+"c2g6"
+],
+"kind": "advantage",
+"length": 1
+},
+{
+"fen": "3r1rk1/p4ppp/q1n1p3/2Pn2B1/2N5/1Q3B1P/PP3PP1/5RK1 b - - 2 25",
+"moves": [
+"c6d4"
+],
+"kind": "advantage",
+"length": 1
+},
+{
+"fen": "8/2R2pkp/r1b5/p7/2P5/3B3P/8/6K1 w - - 5 50",
+"moves": [
+"c4c5",
+"a6a8",
+"c7c6"
+],
+"kind": "material",
+"length": 2
+},
+{
+"fen": "1r3q1k/4R3/2bQ3p/p1P2p2/P3r2P/4R1P1/5P1K/8 w - - 2 48",
+"moves": [
+"e3e4"
+],
+"kind": "advantage",
+"length": 1
+},
+{
+"fen": "8/pr3kp1/pr6/2Rb4/5P1p/2p1R1P1/2P4P/2K1B3 b - - 0 36",
+"moves": [
+"b6b1"
+],
+"kind": "mate",
+"length": 1
+},
+{
+"fen": "r1b2bnr/pp1pk2p/1qnNp1p1/4Pp2/8/2P2N2/PP3PPP/R1BQKB1R w KQ f6 0 10",
+"moves": [
+"c1g5",
+"g8f6",
+"g5f6"
+],
+"kind": "mate",
+"length": 2
+},
+{
+"fen": "6r1/5R2/p5kp/3pb2N/8/P3P2P/5PP1/6K1 w - - 1 39",
+"moves": [
+"f7e7"
+],
+"kind": "advantage",
+"length": 1
+},
+{
+"fen": "8/7R/8/8/8/3K3p/7k/8 w - - 4 76",
+"moves": [
+"d3e2"
+],
+"kind": "advantage",
+"length": 1
+},
+{
+"fen": "r7/P1b5/R5p1/6k1/3K4/8/5P2/8 b - - 14 68",
+"moves": [
+"a8a7"
+],
+"kind": "advantage",
+"length": 1
+},
+{
+"fen": "7B/4R3/8/1pp5/p7/Pb1K1k2/1P3r2/8 b - - 19 62",
+"moves": [
+"b3c2",
+"d3c3",
+"c2f5",
+"e7e3",
+"f3e3",
+"h8d4",
+"c5d4"
+],
+"kind": "material",
+"length": 4
+},
+{
+"fen": "2R5/8/3k4/6KP/8/6P1/4pr2/8 w - - 0 67",
+"moves": [
+"c8e8"
+],
+"kind": "advantage",
+"length": 1
+},
+{
+"fen": "r1b2r2/pp3pk1/2p2qp1/n3p2p/4P2P/P1P5/BP3PP1/R2QKN1R w KQ - 0 17",
+"moves": [
+"b2b4",
+"b7b6",
+"b4a5"
+],
+"kind": "material",
+"length": 2
+},
+{
+"fen": "8/4K3/8/8/4B2k/8/8/b2r4 b - - 17 79",
+"moves": [
+"d1e1",
+"e7d6",
+"e1e4"
+],
+"kind": "material",
+"length": 2
+},
+{
+"fen": "8/1K6/P1N2r2/1Pk5/2n5/8/8/8 b - - 0 75",
+"moves": [
+"c4d6",
+"b7c7",
+"d6b5"
+],
+"kind": "advantage",
+"length": 2
+},
+{
+"fen": "8/8/2k5/8/6p1/1p4P1/1K3P2/8 b - - 3 71",
+"moves": [
+"c6d5"
+],
+"kind": "advantage",
+"length": 1
+},
+{
+"fen": "7r/8/8/2K4k/8/8/8/5R2 w - - 12 81",
+"moves": [
+"f1h1",
+"h5g4",
+"h1h8"
+],
+"kind": "material",
+"length": 2
+},
+{
+"fen": "7R/8/4bp1P/5k2/3P4/2K5/8/2b5 w - - 1 52",
+"moves": [
+"h6h7",
+"f5g6",
+"h8e8"
+],
+"kind": "advantage",
+"length": 2
+},
+{
+"fen": "r1b1r1k1/p1q1bpp1/2p2n2/2Pp4/N6P/1PB1P3/P4PBP/2RQ1RK1 b - - 4 18",
+"moves": [
+"f6g4"
+],
+"kind": "advantage",
+"length": 1
+},
+{
+"fen": "6n1/5NP1/8/p3K3/8/8/k5b1/2B5 w - - 15 74",
+"moves": [
+"f7h6"
+],
+"kind": "advantage",
+"length": 1
+},
+{
+"fen": "6k1/1q1r3p/6pP/1p6/8/1P2Q3/3p2P1/3R2K1 w - - 1 46",
+"moves": [
+"e3e8"
+],
+"kind": "mate",
+"length": 1
+},
+{
+"fen": "8/B7/5Qkp/6n1/4pK2/7q/5P2/8 b - - 0 73",
+"moves": [
+"g6f6",
+"a7d4",
+"f6e6",
+"f2f3",
+"h3f3"
+],
+"kind": "mate",
+"length": 3
+}
+]
+}
