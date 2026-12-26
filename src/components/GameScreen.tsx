@@ -24,7 +24,7 @@ import { FILES, GLYPH, HotSpotIcon, MarkerArrow, ScoutEye, boardArray, checkedKi
 import { BotTrivia, Panel } from "./MatchPanel";
 import { PlayerBar, Scoreline } from "./PlayerBar";
 import { PowerBar } from "./PowerBar";
-import { TWO_COLUMNS, useMedia, usePrefersReducedMotion, useStableGame } from "./matchHooks";
+import { TWO_COLUMNS, coverDelayMs, useCoverWait, useMedia, usePrefersReducedMotion, useStableGame } from "./matchHooks";
 
 interface Props {
   style: GameStyle;
@@ -237,7 +237,7 @@ export function MatchView({ g, style, play, setup, view, motion = true, commenta
   // The king in check glows (and the mated king keeps glowing at full time).
   const checkSq = useMemo(() => checkedKing(board0), [board0]);
   // The cover waits a moment so the move that caused it is seen first: longer after a Hot Spot (Scorched Turf).
-  const coverDelay = !fx ? "" : (phase.kind === "question" && phase.bonus) || (phase.kind === "cards" && phase.bonus) ? " late" : phase.kind === "cards" ? " late-short" : "";
+  const coverWait = useCoverWait(panelOnBoard, coverDelayMs(phase, fx));
   // One-time tips for new players: each rule the first time it matters (src/game/tips.ts).
   const [tipSeen] = useState(seenTips);
   const [tipDone, setTipDone] = useState<TipId[]>([]);
@@ -313,7 +313,7 @@ export function MatchView({ g, style, play, setup, view, motion = true, commenta
         </div>
         {/* After a Hot Spot the cards wait a moment, so the Scorched Turf animation shows before they cover the board. */}
         {panelOnBoard && (
-          <div className={`board-cover${coverDelay}${peek ? " peek" : ""}`}>
+          <div className={`board-cover${coverWait ? " waiting" : ""}${peek ? " peek" : ""}`}>
             {!peek && <Panel g={g} phase={phase} game={game} humanToAct={humanToAct} onExit={onExit} onReplay={onReplay} exitLabel={exitLabel} overExtra={overExtra} />}
             {/* The card choice depends on the position (a wrong Screamer freezes the piece you moved), so you can look first,
                 and while a question or its result is up the board is a tap away too. */}
