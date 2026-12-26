@@ -4,9 +4,11 @@
 // says how much the planner is worth. It also reports how often a side 3+ points up
 // at move 20 goes on to win (the "runaway" check).
 //
-//   npx vite-node tools/playtest/powerduel.ts -- <bot> [games=20] [seed=1]
+//   npx vite-node tools/playtest/powerduel.ts -- <bot> [games=20] [seed=1] [without=<power-up id>]
 //
-// <bot> is a ladder bot id, e.g. "mo-mate".
+// <bot> is a ladder bot id, e.g. "mo-mate". With a fourth argument, both sides plan with the
+// engine but the "old" side can't use that one power-up, so the score says what having it is
+// worth (e.g. "signing" for Deadline Day, "super-sub" to compare).
 
 import { createBotWith, type Bot } from "../../src/bots/bot";
 import { choosePowerUp } from "./powerUps";
@@ -19,13 +21,17 @@ import {
 import type { Color, Difficulty, GameState, PowerUpId } from "../../src/game/types";
 import { mulberry32, nodeEngine, parseBotSpec } from "./common";
 
-const [spec = "gambit-gary", gamesArg = "20", seedArg = "1"] = process.argv.slice(2).filter((a) => a !== "--");
+const [spec = "gambit-gary", gamesArg = "20", seedArg = "1", withoutArg] = process.argv.slice(2).filter((a) => a !== "--");
 const GAMES = Number(gamesArg);
 const MAX_PLIES = 200;
 
 const timing = { calls: 0, ms: 0, max: 0 };
 
-interface Side { bot: Bot; engine: UciEngine; smart: boolean }
+interface Side { bot: Bot; engine: UciEngine; smart: boolean; ban?: PowerUpId }
+
+function withoutBanned(o: ReturnType<typeof botPowerOptions>, ban?: PowerUpId) {
+  return ban ? { ...o, options: o.options.filter((x) => x.id !== ban) } : o;
+}
 
 async function play(sides: Record<Color, Side>, rng: () => number) {
   let g: GameState = newGame({ mode: "bot", trivia: true, timed: false, chess960: false, position: 518 },
@@ -37,13 +43,13 @@ async function play(sides: Record<Color, Side>, rng: () => number) {
     const side = sides[color];
     if (ply === 40) edgeAt20 = materialEdge(g, "white");
     if (g.step === "normal") {
-      const available = POWER_UPS.filter((d) => !powerBlocked(g, d.id) && d.id !== "scout-report" && d.id !== "assistants-flag")
+      const available = POWER_UPS.filter((d) => !powerBlocked(g, d.id) && d.id !== "scout-report" && d.id !== "assistants-flag" && d.id !== side.ban)
         .map((d) => ({ id: d.id, cost: powerCost(g, color, d.id) }));
       if (available.length) {
         const t0 = Date.now();
         const choice = await side.bot.choosePowerUp({
           fen: g.fen, color, form: g.players[color].form, available, inCheck: positionOf(g.fen).isCheck(),
-          options: side.smart ? botPowerOptions(g) : undefined,
+          options: side.smart ? withoutBanned(botPowerOptions(g), side.ban) : undefined,
         });
         if (side.smart) { timing.calls++; timing.ms += Date.now() - t0; timing.max = Math.max(timing.max, Date.now() - t0); }
         if (choice) {
@@ -103,7 +109,9 @@ async function main() {
   for (let i = 0; i < GAMES; i++) {
     const smartWhite = i % 2 === 0;
     const smart: Side = { bot: createBotWith(id, eA, rng, undefined, choosePowerUp), engine: eA, smart: true };
-    const old: Side = { bot: createBotWith(id, eB, rng, undefined, choosePowerUp), engine: eB, smart: false };
+    const old: Side = withoutArg
+      ? { bot: createBotWith(id, eB, rng, undefined, choosePowerUp), engine: eB, smart: true, ban: withoutArg as PowerUpId }
+      : { bot: createBotWith(id, eB, rng, undefined, choosePowerUp), engine: eB, smart: false };
     const sides = smartWhite ? { white: smart, black: old } : { white: old, black: smart };
     const r = await play(sides, rng);
     const s = smartWhite ? r.white : 1 - r.white;
@@ -117,7 +125,7 @@ async function main() {
     }
     console.log(`game ${i + 1}: planner ${smartWhite ? "white" : "black"} scored ${s}`);
   }
-  console.log(JSON.stringify({ bot: spec, games: GAMES, plannerScore: smartScore / GAMES, usage, runaway: { leadsAtMove20: leads, leaderWon: leaderWins }, plannerMs: { avg: Math.round(timing.ms / Math.max(1, timing.calls)), max: timing.max } }, null, 1));
+  console.log(JSON.stringify({ bot: spec, games: GAMES, ...(withoutArg ? { otherSideWithout: withoutArg } : {}), plannerScore: smartScore / GAMES, usage, runaway: { leadsAtMove20: leads, leaderWon: leaderWins }, plannerMs: { avg: Math.round(timing.ms / Math.max(1, timing.calls)), max: timing.max } }, null, 1));
   (eA as unknown as { transport: { close(): void } }).transport.close();
   (eB as unknown as { transport: { close(): void } }).transport.close();
   process.exit(0);

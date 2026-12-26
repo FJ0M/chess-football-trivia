@@ -11,6 +11,8 @@ export type TargetKind =
   | "own-pawn"
   /** An empty square on your own 2nd rank. */
   | "own-second-rank"
+  /** An empty square on your own back rank. */
+  | "own-back-rank"
   /** Two of your own pieces, not the king. */
   | "two-own-pieces";
 
@@ -44,6 +46,8 @@ export const POWER_UPS: PowerUpDef[] = [
   { id: "golden-boot", name: "Golden Boot", kind: "football", cost: 2, cooldown: 8, stars: 1, effect: "Your next right answer earns double Form", rule: "Doubles the question's own Form, not the bonuses. Lasts until you get one right", target: "none" },
   { id: "formation-change", name: "Formation Change", kind: "chess", cost: 6, cooldown: 12, stars: 2, effect: "Swap two of your pieces (not the king)", rule: "Not while in check, not a frozen piece, no pawn past its 5th rank, and can't give check. Your move this turn can't capture", target: "two-own-pieces" },
   { id: "super-sub", name: "Super-Sub", kind: "football", cost: 7, cooldown: 15, stars: 4, effect: "Upgrade a pawn to a knight", rule: "Your move this turn can't capture", target: "own-pawn" },
+  // Deadline Day (Freddie, 2026-12-26): a brand-new knight for 10 Form. Name and piece still to be confirmed.
+  { id: "signing", name: "Deadline Day", kind: "football", cost: 10, cooldown: 20, stars: 5, effect: "Sign a new knight onto an empty square on your back rank", rule: "It can't land giving check, and your move this turn can't capture", target: "own-back-rank" },
   { id: "red-card", name: "Red Card", kind: "football", cost: 5, cooldown: 15, stars: 3, effect: "Send off one enemy pawn", rule: "Not a pawn on its 6th or 7th rank", target: "enemy-pawn" },
   { id: "extra-time", name: "Extra Time", kind: "chess", cost: 6, cooldown: 14, stars: 3, effect: "The piece you move gets a second move this turn", rule: "Neither move can capture, and the second can't give check", target: "none" },
   { id: "assistants-flag", name: "Video Analysis", kind: "hint", cost: 1, cooldown: 3, stars: 1, effect: "Shows every square the opponent attacks", target: "none" },

@@ -378,6 +378,7 @@ body { margin: 0; background: var(--chrome-bg); color: var(--chrome-fg); transit
 .fx-pulse { position: absolute; width: 12.5%; height: 12.5%; box-sizing: border-box; border-radius: 50%; border: 4px solid var(--fx-c, #ffd23f); animation: fx-pulse 1s ease-out both; }
 .fx-pulse.fx-tactical-foul { --fx-c: #8fd8ff; background: rgba(143,216,255,.35); border-radius: 12%; }
 .fx-pulse.fx-super-sub { --fx-c: #ffd23f; }
+.fx-pulse.fx-signing { --fx-c: #ffd23f; }
 .fx-pulse.fx-substitution { --fx-c: #4ad66d; }
 .fx-pulse.fx-counter-attack { --fx-c: #ff8a3d; }
 .fx-pulse.fx-formation-change { --fx-c: #b98cff; }

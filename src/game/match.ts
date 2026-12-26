@@ -18,7 +18,7 @@ import {
   usePowerUp, withClocksFrom, type MoveResult,
 } from "./rules";
 import { TIMER_MS, type Card, type QuestionBank } from "./trivia";
-import { CLUE_MS, type WhoAmI, type WhoAmIBank } from "./whoami";
+import type { WhoAmI, WhoAmIBank } from "./whoami";
 import { DRAW_WORDS } from "./history";
 import { material } from "./material";
 import type { Color, GameOptions, GameState, PowerUpId, PromoRole, Question } from "./types";
@@ -44,7 +44,7 @@ export type Phase =
       kind: "question"; color: Color; q: Question; card: Card; puskas: boolean; bonus: boolean; landed: string | null;
       startedAt: number; limitMs: number; label: string;
     }
-  | { kind: "whoami"; color: Color; set: WhoAmI; square: string; clues: number; clueAt: number; bonus: boolean }
+  | { kind: "whoami"; color: Color; set: WhoAmI; square: string; clues: number; bonus: boolean }
   /** A right "Who am I?": the player picks the earned piece or a lower one (handy when a queen would stalemate). */
   | { kind: "promote"; color: Color; set: WhoAmI; square: string; clues: number; earned: PromoRole }
   | {
@@ -175,7 +175,7 @@ export type Action =
   | { type: "pick"; index: number; puskas: boolean }
   | { type: "answer"; choice: number | null }
   | { type: "next-clue" }
-  /** A "Who am I?" guess: typed text from a player, an option index from a bot, or null when time runs out. */
+  /** A "Who am I?" guess: typed text from a player, an option index from a bot, or null when they give up after the last clue. */
   | { type: "guess"; input: string | number | null }
   /** The piece a player picked after a right "Who am I?". */
   | { type: "promote"; role: PromoRole }
@@ -273,6 +273,7 @@ export function targetPrompt(t: string): string {
     case "enemy-pawn": return "tap an enemy pawn";
     case "own-pawn": return "tap one of your pawns";
     case "own-second-rank": return "tap an empty square on your 2nd rank";
+    case "own-back-rank": return "tap an empty square on your back rank";
     case "two-own-pieces": return "tap the first of two pieces to swap";
     default: return "";
   }
@@ -408,7 +409,7 @@ class Turn {
       this.note(`${name} reaches the end: "Who am I?" decides the new piece`);
       const club = r.state.players[mover].club;
       const set = banks[mover].whoami.draw(club);
-      this.go({ kind: "whoami", color: mover, set, square: t.square, clues: 1, clueAt: this.env.now, bonus: !!club && set.club === club });
+      this.go({ kind: "whoami", color: mover, set, square: t.square, clues: 1, bonus: !!club && set.club === club });
       return;
     }
     const bonus = t.kind === "hot-spot";
@@ -576,7 +577,7 @@ class Turn {
     if (p.kind !== "whoami") return;
     if (p.clues >= 5) { this.guess(null); return; }
     this.sfx("tick");
-    this.go({ ...p, clues: p.clues + 1, clueAt: this.env.now });
+    this.go({ ...p, clues: p.clues + 1 });
   }
 
   /** Ends a "Who am I?": sets the piece and shows the result. */
@@ -592,7 +593,7 @@ class Turn {
     const rest = p.set.clues.slice(p.clues);
     this.go({
       kind: "result", color: p.color, correct,
-      title: correct ? `${who} got it on clue ${p.clues}!` : timedOut ? "Time's up!" : `${who} got it wrong`,
+      title: correct ? `${who} got it on clue ${p.clues}!` : timedOut ? `${who} gave up` : `${who} got it wrong`,
       lines: [
         ...(typed && !correct ? [`"${typed}" isn't right: it was ${name}`] : []),
         res.line,
@@ -684,9 +685,8 @@ class Turn {
   private tick(dt: number) {
     const now = this.env.now;
     const p = this.p;
-    // A person who runs out of time on a question, a clue or a penalty (bots act on their own).
+    // A person who runs out of time on a question or a penalty (bots act on their own; "Who am I?" has no timer).
     if (p.kind === "question" && !this.isBot(p.color) && p.limitMs - (now - p.startedAt) <= 0) this.answer(null);
-    else if (p.kind === "whoami" && !this.isBot(p.color) && now - p.clueAt >= CLUE_MS) this.nextClue();
     else if (p.kind === "result" && now - p.shownAt >= (p.auto ? RESULT_MS : RESULT_MS_HUMAN)) this.continueOn();
     else if (p.kind === "shootout" && p.choice === null && !this.isBot(p.taker) && now - p.startedAt > TIMER_MS.normal) this.kick(null);
     // The last 3 seconds of a person's question or penalty tick away.
@@ -720,7 +720,6 @@ class Turn {
   private unpause(d: number) {
     const p = this.p;
     if (p.kind === "question" || p.kind === "shootout") this.go({ ...p, startedAt: p.startedAt + d });
-    else if (p.kind === "whoami") this.go({ ...p, clueAt: p.clueAt + d });
     else if (p.kind === "result") this.go({ ...p, shownAt: p.shownAt + d });
   }
 }

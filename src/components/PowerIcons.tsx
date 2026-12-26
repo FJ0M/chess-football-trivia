@@ -89,6 +89,14 @@ const ICONS: Record<string, ReactNode> = {
       <path d="M19 2.5l.7 1.6 1.7.2-1.3 1.1.4 1.7-1.5-.9-1.5.9.4-1.7-1.3-1.1 1.7-.2z" style={F} />
     </>
   ),
+  // Deadline Day: the clock about to strike 11pm, and a signing (+).
+  signing: (
+    <>
+      <circle cx="10" cy="13" r="7.5" />
+      <path d="M10 13V8.5M10 13l-2.5 1.5" />
+      <path d="M19.5 2v6M16.5 5h6" />
+    </>
+  ),
   // Fast-forward: one piece moves twice in one turn.
   "extra-time": (
     <>

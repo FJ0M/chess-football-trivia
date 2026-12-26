@@ -29,6 +29,7 @@ export type PowerUpId =
   | "golden-boot"
   | "formation-change"
   | "super-sub"
+  | "signing"
   | "red-card"
   | "extra-time"
   | "fergie-time"
