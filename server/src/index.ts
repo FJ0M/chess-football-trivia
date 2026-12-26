@@ -60,14 +60,15 @@ const CORS = {
 };
 const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json", ...CORS } });
 
-/** Clocks move on this often while they're running. */
-const TICK_MS = 250;
-/** Each phone gets a fresh copy this often anyway, to keep its clocks honest. */
-const RESYNC_MS = 5000;
 /** A phone that hasn't been heard from for this long has gone (it pings every 10 seconds). */
 const SILENT_MS = 30_000;
+/** During a live match the server looks for phones that have gone quiet this often (see reap). */
+const REAP_MS = 20_000;
 /** A match nobody has touched for this long is deleted. */
 const KEEP_MS = 45 * 24 * 3600 * 1000;
+/** The phones' keep-alive ping, answered by Cloudflare without waking the match up. */
+const PING = JSON.stringify({ t: "ping" });
+const PONG = JSON.stringify({ t: "pong" });
 
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
@@ -92,21 +93,39 @@ export default {
   },
 };
 
+/** What each socket remembers about itself (it survives the match sleeping). */
+interface Tag {
+  color: Color;
+  /** When this phone last sent something other than a ping. */
+  heard: number;
+  /** Closed by the server for going quiet: no longer counted. */
+  gone?: boolean;
+}
+
+/**
+ * One match. It sleeps between moves: the sockets use Cloudflare's WebSocket hibernation, pings are
+ * answered without waking it, and instead of ticking the clocks it sets an alarm for the next moment
+ * something is due (see Host.nextDue). While it sleeps it costs nothing, and when it wakes it reloads
+ * the match from storage, which is saved whenever the match changes. The clocks' times are saved with
+ * the moment they were read (lastTick), so a match reloaded later works out the time since then.
+ */
 export class Room extends DurableObject<Env> {
   private host: Host | null = null;
   private loaded = false;
-  private sockets = new Map<WebSocket, Color>();
-  private heard = new Map<WebSocket, number>();
-  private reaper: ReturnType<typeof setInterval> | null = null;
-  private timer: ReturnType<typeof setInterval> | null = null;
-  private lastSync = 0;
-  private lastSave = 0;
+  /** The alarm as last set (undefined until read from storage). */
+  private alarmAt: number | null | undefined = undefined;
+
+  constructor(ctx: DurableObjectState, env: Env) {
+    super(ctx, env);
+    ctx.setWebSocketAutoResponse(new WebSocketRequestResponsePair(PING, PONG));
+  }
 
   private async load(): Promise<Host | null> {
     if (!this.loaded) {
       const s = await this.ctx.storage.get<RoomState>("room");
       if (s) {
         this.host = new Host(s, loadContent);
+        this.host.connected = this.counts();
         this.carryOut(this.host.restore());
       }
       this.loaded = true;
@@ -114,22 +133,77 @@ export class Room extends DurableObject<Env> {
     return this.host;
   }
 
-  private async save(force = false) {
-    if (!this.host) return;
+  private async save() {
+    if (this.host) await this.ctx.storage.put("room", this.host.s);
+  }
+
+  private tag(ws: WebSocket): Tag | null {
+    try { return ws.deserializeAttachment() as Tag | null; } catch { return null; }
+  }
+  /** The open sockets, with their colours. */
+  private open(except?: WebSocket): Array<[WebSocket, Color]> {
+    const out: Array<[WebSocket, Color]> = [];
+    for (const ws of this.ctx.getWebSockets()) {
+      const t = this.tag(ws);
+      if (ws !== except && t && !t.gone && ws.readyState !== WebSocket.CLOSED && ws.readyState !== WebSocket.CLOSING) out.push([ws, t.color]);
+    }
+    return out;
+  }
+  private counts(except?: WebSocket): Record<Color, number> {
+    const n = { white: 0, black: 0 };
+    for (const [, c] of this.open(except)) n[c]++;
+    return n;
+  }
+
+  /** Sets the alarm for whatever comes first: a clock running down, a look for quiet phones, or deleting an old match. */
+  private async schedule() {
     const now = Date.now();
-    if (!force && now - this.lastSave < 2000) return;
-    this.lastSave = now;
-    await this.ctx.storage.put("room", this.host.s);
-    await this.ctx.storage.setAlarm(now + KEEP_MS);
+    const host = this.host;
+    let at = host ? host.s.updatedAt + KEEP_MS : now + KEEP_MS;
+    const due = host?.nextDue(now);
+    if (due !== null && due !== undefined) at = Math.min(at, now + due);
+    if (host?.s.settings.kind === "live" && host.running()) at = Math.min(at, now + REAP_MS);
+    if (this.alarmAt === undefined) this.alarmAt = await this.ctx.storage.getAlarm();
+    // An alarm that's already set for sooner wakes the match anyway (and it sets the next one then): saves a write.
+    if (this.alarmAt !== null && this.alarmAt > now && this.alarmAt <= at) return;
+    this.alarmAt = at;
+    await this.ctx.storage.setAlarm(at);
   }
 
   async alarm() {
-    const s = await this.ctx.storage.get<RoomState>("room");
-    if (!s || Date.now() - s.updatedAt >= KEEP_MS - 60_000) {
-      for (const ws of this.sockets.keys()) ws.close(1000, "Match deleted");
+    this.alarmAt = null;
+    const host = await this.load();
+    const now = Date.now();
+    if (!host) { await this.ctx.storage.deleteAll(); return; }
+    if (now - host.s.updatedAt >= KEEP_MS - 60_000 && !this.ctx.getWebSockets().length) {
       await this.ctx.storage.deleteAll();
       this.host = null;
-    } else await this.ctx.storage.setAlarm(s.updatedAt + KEEP_MS);
+      this.alarmAt = undefined;
+      return;
+    }
+    const dropped = this.reap(now);
+    const out = dropped ? host.recount(this.counts(), now) : host.tick(now);
+    this.carryOut(out);
+    await this.schedule();
+  }
+
+  /**
+   * A locked phone can leave its socket half-open without saying goodbye: closes the ones gone quiet.
+   * Checked whenever the match wakes (so the other player's move finds them, and they get a notification
+   * instead), and every REAP_MS during a live match (whose clocks stop while a player is away).
+   */
+  private reap(now: number): boolean {
+    let dropped = false;
+    for (const ws of this.ctx.getWebSockets()) {
+      const t = this.tag(ws);
+      if (!t || t.gone) continue;
+      const pong = this.ctx.getWebSocketAutoResponseTimestamp(ws)?.getTime() ?? 0;
+      if (now - Math.max(t.heard, pong) <= SILENT_MS) continue;
+      ws.serializeAttachment({ ...t, gone: true });
+      try { ws.close(4000, "Gone quiet"); } catch { /* already closed */ }
+      dropped = true;
+    }
+    return dropped;
   }
 
   async fetch(request: Request): Promise<Response> {
@@ -144,7 +218,8 @@ export class Room extends DurableObject<Env> {
       if (!req) return json({ error: "Bad request" }, 400);
       this.host = Host.create(id, req, now);
       this.host.setContent(loadContent);
-      await this.save(true);
+      await this.save();
+      await this.schedule();
       const color = this.host.s.hostColor;
       return json({ id, token: this.host.s.seats[color]!.token, color });
     }
@@ -158,9 +233,10 @@ export class Room extends DurableObject<Env> {
       if (!seat) return json({ error: "Someone's already taken that seat" }, 409);
       this.notify(host.joinedNotice());
       await this.loadScore();
-      await this.save(true);
+      await this.save();
       // The inviter may be waiting on the link screen: kick off.
       this.broadcast({ changed: true, fx: [{ kind: "sfx", sound: "kickoff" }], later: [], lookup: null, notify: [] });
+      await this.schedule();
       return json(seat);
     }
     const color = host.colorOf(url.searchParams.get("token"));
@@ -171,51 +247,52 @@ export class Room extends DurableObject<Env> {
       const sub = cleanSubscription(body?.subscription);
       if (!sub && typeof body?.remove !== "string") return json({ error: "Bad request" }, 400);
       host.setPush(color, sub, body?.remove);
-      await this.save(true);
+      await this.save();
       return json({ ok: true });
     }
     if (what === "ws") {
       if (request.headers.get("Upgrade") !== "websocket") return json({ error: "Expected a WebSocket" }, 426);
       const pair = new WebSocketPair();
       const [client, server] = [pair[0], pair[1]];
-      server.accept();
-      this.sockets.set(server, color);
-      this.heard.set(server, now);
-      // A locked phone can leave its socket half-open without saying goodbye: drop the ones gone quiet.
-      this.reaper ??= setInterval(() => {
-        const t = Date.now();
-        for (const [ws, at] of this.heard) if (t - at > SILENT_MS) { try { ws.close(4000, "Gone quiet"); } catch { /* already closed */ } this.onClose(ws); }
-        if (!this.sockets.size && this.reaper) { clearInterval(this.reaper); this.reaper = null; }
-      }, 10_000);
-      server.addEventListener("message", (e) => this.onMessage(server, e.data));
-      const gone = () => this.onClose(server);
-      server.addEventListener("close", gone);
-      server.addEventListener("error", gone);
-      this.carryOut(host.connect(color, now));
+      this.ctx.acceptWebSocket(server);
+      server.serializeAttachment({ color, heard: now } satisfies Tag);
+      // The new phone always gets the match, even if nothing else changed.
+      this.carryOut({ ...host.recount(this.counts(), now), changed: true });
+      await this.schedule();
       return new Response(null, { status: 101, webSocket: client });
     }
     return json({ error: "Not found" }, 404);
   }
 
-  private onMessage(ws: WebSocket, data: string | ArrayBuffer) {
-    const host = this.host;
-    const color = this.sockets.get(ws);
-    if (!host || !color || typeof data !== "string" || data.length > 4000) return;
-    this.heard.set(ws, Date.now());
+  async webSocketMessage(ws: WebSocket, data: string | ArrayBuffer) {
+    const host = await this.load();
+    const t = this.tag(ws);
+    if (!host || !t || t.gone || typeof data !== "string" || data.length > 4000) return;
+    const now = Date.now();
+    ws.serializeAttachment({ ...t, heard: now });
+    if (data === PING) { this.send(ws, { t: "pong" }); return; }
     let msg: ClientMessage;
     try { msg = JSON.parse(data); } catch { return; }
     if (msg.t === "ping") { this.send(ws, { t: "pong" }); return; }
-    const out = host.receive(color, msg, Date.now());
+    if (this.reap(now)) this.carryOut(host.recount(this.counts(), now));
+    const out = host.receive(t.color, msg, now);
     if ("error" in out) { this.send(ws, { t: "error", message: out.error }); return; }
     this.carryOut(out);
+    await this.schedule();
   }
 
-  private onClose(ws: WebSocket) {
-    const color = this.sockets.get(ws);
-    this.heard.delete(ws);
-    if (!color || !this.host) return;
-    this.sockets.delete(ws);
-    this.carryOut(this.host.disconnect(color, Date.now()));
+  async webSocketClose(ws: WebSocket, code: number, reason: string) {
+    try { ws.close(code === 1005 || code === 1006 ? 1000 : code, reason); } catch { /* already closed */ }
+    await this.gone(ws);
+  }
+  async webSocketError(ws: WebSocket) {
+    await this.gone(ws);
+  }
+  private async gone(ws: WebSocket) {
+    const host = await this.load();
+    if (!host) return;
+    this.carryOut(host.recount(this.counts(ws), Date.now()));
+    await this.schedule();
   }
 
   private send(ws: WebSocket, m: ServerMessage) {
@@ -225,8 +302,7 @@ export class Room extends DurableObject<Env> {
   private broadcast(out: Out) {
     if (!this.host) return;
     const now = Date.now();
-    this.lastSync = now;
-    for (const [ws, c] of this.sockets) this.send(ws, { t: "state", view: this.host.view(c, now), fx: out.fx });
+    for (const [ws, c] of this.open()) this.send(ws, { t: "state", view: this.host.view(c, now), fx: out.fx });
   }
 
   /** Both want a rematch: set up the new match in a room of its own and hand each player their seat. */
@@ -237,7 +313,7 @@ export class Room extends DurableObject<Env> {
     const next = Host.rematch(host.s, id, Date.now(), loadContent, Math.random, randomPosition());
     await this.env.ROOMS.get(this.env.ROOMS.idFromName(id)).adopt(next.s);
     host.setRematch(id, next.s);
-    await this.save(true);
+    await this.save();
     this.broadcast({ changed: true, fx: [], later: [], lookup: null, notify: [] });
     const away = (["white", "black"] as Color[]).filter((c) => host.connected[c] === 0);
     this.notify(away.map((c) => ({ color: c, title: `Rematch on v ${host.s.seats[c === "white" ? "black" : "white"]!.name}`, body: "Same rules, colours swapped. Tap to play." })));
@@ -249,7 +325,8 @@ export class Room extends DurableObject<Env> {
     if (this.host) return;
     this.host = new Host(state, loadContent);
     await this.loadScore();
-    await this.save(true);
+    await this.save();
+    await this.schedule();
   }
 
   private ledger() { return this.env.LEDGER.get(this.env.LEDGER.idFromName("scores")); }
@@ -272,7 +349,7 @@ export class Room extends DurableObject<Env> {
     try {
       host.s.h2h = await this.ledger().record(key, r.a, r.b, r.winner);
     } catch { host.s.h2hDone = false; return; }
-    await this.save(true);
+    await this.save();
     this.broadcast({ changed: true, fx: [], later: [], lookup: null, notify: [] });
   }
 
@@ -283,26 +360,31 @@ export class Room extends DurableObject<Env> {
     const id = host.s.id;
     const jobs = list.flatMap((n) => (host.s.seats[n.color]?.push ?? []).map(async (sub) => {
       const res = await sendPush(sub, { title: n.title, body: n.body, open: id, tag: `cft-${id}` }, await vapidKeys(this.env), this.env.PUSH_SUBJECT);
-      if (res === "gone") { host.dropPush(sub.endpoint); await this.save(true); }
+      if (res === "gone") { host.dropPush(sub.endpoint); await this.save(); }
     }));
     if (jobs.length) this.ctx.waitUntil(Promise.allSettled(jobs));
   }
 
-  /** Sends the news, asks for engine moves, sets timers, saves, and starts or stops the clock. */
+  /**
+   * Sends the news, asks for engine moves, sets short timers and saves. Only real changes are saved and
+   * sent: the phones run the clocks for show between updates, and the alarm (see schedule) wakes the
+   * match when a clock runs down.
+   */
   private carryOut(out: Out) {
     const host = this.host;
     if (!host) return;
-    const now = Date.now();
-    if (out.changed || out.fx.length || (host.running() && now - this.lastSync >= RESYNC_MS)) this.broadcast(out);
-    if (out.lookup) for (const [ws, c] of this.sockets) if (c === out.lookup.color) this.send(ws, { t: "lookup", e: out.lookup });
+    if (out.changed || out.fx.length) this.broadcast(out);
+    if (out.lookup) for (const [ws, c] of this.open()) if (c === out.lookup.color) this.send(ws, { t: "lookup", e: out.lookup });
     if (out.notify.length) this.notify(out.notify);
     if (out.rematch) void this.startRematch();
     if (host.s.match?.game.outcome && !host.s.h2hDone) void this.recordScore();
-    for (const l of out.later) setTimeout(() => this.host && this.carryOut(this.host.later(l.action as Action, Date.now())), l.delayMs);
-    if (out.changed) void this.save(true);
-    else if (host.running()) void this.save();
-    if (host.running() && !this.timer) this.timer = setInterval(() => this.host && this.carryOut(this.host.tick(Date.now())), TICK_MS);
-    else if (!host.running() && this.timer) { clearInterval(this.timer); this.timer = null; }
+    // The short pauses (after a penalty, say): a timer keeps the match awake for those few seconds.
+    for (const l of out.later) setTimeout(() => {
+      if (!this.host) return;
+      this.carryOut(this.host.later(l.action as Action, Date.now()));
+      void this.schedule();
+    }, l.delayMs);
+    if (out.changed) void this.save();
   }
 }
 
