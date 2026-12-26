@@ -227,8 +227,7 @@ export function awardSeasonBadges(h: Parameters<typeof judgeSeason>[0], at = new
   return ids.map((id) => ({ id, again: !!before.earned[id] }));
 }
 
-// Trophies: one cup for each bot. The ladder bots play at one strength, so one cup each;
-// the retired originals (Ollie, Ryan, Freddie) keep any bronze, silver or gold cups already won.
+// Trophies: one cup for each ladder bot.
 export const LADDER_CUPS: Record<string, string> = {
   pawny: "Sunday League Shield",
   lenny: "Charity Shield",
@@ -241,20 +240,13 @@ export const LADDER_CUPS: Record<string, string> = {
   knightingale: "The Cup",
   rookland: "League Title",
 };
-export const ORIGINALS = ["ollie", "ryan", "freddie"] as const;
-export const LEVEL_TIER: Record<string, Tier> = { low: "bronze", medium: "silver", hard: "gold" };
 
-export interface Cup { botId: string; name: string; who: string; tier: Tier; level?: string; won: number }
+export interface Cup { botId: string; name: string; who: string; tier: Tier; won: number }
 
 /** Every cup in the cabinet, won or not, from the high scores. */
 export function cups(scores: Scores): Cup[] {
-  const winsFor = (id: string, level?: string) => Object.entries(scores.bots)
-    .filter(([k]) => k.split(":")[0] === id && (!level || k.split(":")[1] === level))
+  const winsFor = (id: string) => Object.entries(scores.bots)
+    .filter(([k]) => k.split(":")[0] === id)
     .reduce((n, [, r]) => n + (r.won ?? 0), 0);
-  const ladder = LADDER_BOT_IDS.map((id, i): Cup => ({ botId: id, name: LADDER_CUPS[id] ?? `${BOT_NAMES[id]} Cup`, who: BOT_NAMES[id] ?? id, tier: i < 3 ? "bronze" : i < 7 ? "silver" : "gold", won: winsFor(id) }));
-  const originals = ORIGINALS.flatMap((id) => (["low", "medium", "hard"] as const).map((level): Cup => ({
-    botId: id, name: `${BOT_NAMES[id]}'s Cup`, who: BOT_NAMES[id] ?? id, tier: LEVEL_TIER[level], level, won: winsFor(id, level),
-  })));
-  // The originals were retired on 2026-11-09: their cups stay in the cabinet only if they were won.
-  return [...ladder, ...originals.filter((c) => c.won > 0)];
+  return LADDER_BOT_IDS.map((id, i): Cup => ({ botId: id, name: LADDER_CUPS[id] ?? `${BOT_NAMES[id]} Cup`, who: BOT_NAMES[id] ?? id, tier: i < 3 ? "bronze" : i < 7 ? "silver" : "gold", won: winsFor(id) }));
 }

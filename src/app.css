@@ -471,7 +471,6 @@ body { margin: 0; background: var(--chrome-bg); color: var(--chrome-fg); transit
 .shelf-label span { opacity: .7; margin-left: 4px; }
 .shelf { display: grid; gap: 4px 6px; padding: 6px 4px 0; border-bottom: 10px solid #3a200c; box-shadow: 0 6px 6px -4px rgba(0,0,0,.6); background: linear-gradient(transparent 80%, rgba(0,0,0,.18)); }
 .shelf.cups { grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); }
-.shelf.cups.originals { grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); }
 .shelf.pins { grid-template-columns: repeat(auto-fill, minmax(70px, 1fr)); }
 .cup-slot, .pin-slot { font: inherit; color: inherit; background: none; border: 0; padding: 4px 0 2px; display: grid; justify-items: center; align-content: end; gap: 3px; cursor: pointer; min-width: 0; }
 .pin-slot.mystery { cursor: default; }
