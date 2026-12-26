@@ -1,0 +1,184 @@
+import { describe, expect, it } from "vitest";
+import { Host, cleanSettings, type Content } from "./host";
+import { redact, onlyClocks } from "./protocol";
+import { ONLINE_CLUE_MS, startMatch, step, type Match } from "../game/match";
+import { newGame } from "../game/rules";
+import type { Color, Difficulty, Question } from "../game/types";
+import type { WhoAmI } from "../game/whoami";
+
+const DIFFS: Difficulty[] = ["easy", "medium", "hard"];
+const QUESTIONS: Question[] = DIFFS.flatMap((d) =>
+  Array.from({ length: 12 }, (_, i) => ({
+    id: `${d}-${i}`, question: `Question ${d} ${i}?`, options: ["A", "B", "C", "D"], answer: 1, difficulty: d,
+    topic: i % 2 ? "Premier League" : "Transfers", club: null, verified: true, explanation: "Because B.",
+  })),
+);
+const SET: WhoAmI = { id: "w1", clues: ["c1", "c2", "c3", "c4", "c5"], options: ["Mark Noble", "B", "C", "D"], answer: 0, name: "Mark Noble", club: null, verified: true };
+const CONTENT: Content = { questions: QUESTIONS, sets: [SET], clubs: ["west-ham", "brighton", "fulham"] };
+
+function room(kind: "live" | "turns" = "live", timed = false) {
+  const host = Host.create("room1", { settings: { kind, trivia: true, timed, minutes: 5, chess960: false, position: 518 }, side: "white", name: "Freddie", club: "brighton", seen: [] }, 1000);
+  host.setContent(() => CONTENT);
+  const joined = host.join({ name: "Ryan", club: "west-ham", seen: [] }, 1000)!;
+  return { host, white: host.s.seats.white!.token, black: joined.token };
+}
+const act = (h: Host, c: Color, a: unknown, now: number) => h.receive(c, { t: "act", a: a as never }, now);
+
+describe("online host: seats", () => {
+  it("the inviter keeps their colour, the friend takes the other seat, and a third person can't join", () => {
+    const { host, white, black } = room();
+    expect(host.colorOf(white)).toBe("white");
+    expect(host.colorOf(black)).toBe("black");
+    expect(host.colorOf("nope")).toBeNull();
+    expect(host.join({ name: "Ollie", club: null, seen: [] }, 2000)).toBeNull();
+    expect(host.s.match?.game.players.black.name).toBe("Ryan");
+    expect(host.s.match?.game.options.mode).toBe("online");
+    expect(host.info().full).toBe(true);
+  });
+
+  it("two players with the same name are told apart", () => {
+    const host = Host.create("r", { settings: cleanSettings({}), side: "black", name: "Fred", club: null, seen: [] }, 0);
+    host.setContent(() => CONTENT);
+    host.join({ name: "fred", club: null, seen: [] }, 0);
+    expect(host.s.seats.white!.name).toBe("fred 2");
+  });
+
+  it("settings that make no sense fall back to the defaults, and taking turns has no clock", () => {
+    expect(cleanSettings({ kind: "turns", timed: true, minutes: 7 } as never)).toMatchObject({ kind: "turns", timed: false, minutes: 10, trivia: true });
+  });
+});
+
+describe("online host: turns and answers", () => {
+  it("only the player whose turn it is can move", () => {
+    const { host } = room();
+    host.connect("white", 1000); host.connect("black", 1000);
+    act(host, "black", { type: "move", uci: "e7e5" }, 1100);
+    expect(host.s.match!.game.history.length).toBe(0);
+    const out = act(host, "white", { type: "move", uci: "e2e4" }, 1200);
+    expect("error" in out).toBe(false);
+    expect(host.s.match!.game.history.length).toBe(1);
+  });
+
+  it("a capture's question goes to the capturer, who never sees the right answer until they've answered", () => {
+    const { host } = room();
+    host.connect("white", 1000); host.connect("black", 1000);
+    let now = 1000;
+    for (const [c, uci] of [["white", "e2e4"], ["black", "d7d5"], ["white", "e4d5"]] as const) act(host, c, { type: "move", uci }, (now += 100));
+    const m = host.s.match!;
+    expect(m.phase.kind).toBe("cards");
+    act(host, "black", { type: "pick", index: 0, puskas: false }, (now += 100));
+    expect(host.s.match!.phase.kind).toBe("cards");
+    act(host, "white", { type: "pick", index: 1, puskas: false }, (now += 100));
+    const p = host.s.match!.phase;
+    expect(p.kind).toBe("question");
+    for (const c of ["white", "black"] as Color[]) {
+      const v = host.view(c, now).match!.phase;
+      expect(v.kind === "question" && v.q.answer).toBe(-1);
+      expect(v.kind === "question" && v.q.explanation).toBeUndefined();
+    }
+    act(host, "white", { type: "answer", choice: 1 }, (now += 100));
+    const r = host.view("white", now).match!.phase;
+    expect(r.kind).toBe("result");
+    expect(r.kind === "result" && r.correct).toBe(true);
+    expect(r.kind === "result" && r.answer).toBe(1);
+  });
+
+  it("an answer after the time is up counts as too late", () => {
+    const { host } = room();
+    host.connect("white", 1000); host.connect("black", 1000);
+    let now = 1000;
+    for (const [c, uci] of [["white", "e2e4"], ["black", "d7d5"], ["white", "e4d5"]] as const) act(host, c, { type: "move", uci }, (now += 100));
+    act(host, "white", { type: "pick", index: 0, puskas: false }, (now += 100));
+    act(host, "white", { type: "answer", choice: 1 }, now + 60_000);
+    const r = host.s.match!.phase;
+    expect(r.kind === "result" && r.choice).toBeNull();
+  });
+
+  it("a guess has to be typed: an option number would let you guess the footballer from four", () => {
+    const { host } = room();
+    expect("error" in act(host, "white", { type: "guess", input: 0 }, 1000)).toBe(true);
+    expect("error" in act(host, "white", { type: "launch-missiles" }, 1000)).toBe(true);
+  });
+
+  it("resigning always resigns your own side", () => {
+    const { host } = room();
+    host.connect("white", 1000); host.connect("black", 1000);
+    act(host, "black", { type: "resign", color: "white" }, 1100);
+    const o = host.s.match!.game.outcome;
+    expect(o && "winner" in o && o.winner).toBe("white");
+    expect(host.status("black").result).toBe("lost");
+  });
+});
+
+describe("online host: pausing", () => {
+  it("live: the clocks run only while both phones are connected", () => {
+    const { host } = room("live", true);
+    host.connect("white", 1000);
+    expect(host.running()).toBe(false);
+    host.connect("black", 2000);
+    expect(host.running()).toBe(true);
+    host.tick(12_000);
+    const left = host.s.match!.game.players.white.clockMs!;
+    expect(left).toBe(5 * 60_000 - 10_000);
+    host.disconnect("black", 13_000);
+    expect(host.running()).toBe(false);
+    host.tick(60_000);
+    expect(host.s.match!.game.players.white.clockMs).toBe(left - 1000);
+    host.connect("black", 70_000);
+    host.tick(71_000);
+    expect(host.s.match!.game.players.white.clockMs).toBe(left - 2000);
+  });
+
+  it("taking turns: runs while the player who's up is there, whether or not the other is", () => {
+    const { host } = room("turns");
+    host.connect("black", 1000);
+    expect(host.running()).toBe(false);
+    host.connect("white", 1000);
+    host.disconnect("black", 1000);
+    expect(host.running()).toBe(true);
+    act(host, "white", { type: "move", uci: "e2e4" }, 1100);
+    expect(host.running()).toBe(false);
+    expect(host.status("black").yourMove).toBe(true);
+    expect(host.status("white").yourMove).toBe(false);
+  });
+
+  it("a Manager's Tip waiting on the engine is asked for again when that player comes back", () => {
+    const { host } = room();
+    host.s.lookup = { kind: "lookup", id: "managers-tip", color: "white", targets: [], fen: "x", chess960: false };
+    expect(host.connect("white", 0).lookup?.id).toBe("managers-tip");
+    expect(host.connect("black", 0).lookup).toBeNull();
+  });
+});
+
+describe("online: what each player can see", () => {
+  const online = () => startMatch(newGame({ mode: "online", online: "live", trivia: true, timed: false, chess960: false, position: 518 }, {
+    white: { name: "A", kind: "human", club: null }, black: { name: "B", kind: "human", club: null },
+  }));
+
+  it("a Who am I? shows only the clues read out so far, and not the name", () => {
+    const m: Match = { ...online(), phase: { kind: "whoami", color: "white", set: SET, square: "e8", clues: 2, bonus: false, clueAt: 0 } };
+    const p = redact(m).phase;
+    expect(p.kind === "whoami" && p.set.clues).toEqual(["c1", "c2"]);
+    expect(p.kind === "whoami" && (p.set.name ?? p.set.options.join(""))).toBe("");
+  });
+
+  it("online, the next Who am I? clue comes by itself", () => {
+    const m: Match = { ...online(), phase: { kind: "whoami", color: "white", set: SET, square: "e8", clues: 1, bonus: false, clueAt: 0 } };
+    const banks = { white: { bank: {} as never, whoami: { draw: () => SET, check: () => false } }, black: { bank: {} as never, whoami: { draw: () => SET, check: () => false } } };
+    const a = step(m, { type: "tick", dt: 200 }, { now: ONLINE_CLUE_MS - 1, banks, engineReady: true }).match;
+    expect(a.phase.kind === "whoami" && a.phase.clues).toBe(1);
+    const b = step(m, { type: "tick", dt: 200 }, { now: ONLINE_CLUE_MS, banks, engineReady: true }).match;
+    expect(b.phase.kind === "whoami" && b.phase.clues).toBe(2);
+  });
+
+  it("the replay is kept back until full time", () => {
+    expect(redact(online()).game.replay).toBeUndefined();
+  });
+
+  it("only the clocks moving isn't worth sending", () => {
+    const m = online();
+    const t = { ...m, game: { ...m.game, players: { ...m.game.players, white: { ...m.game.players.white, clockMs: 5 } } } };
+    expect(onlyClocks(m, t)).toBe(true);
+    expect(onlyClocks(m, { ...t, note: "x" })).toBe(false);
+  });
+});

@@ -17,7 +17,7 @@ const BOT = BOT_NAMES;
 const levelTag = (id: string | undefined, level: string | undefined) =>
   level && !(id && LADDER_BOT_IDS.includes(id)) ? ` · ${LEVEL[level] ?? level}` : "";
 
-type IconName = "play" | "cup" | "cog" | "bot" | "pass" | "book" | "resume" | "restart" | "exit" | "daily";
+type IconName = "play" | "cup" | "cog" | "bot" | "pass" | "book" | "resume" | "restart" | "exit" | "daily" | "online";
 const ICONS: Record<IconName, string> = {
   play: "M8 5v14l11-7z",
   cup: "M7 4h10v5a5 5 0 0 1-10 0z M7 6H4v1a3 3 0 0 0 3 3 M17 6h3v1a3 3 0 0 1-3 3 M12 14v3 M8 20h8 M9.5 17h5",
@@ -29,6 +29,7 @@ const ICONS: Record<IconName, string> = {
   restart: "M5 12a7 7 0 1 0 2-5 M5 4v4h4",
   exit: "M14 5h5v14h-5 M10 8l-4 4 4 4 M6 12h10",
   daily: "M5 6h14v13H5z M5 10h14 M9 4v4 M15 4v4 M9 14.5l2 2 4-4",
+  online: "M3 6h7v12H3z M14 6h7v12h-7z M6 15h1 M17 15h1 M10 10h4 M12 8l2 2-2 2",
 };
 
 /** A marker-drawn icon in a round magnet, as on the manager's whiteboard. */
@@ -122,7 +123,7 @@ export function ScreenHead({ id, title, onBack }: { id: string; title: string; o
   return <div className="setup-head"><button type="button" className="ghost back" onClick={onBack}>Back</button><h1 id={id}>{title}</h1></div>;
 }
 
-export function PlayMenu({ onPick, onSeason, onDaily, onRules, onBack }: { onPick: (mode: "bot" | "local") => void; onSeason: () => void; onDaily: () => void; onRules: () => void; onBack: () => void }) {
+export function PlayMenu({ onPick, onSeason, onDaily, onOnline, onRules, onBack }: { onPick: (mode: "bot" | "local") => void; onSeason: () => void; onDaily: () => void; onOnline: () => void; onRules: () => void; onBack: () => void }) {
   const [daily] = useState(dailyState);
   // A first-timer gets pointed at the rules once (audit, 2026-11-22).
   const [newHere, setNewHere] = useState(() => !seenTips().has("how-to-play"));
@@ -139,6 +140,7 @@ export function PlayMenu({ onPick, onSeason, onDaily, onRules, onBack }: { onPic
       <div className="menu-btns">
         <MenuButton icon="bot" title="Play a bot" sub="Ten bots, from 400 to 1600 Elo" primary onClick={() => onPick("bot")} />
         <MenuButton icon="cup" title="Season" sub="Climb four divisions, with a Cup run" onClick={onSeason} />
+        <MenuButton icon="online" title="Play online" sub="Send a mate a link: live, or taking turns" onClick={onOnline} />
         <MenuButton icon="pass" title="Pass and Play" sub="Two players, one device" onClick={() => onPick("local")} />
         <MenuButton icon="daily" title="Daily puzzle" onClick={onDaily}
           sub={daily.done ? `#${daily.day} done · 🔥 ${daily.streak}-day streak` : daily.streak ? `#${daily.day} ready · keep your ${daily.streak}-day streak` : `#${daily.day}: one position, one question`} />
@@ -271,7 +273,7 @@ function when(iso: string): string {
 function HistoryRow({ e, onReplay }: { e: HistoryEntry; onReplay?: () => void }) {
   const kind = resultKind(e);
   const them: Color | undefined = e.you ? (e.you === "white" ? "black" : "white") : undefined;
-  const title = e.you && them ? `vs ${e.names[them]}${levelTag(e.botId, e.botLevel)}` : `${e.names.white} v ${e.names.black}`;
+  const title = e.you && them ? `vs ${e.names[them]}${e.mode === "online" ? " · online" : levelTag(e.botId, e.botLevel)}` : `${e.names.white} v ${e.names.black}`;
   const facts = [resultText(e), `${e.moves} move${e.moves === 1 ? "" : "s"}`, e.you ? `played ${e.you === "white" ? "White" : "Black"}` : "", e.chess960 ? "Chess960" : "", e.assisted ? "assisted (Manager's Tip or VAR)" : ""].filter(Boolean);
   const tally = (c: Color) => `${e.quiz[c].right}/${e.quiz[c].asked}`;
   let numbers: string;
@@ -295,7 +297,7 @@ export function HistoryScreen({ onBack, head, onReplay }: { onBack: () => void; 
   const [list, setList] = useState(loadHistory);
   const [replays] = useState(() => new Map(loadReplays().map((r) => [r.at, r])));
   const [confirm, setConfirm] = useState(false);
-  const bot = list.filter((e) => e.you);
+  const bot = list.filter((e) => e.you && e.mode === "bot");
   const record = { won: bot.filter((e) => resultKind(e) === "won").length, drawn: bot.filter((e) => resultKind(e) === "drawn").length, lost: bot.filter((e) => resultKind(e) === "lost").length };
   return (
     <section className="setup history" aria-labelledby={head ? "achievements-title" : "history-title"}>
@@ -322,15 +324,16 @@ export function HistoryScreen({ onBack, head, onReplay }: { onBack: () => void; 
   );
 }
 
-export function PauseMenu({ onResume, onRestart, onSettings, onQuit }: { onResume: () => void; onRestart: () => void; onSettings: () => void; onQuit: () => void }) {
+export function PauseMenu({ onResume, onRestart, onSettings, onQuit, online }: { onResume: () => void; onRestart?: () => void; onSettings: () => void; onQuit: () => void; online?: boolean }) {
   return (
     <div className="sheet-backdrop" onClick={onResume}>
       <section className="sheet pause" role="dialog" aria-modal="true" aria-labelledby="pause-title" onClick={(e) => e.stopPropagation()}>
-        <h2 id="pause-title">Paused</h2>
-        <MenuButton icon="resume" title="Resume" primary onClick={onResume} />
-        <MenuButton icon="restart" title="Restart" sub="Same opponent and rules" onClick={onRestart} />
+        <h2 id="pause-title">{online ? "Menu" : "Paused"}</h2>
+        {/* Online the match carries on: the other player is still there. */}
+        <MenuButton icon="resume" title={online ? "Back to the match" : "Resume"} sub={online ? "The match doesn't pause online" : undefined} primary onClick={onResume} />
+        {onRestart && <MenuButton icon="restart" title="Restart" sub="Same opponent and rules" onClick={onRestart} />}
         <MenuButton icon="cog" title="Settings" onClick={onSettings} />
-        <MenuButton icon="exit" title="Quit to menu" onClick={onQuit} />
+        <MenuButton icon="exit" title={online ? "Leave for now" : "Quit to menu"} sub={online ? "Come back to it from Play online" : undefined} onClick={onQuit} />
       </section>
     </div>
   );

@@ -1,0 +1,357 @@
+// One online match, as the server runs it. This file has no Cloudflare code in it (that's the thin
+// shell in server/src/index.ts), so it can be tested like the rest of the game.
+//
+// The match engine (step() in match.ts) runs here, not on the phones: the server deals the questions
+// and checks the answers, and each player is only sent their own view (see redact() in protocol.ts).
+// Each phone runs the clocks for show between updates; the server's clock is the one that counts.
+//
+// Pausing: in a live match the clocks and question timers only run while both players have the game
+// open (a locked phone or a lost signal pauses it until they're back). Taking turns, they run while
+// the player whose turn it is has it open.
+
+import { actorOf, startMatch, step, type Action, type Data, type Effect, type Match } from "../game/match";
+import { newGame, turnOf } from "../game/rules";
+import { QuestionBank, withMatchSeen, type SeenStore } from "../game/trivia";
+import { WhoAmIBank, type WhoAmI } from "../game/whoami";
+import type { Color, PromoRole, Question } from "../game/types";
+import {
+  PLAYER_ACTIONS, onlineOptions, onlyClocks, redact,
+  type ClientMessage, type CreateRequest, type JoinRequest, type OnlineSettings, type RoomInfo, type RoomStatus, type View,
+} from "./protocol";
+import { TIME_CONTROLS } from "../game/powerups";
+
+type Lookup = Extract<Effect, { kind: "lookup" }>;
+
+export interface Seat {
+  token: string;
+  name: string;
+  club: string | null;
+  /** Question ids this player had already seen on their phone when they joined. */
+  seen: string[];
+}
+
+/** Everything the server keeps about a match (saved after every change). */
+export interface RoomState {
+  v: 1;
+  id: string;
+  settings: OnlineSettings;
+  hostColor: Color;
+  seats: Record<Color, Seat | null>;
+  match: Match | null;
+  /** The extra club for Away day cards this match. */
+  awayDay: string | null;
+  /** Questions asked so far this match (to either player). */
+  matchSeen: string[];
+  /** When the clocks stopped (a player away), or null while they run. */
+  pausedAt: number | null;
+  /** When the clocks last moved on. */
+  lastTick: number;
+  /** A Manager's Tip or Scout Report waiting on the engine on that player's phone. */
+  lookup: Lookup | null;
+  createdAt: number;
+  updatedAt: number;
+}
+
+/** The questions and "Who am I?" sets (loaded once per server, shared by every match on it). */
+export interface Content {
+  questions: Question[];
+  sets: WhoAmI[];
+  clubs: string[];
+}
+
+/** What came out of something happening: whether to send everyone the new match, and what to do next. */
+export interface Out {
+  /** The match changed (beyond the clocks): send each player their view. */
+  changed: boolean;
+  /** Sounds and animations for the phones. */
+  fx: Effect[];
+  /** Actions to run after a delay (the pause after a penalty). */
+  later: Array<{ delayMs: number; action: Action }>;
+  /** Ask that player's phone for an engine move. */
+  lookup: Lookup | null;
+}
+
+const none = (): Out => ({ changed: false, fx: [], later: [], lookup: null });
+function merge(a: Out, b: Out): Out {
+  return { changed: a.changed || b.changed, fx: [...a.fx, ...b.fx], later: [...a.later, ...b.later], lookup: b.lookup ?? a.lookup };
+}
+
+const NAME_MAX = 16;
+const cleanName = (s: unknown, fallback: string): string => (typeof s === "string" ? s.replace(/\s+/g, " ").trim().slice(0, NAME_MAX) : "") || fallback;
+const cleanSeen = (s: unknown): string[] => (Array.isArray(s) ? s.filter((x): x is string => typeof x === "string" && x.length < 40).slice(-4000) : []);
+const ROLES: PromoRole[] = ["n", "b", "r", "q"];
+
+export function randomToken(n = 24, rng: () => number = Math.random): string {
+  const abc = "abcdefghijkmnpqrstuvwxyz23456789";
+  let s = "";
+  for (let i = 0; i < n; i++) s += abc[Math.floor(rng() * abc.length)];
+  return s;
+}
+
+/** Checks the settings someone sent; anything odd falls back to a sensible default. */
+export function cleanSettings(raw: Partial<OnlineSettings> | undefined): OnlineSettings {
+  const s = raw ?? {};
+  const minutes = (TIME_CONTROLS as readonly number[]).includes(Number(s.minutes)) ? Number(s.minutes) : 10;
+  const position = Number.isInteger(s.position) && Number(s.position) >= 0 && Number(s.position) < 960 ? Number(s.position) : 518;
+  const kind = s.kind === "turns" ? "turns" : "live";
+  return { kind, trivia: s.trivia !== false, timed: kind === "live" && !!s.timed, minutes, chess960: !!s.chess960, position: s.chess960 ? position : 518 };
+}
+
+export class Host {
+  /** Open sockets for each side (not saved: they come back when the phones reconnect). */
+  connected: Record<Color, number> = { white: 0, black: 0 };
+  private banks: Data | null = null;
+
+  constructor(public s: RoomState, private content: () => Content, private rng: () => number = Math.random) {}
+
+  static create(id: string, req: CreateRequest, now: number, rng: () => number = Math.random): Host {
+    const color: Color = req.side === "white" || req.side === "black" ? req.side : rng() < 0.5 ? "white" : "black";
+    const seat: Seat = { token: randomToken(24, rng), name: cleanName(req.name, "Player 1"), club: typeof req.club === "string" ? req.club : null, seen: cleanSeen(req.seen) };
+    const s: RoomState = {
+      v: 1, id, settings: cleanSettings(req.settings), hostColor: color,
+      seats: { white: color === "white" ? seat : null, black: color === "black" ? seat : null },
+      match: null, awayDay: null, matchSeen: [], pausedAt: null, lastTick: now, lookup: null, createdAt: now, updatedAt: now,
+    };
+    return new Host(s, () => { throw new Error("no content needed yet"); }, rng);
+  }
+
+  /** Hand over the question bank (the server loads it once a match needs it). */
+  setContent(content: () => Content) { this.content = content; }
+
+  info(): RoomInfo {
+    const host = this.s.seats[this.s.hostColor]!;
+    const other = this.s.hostColor === "white" ? "black" : "white";
+    return { id: this.s.id, kind: this.s.settings.kind, settings: this.s.settings, host: { name: host.name, club: host.club, color: this.s.hostColor }, full: !!this.s.seats[other] };
+  }
+
+  colorOf(token: string | null | undefined): Color | null {
+    if (!token) return null;
+    for (const c of ["white", "black"] as Color[]) if (this.s.seats[c]?.token === token) return c;
+    return null;
+  }
+
+  /** The second player takes the empty seat, and the match kicks off. Null if it's already taken. */
+  join(req: JoinRequest, now: number): { token: string; color: Color } | null {
+    const color: Color = this.s.hostColor === "white" ? "black" : "white";
+    if (this.s.seats[color]) return null;
+    const host = this.s.seats[this.s.hostColor]!;
+    let name = cleanName(req.name, "Player 2");
+    if (name.toLowerCase() === host.name.toLowerCase()) name = `${name} 2`.slice(0, NAME_MAX + 2);
+    const seat: Seat = { token: randomToken(24, this.rng), name, club: typeof req.club === "string" ? req.club : null, seen: cleanSeen(req.seen) };
+    this.s.seats[color] = seat;
+    const w = this.s.seats.white!, b = this.s.seats.black!;
+    const others = this.content().clubs.filter((c) => c !== w.club && c !== b.club);
+    this.s.awayDay = others.length ? others[Math.floor(this.rng() * others.length)] : null;
+    const game = newGame(onlineOptions(this.s.settings), {
+      white: { name: w.name, kind: "human", club: w.club },
+      black: { name: b.name, kind: "human", club: b.club },
+    });
+    this.s.match = startMatch(game);
+    this.s.lastTick = now;
+    this.s.pausedAt = now;
+    this.touch(now);
+    return { token: seat.token, color };
+  }
+
+  /** Both players have joined and the match isn't over. */
+  get live(): boolean { return !!this.s.match && !this.s.match.game.outcome; }
+
+  /** Whether the clocks and question timers are running now. */
+  running(): boolean {
+    const m = this.s.match;
+    if (!m || m.game.outcome) return false;
+    const on = (c: Color) => this.connected[c] > 0;
+    if (this.s.settings.kind === "live") return on("white") && on("black");
+    const actor = actorOf(m);
+    return actor ? on(actor) : on("white") || on("black");
+  }
+
+  status(color: Color, now = Date.now()): RoomStatus {
+    const m = this.s.match;
+    const other = this.s.seats[color === "white" ? "black" : "white"];
+    const o = m?.game.outcome;
+    const winner = o && "winner" in o ? o.winner : null;
+    return {
+      kind: this.s.settings.kind, you: color, opponent: other?.name ?? null,
+      yourMove: !!m && !o && actorOf(m) === color, over: !!o,
+      ...(o ? { result: winner ? (winner === color ? "won" : "lost") : "drawn" } : {}),
+      moves: m ? Math.ceil(m.game.history.length / 2) : 0,
+      updatedAt: this.s.updatedAt || now,
+    } as RoomStatus;
+  }
+
+  view(color: Color, now: number): View {
+    return {
+      you: color, kind: this.s.settings.kind, match: this.s.match ? redact(this.s.match) : null,
+      connected: { white: this.connected.white > 0, black: this.connected.black > 0 }, running: this.running(), serverNow: now,
+    };
+  }
+
+  // ------------------------------------------------------------ the engine
+
+  private data(): Data {
+    if (this.banks) return this.banks;
+    const { questions, sets } = this.content();
+    const w = this.s.seats.white!, b = this.s.seats.black!;
+    const clubs = new Set([w.club, b.club, this.s.awayDay].filter((c): c is string => !!c));
+    const pool = questions.filter((q) => !q.club || clubs.has(q.club));
+    const shared = new Set(this.s.matchSeen);
+    const save = () => { this.s.matchSeen = [...shared]; };
+    const matchSeen: SeenStore = {
+      has: (id) => shared.has(id),
+      add: (id) => { shared.add(id); save(); },
+      delete: (id) => { shared.delete(id); save(); },
+    };
+    const banks = (c: Color): Data[Color] => {
+      const seat = this.s.seats[c]!;
+      const seen = withMatchSeen(new Set(seat.seen), matchSeen);
+      const opp = this.s.seats[c === "white" ? "black" : "white"]!;
+      const away = [opp.club, this.s.awayDay].filter((x): x is string => !!x && x !== seat.club);
+      return { bank: new QuestionBank(pool, seen, this.rng, away), whoami: new WhoAmIBank(sets, seen, this.rng) };
+    };
+    this.banks = { white: banks("white"), black: banks("black") };
+    return this.banks;
+  }
+
+  private run(action: Action, now: number): Out {
+    const m = this.s.match;
+    if (!m) return none();
+    const before = m;
+    const res = step(m, action, { now, banks: this.s.settings.trivia ? this.data() : null, engineReady: true });
+    this.s.match = res.match;
+    const out = none();
+    out.changed = !onlyClocks(before, res.match);
+    for (const e of res.fx) {
+      if (e.kind === "sfx" || e.kind === "event") out.fx.push(e);
+      else if (e.kind === "later") out.later.push({ delayMs: e.delayMs, action: e.action });
+      else if (e.kind === "lookup") { this.s.lookup = e; out.lookup = e; }
+    }
+    if (res.match.phase.kind !== "thinking") this.s.lookup = null;
+    if (out.changed) this.touch(now);
+    return out;
+  }
+
+  private touch(now: number) { this.s.updatedAt = now; }
+
+  /** Moves the clocks on to now (if they're running). */
+  private advance(now: number): Out {
+    if (!this.live || this.s.pausedAt !== null) { this.s.lastTick = now; return none(); }
+    const dt = now - this.s.lastTick;
+    this.s.lastTick = now;
+    return dt > 0 ? this.run({ type: "tick", dt }, now) : none();
+  }
+
+  /** Stops or restarts the clocks when someone comes or goes (or the turn passes to someone who isn't there). */
+  private settle(now: number): Out {
+    if (!this.live) return none();
+    const run = this.running();
+    if (!run && this.s.pausedAt === null) {
+      const out = this.advance(now);
+      this.s.pausedAt = now;
+      return { ...out, changed: true };
+    }
+    if (run && this.s.pausedAt !== null) {
+      const away = now - this.s.pausedAt;
+      this.s.pausedAt = null;
+      this.s.lastTick = now;
+      return { ...this.run({ type: "unpause", pausedMs: away }, now), changed: true };
+    }
+    return none();
+  }
+
+  /** The clocks move on: called a few times a second while they're running. */
+  tick(now: number): Out {
+    return merge(this.advance(now), this.settle(now));
+  }
+
+  /** A delayed action comes due. */
+  later(action: Action, now: number): Out {
+    if (!this.live) return none();
+    return merge(merge(this.advance(now), this.run(action, now)), this.settle(now));
+  }
+
+  connect(color: Color, now: number): Out {
+    this.connected[color]++;
+    const out = merge(this.advance(now), this.settle(now));
+    // Their Manager's Tip was waiting on the engine when they dropped out: ask again.
+    if (this.s.lookup?.color === color) out.lookup = this.s.lookup;
+    return { ...out, changed: true };
+  }
+
+  disconnect(color: Color, now: number): Out {
+    this.connected[color] = Math.max(0, this.connected[color] - 1);
+    return { ...merge(this.advance(now), this.settle(now)), changed: true };
+  }
+
+  /** After the server was asleep: anything that was waiting on a timer. */
+  restore(): Out {
+    const out = none();
+    const p = this.s.match?.phase;
+    if (p?.kind === "shootout" && p.choice !== null) out.later.push({ delayMs: 500, action: { type: "kick-settle" } });
+    return out;
+  }
+
+  /** Something a player did. Returns an error message for the phone if it isn't allowed. */
+  receive(color: Color, msg: ClientMessage, now: number): Out | { error: string } {
+    const m = this.s.match;
+    if (!m) return { error: "Waiting for your opponent to join" };
+    if (m.game.outcome) return none();
+    if (msg.t === "lookup") {
+      const l = this.s.lookup;
+      if (!l || l.color !== color || m.phase.kind !== "thinking") return none();
+      const best = msg.best === null || msg.best === "error" ? msg.best : typeof msg.best === "string" && /^[a-h][1-8][a-h][1-8][nbrq]?$/.test(msg.best) ? msg.best : "error";
+      const pre = this.advance(now);
+      return merge(merge(pre, this.run({ type: "lookup-done", id: l.id, color: l.color, targets: l.targets, best }, now)), this.settle(now));
+    }
+    if (msg.t !== "act") return none();
+    const a = clean(msg.a, color);
+    if (!a) return { error: "That move isn't allowed" };
+    // Catch the clocks up first: a question answered after its time is up counts as too late.
+    const pre = this.advance(now);
+    // Not their turn (two taps crossing on the network, say): nothing happens.
+    if (!this.allowed(color, a)) return pre;
+    return merge(merge(pre, this.run(a, now)), this.settle(now));
+  }
+
+  private allowed(color: Color, a: Action): boolean {
+    const m = this.s.match!;
+    if (m.game.outcome) return false;
+    const p = m.phase;
+    switch (a.type) {
+      case "move": case "power": case "target": case "skip-extra":
+        return (p.kind === "move" || p.kind === "target") && turnOf(m.game) === color;
+      case "pick": return p.kind === "cards" && p.color === color;
+      case "answer": return p.kind === "question" && p.color === color;
+      case "next-clue": case "guess": return p.kind === "whoami" && p.color === color;
+      case "promote": return p.kind === "promote" && p.color === color;
+      case "continue": return p.kind === "result" && p.color === color;
+      case "kick": return p.kind === "shootout" && p.taker === color && p.choice === null;
+      case "resign": return true;
+      default: return false;
+    }
+  }
+}
+
+/** A player's action rebuilt from only the fields it should have, or null if anything's off. */
+function clean(raw: unknown, color: Color): Action | null {
+  if (!raw || typeof raw !== "object") return null;
+  const a = raw as Record<string, unknown>;
+  const type = a.type as Action["type"];
+  if (!PLAYER_ACTIONS.has(type)) return null;
+  const str = (v: unknown, max: number) => (typeof v === "string" && v.length <= max ? v : null);
+  const choice = (v: unknown, n: number) => (v === null ? null : Number.isInteger(v) && (v as number) >= 0 && (v as number) < n ? (v as number) : undefined);
+  switch (type) {
+    case "move": { const uci = str(a.uci, 6); return uci ? { type, uci } : null; }
+    case "power": { const id = str(a.id, 30); return id ? { type, id: id as never } : null; }
+    case "target": { const square = str(a.square, 2); return square ? { type, square } : null; }
+    case "skip-extra": case "next-clue": case "continue": return { type } as Action;
+    case "pick": { const index = choice(a.index, 3); return typeof index === "number" ? { type, index, puskas: a.puskas === true } : null; }
+    case "answer": { const c = choice(a.choice, 4); return c === undefined ? null : { type, choice: c }; }
+    case "kick": { const c = choice(a.choice, 4); return c === undefined ? null : { type, choice: c }; }
+    // Only typed guesses: a number would be an option index, and players never see the options.
+    case "guess": { const input = a.input === null ? null : str(a.input, 60); return input === null && a.input !== null ? null : { type, input }; }
+    case "promote": return ROLES.includes(a.role as PromoRole) ? { type, role: a.role as PromoRole } : null;
+    case "resign": return { type, color };
+    default: return null;
+  }
+}

@@ -101,7 +101,9 @@ export type Outcome =
 export type DrawReason = "stalemate" | "repetition" | "fifty-moves" | "insufficient" | "agreement" | "timeout-insufficient";
 
 export interface GameOptions {
-  mode: "bot" | "local";
+  mode: "bot" | "local" | "online";
+  /** Online matches only: played live, or taking turns over hours or days (see src/online). */
+  online?: "live" | "turns";
   trivia: boolean;
   timed: boolean;
   /** Minutes on each clock in a timed game (default 10). */

@@ -47,9 +47,26 @@ interface Props {
   resume?: SavedMatch;
 }
 
-export function GameScreen({ style, play, setup, view, motion = true, commentary = true, paused, onPause, onExit, exitLabel, onFinish, onReplay, resume }: Props) {
-  const g = useGame(setup, play, paused, resume?.game);
+export function GameScreen(props: Props) {
+  const g = useGame(props.setup, props.play, props.paused, props.resume?.game);
+  return <MatchView {...props} g={g} />;
+}
+
+/** What the screen needs from a match: useGame on this device, or useOnlineGame (src/online) for a match on the server. */
+export type MatchControls = ReturnType<typeof useGame>;
+
+interface ViewProps extends Omit<Props, "setup" | "paused" | "resume"> {
+  g: MatchControls;
+  /** Set up a match saved on this device (not online ones: the server keeps those). */
+  setup?: SetupChoice;
+  resume?: SavedMatch;
+  /** Online: the side this phone plays. The board faces it and only it can move. */
+  me?: Color;
+}
+
+export function MatchView({ g, style, play, setup, view, motion = true, commentary = true, onPause, onExit, exitLabel, onFinish, onReplay, resume, me }: ViewProps) {
   const { game, phase } = g;
+  const online = me !== undefined;
   // The clocks change the game state 5 times a second. Everything that only depends on the
   // position (legal moves, power-up targets, prices) works from this copy, which only changes
   // when something other than a clock does.
@@ -59,11 +76,13 @@ export function GameScreen({ style, play, setup, view, motion = true, commentary
   latest.current = { game, phase };
   // Save the match after every finished turn, so a reload doesn't lose it.
   useEffect(() => {
-    const save = savable({ game, phase });
+    const save = setup && savable({ game, phase });
     if (save) saveMatch(setup, save, stats.current);
   }, [game.fen, game.step, game.outcome, phase.kind]); // eslint-disable-line react-hooks/exhaustive-deps
   // Leaving the app (a call, a text, the home screen) pauses the match, clocks and bots included.
   useEffect(() => {
+    // Online the server pauses the match itself when a phone drops out.
+    if (online || !setup) return;
     const hide = () => {
       if (!document.hidden) return;
       onPause();
@@ -87,10 +106,10 @@ export function GameScreen({ style, play, setup, view, motion = true, commentary
   // "Flat on the table" turns the whole card round for Black, so the board inside is drawn from Black's side:
   // after the 180° turn the pieces stay where they sit on the table and only the screen faces the other way.
   // "Pass the phone" just draws the board from the side of whoever is up.
-  const orientation: Color = local ? active : humans[0] ?? "white";
+  const orientation: Color = me ?? (local ? active : humans[0] ?? "white");
   /** "Flat on the table": the whole game turns 180 degrees for Black, so the board and every card face them. */
   const flipAll = local && view === "flip" && active === "black";
-  const humanToAct = game.players[active].kind === "human";
+  const humanToAct = online ? active === me : game.players[active].kind === "human";
   // In "Flat on the table" the layout is symmetric about the board (app.css, .flip-mode): equal space on
   // each side, each scrolling on its own. Turning the screen 180 degrees then leaves the board exactly
   // where it was, so it never jumps between turns and the page scroll never has to change.
@@ -212,7 +231,7 @@ export function GameScreen({ style, play, setup, view, motion = true, commentary
   // One-time tips for new players: each rule the first time it matters (src/game/tips.ts).
   const [tipSeen] = useState(seenTips);
   const [tipDone, setTipDone] = useState<TipId[]>([]);
-  const tipMe: Color | null = humans.length === 1 ? humans[0] : humanToAct ? active : null;
+  const tipMe: Color | null = me ?? (humans.length === 1 ? humans[0] : humanToAct ? active : null);
   const tip = tipMe ? tipFor(board0, phase, tipMe, new Set([...tipSeen, ...tipDone])) : null;
   // Once shown it counts as seen, so it never comes back in a later game.
   useEffect(() => { if (tip) markTip(tip); }, [tip]);
@@ -318,7 +337,7 @@ export function GameScreen({ style, play, setup, view, motion = true, commentary
             )}
           </div>
           {game.options.trivia && phase.kind !== "over" && phase.kind !== "shootout" && phase.kind !== "whoami" && (
-            <PowerBar game={board0} phase={phase} color={local ? active : humans[0] ?? turn} enabled={humanToAct && phase.kind === "move"} onPick={g.choosePower} play={play} />
+            <PowerBar game={board0} phase={phase} color={me ?? (local ? active : humans[0] ?? turn)} enabled={humanToAct && phase.kind === "move"} onPick={g.choosePower} play={play} />
           )}
           {style.id === "broadcast" ? <div className="ticker"><b>LIVE</b> · {selNote ?? g.note}</div> : <p className="hint" aria-live="polite">{phase.kind === "over" ? "" : selNote ?? g.note}</p>}
           {phase.kind !== "over" && (
@@ -326,7 +345,7 @@ export function GameScreen({ style, play, setup, view, motion = true, commentary
               {confirm ? (
                 <>
                   <span>{confirm === "resign" ? "Resign this game?" : "Both agree a draw?"}</span>
-                  <button type="button" onClick={() => { if (confirm === "resign") g.resign(humans.length === 1 ? humans[0] : turn); else g.agreeDraw(); setConfirm(null); }}>Yes</button>
+                  <button type="button" onClick={() => { if (confirm === "resign") g.resign(me ?? (humans.length === 1 ? humans[0] : turn)); else g.agreeDraw(); setConfirm(null); }}>Yes</button>
                   <button type="button" onClick={() => setConfirm(null)}>No</button>
                 </>
               ) : (

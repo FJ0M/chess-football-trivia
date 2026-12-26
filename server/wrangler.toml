@@ -1,0 +1,15 @@
+# The online play server: a Cloudflare Worker with one Durable Object per match (free plan).
+# Deployed by .github/workflows/deploy.yml on every push to main, once the CLOUDFLARE_API_TOKEN
+# and CLOUDFLARE_ACCOUNT_ID secrets are set. Locally: cd server && npm install && npx wrangler dev
+name = "cft-online"
+main = "src/index.ts"
+compatibility_date = "2025-09-01"
+
+[[durable_objects.bindings]]
+name = "ROOMS"
+class_name = "Room"
+
+# Free-plan Durable Objects must use the SQLite storage backend.
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Room"]

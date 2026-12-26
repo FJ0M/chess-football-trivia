@@ -1,0 +1,213 @@
+// The online play server. A Worker takes the requests, and each match lives in its own
+// Durable Object ("Room"), which keeps the match, runs the clocks and talks to both phones
+// over WebSockets. The match rules themselves are in src/online/host.ts (shared with the tests).
+//
+//   POST /rooms                     make a match: { settings, side, name, club, seen } → { id, token, color }
+//   GET  /rooms/:id                 what the invite link shows (who's inviting, the settings)
+//   POST /rooms/:id/join            take the empty seat: { name, club, seen } → { token, color }
+//   GET  /rooms/:id/status?token=   your match for the games list (whose move it is, the result)
+//   GET  /rooms/:id/ws?token=       the match itself (WebSocket)
+
+import { DurableObject } from "cloudflare:workers";
+import { Host, randomToken, type Content, type Out, type RoomState } from "../../src/online/host";
+import type { ClientMessage, CreateRequest, JoinRequest, ServerMessage } from "../../src/online/protocol";
+import type { Color, Question } from "../../src/game/types";
+import type { WhoAmI } from "../../src/game/whoami";
+import type { Action } from "../../src/game/match";
+import { CLUBS } from "../../src/game/clubs";
+import questionsJson from "../../data/questions.json";
+import whoamiJson from "../../data/whoami.json";
+
+interface Env {
+  ROOMS: DurableObjectNamespace<Room>;
+}
+
+let content: Content | null = null;
+/** The question bank, read once per server and shared by every match on it. */
+function loadContent(): Content {
+  content ??= {
+    questions: (questionsJson as unknown as { questions: Question[] }).questions,
+    sets: (whoamiJson as unknown as { sets: WhoAmI[] }).sets,
+    clubs: CLUBS.map((c) => c.id),
+  };
+  return content;
+}
+
+const CORS = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+  "Access-Control-Allow-Headers": "Content-Type",
+};
+const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json", ...CORS } });
+
+/** Clocks move on this often while they're running. */
+const TICK_MS = 250;
+/** Each phone gets a fresh copy this often anyway, to keep its clocks honest. */
+const RESYNC_MS = 5000;
+/** A phone that hasn't been heard from for this long has gone (it pings every 10 seconds). */
+const SILENT_MS = 30_000;
+/** A match nobody has touched for this long is deleted. */
+const KEEP_MS = 45 * 24 * 3600 * 1000;
+
+export default {
+  async fetch(request: Request, env: Env): Promise<Response> {
+    if (request.method === "OPTIONS") return new Response(null, { headers: CORS });
+    const url = new URL(request.url);
+    const parts = url.pathname.split("/").filter(Boolean);
+    if (parts[0] !== "rooms") return json({ ok: true, name: "They Think It's Checkmate… online" });
+    let id = parts[1];
+    if (!id) {
+      if (request.method !== "POST") return json({ error: "Not found" }, 404);
+      id = randomToken(8);
+    }
+    if (!/^[a-z0-9]{6,12}$/.test(id)) return json({ error: "No such match" }, 404);
+    const stub = env.ROOMS.get(env.ROOMS.idFromName(id));
+    const res = await stub.fetch(new Request(`https://room/${id}/${parts[2] ?? (parts[1] ? "" : "create")}${url.search}`, request));
+    if (res.webSocket) return res;
+    const out = new Response(res.body, res);
+    for (const [k, v] of Object.entries(CORS)) out.headers.set(k, v);
+    return out;
+  },
+};
+
+export class Room extends DurableObject<Env> {
+  private host: Host | null = null;
+  private loaded = false;
+  private sockets = new Map<WebSocket, Color>();
+  private heard = new Map<WebSocket, number>();
+  private reaper: ReturnType<typeof setInterval> | null = null;
+  private timer: ReturnType<typeof setInterval> | null = null;
+  private lastSync = 0;
+  private lastSave = 0;
+
+  private async load(): Promise<Host | null> {
+    if (!this.loaded) {
+      const s = await this.ctx.storage.get<RoomState>("room");
+      if (s) {
+        this.host = new Host(s, loadContent);
+        this.carryOut(this.host.restore());
+      }
+      this.loaded = true;
+    }
+    return this.host;
+  }
+
+  private async save(force = false) {
+    if (!this.host) return;
+    const now = Date.now();
+    if (!force && now - this.lastSave < 2000) return;
+    this.lastSave = now;
+    await this.ctx.storage.put("room", this.host.s);
+    await this.ctx.storage.setAlarm(now + KEEP_MS);
+  }
+
+  async alarm() {
+    const s = await this.ctx.storage.get<RoomState>("room");
+    if (!s || Date.now() - s.updatedAt >= KEEP_MS - 60_000) {
+      for (const ws of this.sockets.keys()) ws.close(1000, "Match deleted");
+      await this.ctx.storage.deleteAll();
+      this.host = null;
+    } else await this.ctx.storage.setAlarm(s.updatedAt + KEEP_MS);
+  }
+
+  async fetch(request: Request): Promise<Response> {
+    const url = new URL(request.url);
+    const [id, what] = url.pathname.split("/").filter(Boolean);
+    const host = await this.load();
+    const now = Date.now();
+
+    if (what === "create") {
+      if (host) return json({ error: "Try again" }, 409);
+      const req = (await request.json().catch(() => null)) as CreateRequest | null;
+      if (!req) return json({ error: "Bad request" }, 400);
+      this.host = Host.create(id, req, now);
+      this.host.setContent(loadContent);
+      await this.save(true);
+      const color = this.host.s.hostColor;
+      return json({ id, token: this.host.s.seats[color]!.token, color });
+    }
+    if (!host) return json({ error: "No such match" }, 404);
+
+    if (!what && request.method === "GET") return json(host.info());
+    if (what === "join" && request.method === "POST") {
+      const req = (await request.json().catch(() => null)) as JoinRequest | null;
+      if (!req) return json({ error: "Bad request" }, 400);
+      const seat = host.join(req, now);
+      if (!seat) return json({ error: "Someone's already taken that seat" }, 409);
+      await this.save(true);
+      // The inviter may be waiting on the link screen: kick off.
+      this.broadcast({ changed: true, fx: [{ kind: "sfx", sound: "kickoff" }], later: [], lookup: null });
+      return json(seat);
+    }
+    const color = host.colorOf(url.searchParams.get("token"));
+    if (!color) return json({ error: "That link isn't for this match" }, 403);
+    if (what === "status") return json(host.status(color, now));
+    if (what === "ws") {
+      if (request.headers.get("Upgrade") !== "websocket") return json({ error: "Expected a WebSocket" }, 426);
+      const pair = new WebSocketPair();
+      const [client, server] = [pair[0], pair[1]];
+      server.accept();
+      this.sockets.set(server, color);
+      this.heard.set(server, now);
+      // A locked phone can leave its socket half-open without saying goodbye: drop the ones gone quiet.
+      this.reaper ??= setInterval(() => {
+        const t = Date.now();
+        for (const [ws, at] of this.heard) if (t - at > SILENT_MS) { try { ws.close(4000, "Gone quiet"); } catch { /* already closed */ } this.onClose(ws); }
+        if (!this.sockets.size && this.reaper) { clearInterval(this.reaper); this.reaper = null; }
+      }, 10_000);
+      server.addEventListener("message", (e) => this.onMessage(server, e.data));
+      const gone = () => this.onClose(server);
+      server.addEventListener("close", gone);
+      server.addEventListener("error", gone);
+      this.carryOut(host.connect(color, now));
+      return new Response(null, { status: 101, webSocket: client });
+    }
+    return json({ error: "Not found" }, 404);
+  }
+
+  private onMessage(ws: WebSocket, data: string | ArrayBuffer) {
+    const host = this.host;
+    const color = this.sockets.get(ws);
+    if (!host || !color || typeof data !== "string" || data.length > 4000) return;
+    this.heard.set(ws, Date.now());
+    let msg: ClientMessage;
+    try { msg = JSON.parse(data); } catch { return; }
+    if (msg.t === "ping") { this.send(ws, { t: "pong" }); return; }
+    const out = host.receive(color, msg, Date.now());
+    if ("error" in out) { this.send(ws, { t: "error", message: out.error }); return; }
+    this.carryOut(out);
+  }
+
+  private onClose(ws: WebSocket) {
+    const color = this.sockets.get(ws);
+    this.heard.delete(ws);
+    if (!color || !this.host) return;
+    this.sockets.delete(ws);
+    this.carryOut(this.host.disconnect(color, Date.now()));
+  }
+
+  private send(ws: WebSocket, m: ServerMessage) {
+    try { ws.send(JSON.stringify(m)); } catch { /* closing */ }
+  }
+
+  private broadcast(out: Out) {
+    if (!this.host) return;
+    const now = Date.now();
+    this.lastSync = now;
+    for (const [ws, c] of this.sockets) this.send(ws, { t: "state", view: this.host.view(c, now), fx: out.fx });
+  }
+
+  /** Sends the news, asks for engine moves, sets timers, saves, and starts or stops the clock. */
+  private carryOut(out: Out) {
+    const host = this.host;
+    if (!host) return;
+    const now = Date.now();
+    if (out.changed || out.fx.length || (host.running() && now - this.lastSync >= RESYNC_MS)) this.broadcast(out);
+    if (out.lookup) for (const [ws, c] of this.sockets) if (c === out.lookup.color) this.send(ws, { t: "lookup", e: out.lookup });
+    for (const l of out.later) setTimeout(() => this.host && this.carryOut(this.host.later(l.action as Action, Date.now())), l.delayMs);
+    if (out.changed) void this.save(true);
+    else if (host.running()) void this.save();
+    if (host.running() && !this.timer) this.timer = setInterval(() => this.host && this.carryOut(this.host.tick(Date.now())), TICK_MS);
+    else if (!host.running() && this.timer) { clearInterval(this.timer); this.timer = null; }
+  }
+}
