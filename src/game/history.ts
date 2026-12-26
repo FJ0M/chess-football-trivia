@@ -15,6 +15,18 @@ export interface MatchStats {
   answers: Record<Color, Answer[]>;
   /** What each side did that the badges need (see badges.ts). */
   feats?: Record<Color, Feats>;
+  /** Where the counting got to, so a match picked up again (online, or a saved one) doesn't count anything twice. */
+  track?: StatsTrack;
+}
+
+export interface StatsTrack {
+  /** The last answer result counted (see resultKey in useMatchStats). */
+  result?: string;
+  /** Penalty Shootout kicks counted. */
+  kicks: number;
+  /** Right answers in a row, and right question cards in a row (for hat-tricks). */
+  run: Record<Color, number>;
+  cardRun: Record<Color, number>;
 }
 
 export interface HistoryEntry {

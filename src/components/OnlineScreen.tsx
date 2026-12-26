@@ -14,7 +14,7 @@ import { backRank, randomPosition, STANDARD_POSITION } from "../game/chess960";
 import { clubShort } from "../game/clubs";
 import { DEFAULT_MINUTES, TIME_CONTROLS } from "../game/powerups";
 import {
-  createRoom, forgetGame, inviteLink, joinRoom, loadGames, loadOnlineName, onlineAvailable, rememberGame, roomInfo, roomStatus, saveOnlineName, seenIds,
+  createRoom, forgetGame, inviteLink, joinRoom, loadGames, loadOnlineName, onlineAvailable, rememberGame, roomInfo, roomStatus, saveOnlineName, seenIds, updateGame,
   type MyGame,
 } from "../online/client";
 import type { HeadToHead, OnlineKind, RoomInfo, RoomStatus } from "../online/protocol";
@@ -281,6 +281,8 @@ interface MatchProps {
 
 export function OnlineMatch({ entry, onFinish, onExit, onLive, onOpen, ...rest }: MatchProps) {
   const { g, view, link, error, send } = useOnlineGame(entry, rest.play);
+  // Counts kept from earlier visits to this match (read once: the screen keeps counting from there).
+  const [stats0] = useState(() => loadGames().find((x) => x.id === entry.id)?.stats);
   const live = !!(g && view);
   useEffect(() => { onLive(live); }, [live, onLive]);
   // The rematch is on: remember the new seat and go straight to it.
@@ -315,6 +317,7 @@ export function OnlineMatch({ entry, onFinish, onExit, onLive, onOpen, ...rest }
       </div>
     );
     return <MatchView {...rest} g={g} me={me} onExit={onExit} exitLabel="Back to online matches" onFinish={(game, stats) => onFinish(game, stats, me)}
+      initialStats={stats0} onStats={(s) => { if (!loadGames().find((x) => x.id === entry.id)?.recorded) updateGame(entry.id, { stats: s }); }}
       onOfferDraw={() => send({ t: "draw", op: "offer" })} banner={banner} overExtra={overExtra} />;
   }
   return <InviteWait entry={entry} link={link} error={error} onExit={onExit} />;

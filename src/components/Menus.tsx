@@ -235,7 +235,7 @@ export function ScoresScreen({ onBack, head }: { onBack: () => void; head?: Reac
         <div className="score-card">
           <small>Your trivia Elo</small>
           <b>{trivia.rating}</b>
-          <span>{trivia.answers ? triviaTitle(trivia.rating) : "Answer questions against a bot"}</span>
+          <span>{trivia.answers ? triviaTitle(trivia.rating) : "Answer questions against a bot or a mate online"}</span>
           <small>{trivia.answers} question{trivia.answers === 1 ? "" : "s"} answered</small>
         </div>
       </div>

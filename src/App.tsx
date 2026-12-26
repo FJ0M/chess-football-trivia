@@ -178,15 +178,20 @@ export function App() {
           onOpen={(g) => { setOnlineGame(g); setOnlineLive(false); setPaused(false); }}
           onReplay={() => { const r = lastReplay.current; if (r) { setReplay({ r, back: () => setScreen("online") }); setScreen("replay"); } }}
           onFinish={(g: GameState, stats: MatchStats, you: Color) => {
-            // Online results go in Game history (with the replay); ratings and badges are for games against the bots.
+            // Online results go in Game history (with the replay), and count for your badges and trivia rating,
+            // once per match on this phone. The chess rating, high score and cups are for games against the bots
+            // (they need the opponent's rating).
             if (loadGames().find((x) => x.id === onlineGame.id)?.recorded) return;
             const entry = entryFor(g, stats, BOT_LEVEL, new Date(), you);
             if (!entry) return;
-            updateGame(onlineGame.id, { recorded: true, over: true });
+            updateGame(onlineGame.id, { recorded: true, over: true, stats: undefined });
             recordHistory(entry);
             const r: SavedReplay | null = g.replay?.length ? { at: entry.at, names: entry.names, you, chess960: entry.chess960, result: resultText(entry), frames: g.replay } : null;
             if (r) saveReplay(r);
             lastReplay.current = r;
+            if (stats.answers[you].length) saveTriviaRating(updateTriviaRating(loadTriviaRating(), stats.answers[you]));
+            const won = awardBadges({ game: g, stats, human: you });
+            if (won.length) { setNewBadges(won); setTimeout(() => play("badge"), 2600); }
           }} />
       )}
       {screen === "replay" && replay && <ReplayScreen key={replay.r.at} replay={replay.r} styleId={style.id} play={play} onBack={replay.back} />}

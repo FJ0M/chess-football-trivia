@@ -10,7 +10,7 @@ function memStore() {
 }
 const fresh = (): Cabinet => ({ earned: {}, career: { clubRight: 0, clubs: [], chess960Wins: 0, unbeaten: 0, powerUps: [] } });
 
-function info(outcome: Outcome | null, feats: Partial<Feats> = {}, opts: { history?: MoveRecord[]; clockMs?: number | null; timed?: boolean; chess960?: boolean; asked?: number; right?: number; mode?: "bot" | "local" } = {}): FinishInfo {
+function info(outcome: Outcome | null, feats: Partial<Feats> = {}, opts: { history?: MoveRecord[]; clockMs?: number | null; timed?: boolean; chess960?: boolean; asked?: number; right?: number; mode?: "bot" | "local" | "online" } = {}): FinishInfo {
   const p = (kind: "human" | "bot") => ({ name: kind, kind, club: "west-ham", form: 0, clockMs: opts.clockMs ?? null });
   const game = {
     options: { mode: opts.mode ?? "bot", timed: !!opts.timed, chess960: !!opts.chess960 },
@@ -69,6 +69,13 @@ describe("badges", () => {
   it("Pass and Play games don't count", () => {
     const store = memStore();
     expect(awardBadges(info(win, { bestRun: 12 }, { mode: "local" }), undefined, store)).toEqual([]);
+  });
+
+  it("online games count, for the side this phone played", () => {
+    const store = memStore();
+    const won = awardBadges(info(win, { bestRun: 12, powerUps: ["x"] }, { mode: "online" }), undefined, store);
+    expect(won.map((a) => a.id)).toEqual(["ebk"]);
+    expect(loadCabinet(store).earned.ebk?.count).toBe(1);
   });
 
   it("cups come from the high scores", () => {
