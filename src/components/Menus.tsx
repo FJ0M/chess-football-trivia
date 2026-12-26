@@ -8,6 +8,7 @@ import { clearHistory, headToHead, loadHistory, resultKind, resultText, type Hea
 import type { Color } from "../game/types";
 import { BOT_NAMES, LADDER_BOT_IDS } from "../game/bots";
 import { markTip, seenTips } from "../game/tips";
+import { dayNumber, isDone, loadDaily, streakOf } from "../game/daily";
 
 const LEVEL = { low: "Easy", medium: "Medium", hard: "Hard" } as Record<string, string>;
 const BOT = BOT_NAMES;
@@ -15,7 +16,7 @@ const BOT = BOT_NAMES;
 const levelTag = (id: string | undefined, level: string | undefined) =>
   level && !(id && LADDER_BOT_IDS.includes(id)) ? ` · ${LEVEL[level] ?? level}` : "";
 
-type IconName = "play" | "cup" | "cog" | "bot" | "pass" | "book" | "resume" | "restart" | "exit";
+type IconName = "play" | "cup" | "cog" | "bot" | "pass" | "book" | "resume" | "restart" | "exit" | "daily";
 const ICONS: Record<IconName, string> = {
   play: "M8 5v14l11-7z",
   cup: "M7 4h10v5a5 5 0 0 1-10 0z M7 6H4v1a3 3 0 0 0 3 3 M17 6h3v1a3 3 0 0 1-3 3 M12 14v3 M8 20h8 M9.5 17h5",
@@ -26,6 +27,7 @@ const ICONS: Record<IconName, string> = {
   resume: "M8 5v14l11-7z",
   restart: "M5 12a7 7 0 1 0 2-5 M5 4v4h4",
   exit: "M14 5h5v14h-5 M10 8l-4 4 4 4 M6 12h10",
+  daily: "M5 6h14v13H5z M5 10h14 M9 4v4 M15 4v4 M9 14.5l2 2 4-4",
 };
 
 /** A marker-drawn icon in a round magnet, as on the manager's whiteboard. */
@@ -76,6 +78,20 @@ function MenuScores({ onOpen }: { onOpen: () => void }) {
   );
 }
 
+/** Today's daily puzzle and your streak, for the Play buttons' small print. */
+function dailyState(): { day: number; done: boolean; streak: number } {
+  const r = loadDaily();
+  const day = dayNumber();
+  return { day, done: isDone(r.days[day]), streak: streakOf(r, day) };
+}
+
+/** The main menu's Play line flags today's daily puzzle until it's done. */
+function playSub(): string {
+  const d = dailyState();
+  if (d.done) return `vs bots or a mate · 🔥 ${d.streak}`;
+  return d.streak ? `Daily #${d.day} ready · keep your 🔥 ${d.streak}` : `vs bots, a mate, or the daily puzzle`;
+}
+
 export function MainMenu({ onPlay, onAchievements, onScores, onSettings, resume }: {
   onPlay: () => void; onAchievements: () => void; onScores: () => void; onSettings: () => void;
   /** A match saved before the page reloaded. */
@@ -92,7 +108,7 @@ export function MainMenu({ onPlay, onAchievements, onScores, onSettings, resume 
       <MenuScores onOpen={onScores} />
       <div className="menu-btns">
         {resume && <MenuButton icon="resume" title="Resume match" sub={resume.label} primary onClick={resume.onResume} />}
-        <MenuButton icon="play" title="Play" sub="vs bots or a mate" primary={!resume} onClick={onPlay} />
+        <MenuButton icon="play" title="Play" sub={playSub()} primary={!resume} onClick={onPlay} />
         <MenuButton icon="cup" title="Achievements" sub="Trophies, records, and history" onClick={onAchievements} />
         <MenuButton icon="cog" title="Settings" sub="Look, sound, and music" onClick={onSettings} />
       </div>
@@ -105,7 +121,8 @@ export function ScreenHead({ id, title, onBack }: { id: string; title: string; o
   return <div className="setup-head"><button type="button" className="ghost back" onClick={onBack}>Back</button><h1 id={id}>{title}</h1></div>;
 }
 
-export function PlayMenu({ onPick, onSeason, onRules, onBack }: { onPick: (mode: "bot" | "local") => void; onSeason: () => void; onRules: () => void; onBack: () => void }) {
+export function PlayMenu({ onPick, onSeason, onDaily, onRules, onBack }: { onPick: (mode: "bot" | "local") => void; onSeason: () => void; onDaily: () => void; onRules: () => void; onBack: () => void }) {
+  const [daily] = useState(dailyState);
   // A first-timer gets pointed at the rules once (audit, 2026-11-22).
   const [newHere, setNewHere] = useState(() => !seenTips().has("how-to-play"));
   const rules = () => { markTip("how-to-play"); onRules(); };
@@ -122,6 +139,8 @@ export function PlayMenu({ onPick, onSeason, onRules, onBack }: { onPick: (mode:
         <MenuButton icon="bot" title="Play a bot" sub="Ten bots, from 400 to 1600 Elo" primary onClick={() => onPick("bot")} />
         <MenuButton icon="cup" title="Season" sub="Climb four divisions, with a Cup run" onClick={onSeason} />
         <MenuButton icon="pass" title="Pass and Play" sub="Two players, one device" onClick={() => onPick("local")} />
+        <MenuButton icon="daily" title="Daily puzzle" onClick={onDaily}
+          sub={daily.done ? `#${daily.day} done · 🔥 ${daily.streak}-day streak` : daily.streak ? `#${daily.day} ready · keep your ${daily.streak}-day streak` : `#${daily.day}: one position, one question`} />
         <MenuButton icon="book" title="How to play" sub="Triggers, Form, and power-ups" onClick={rules} />
       </div>
     </nav>

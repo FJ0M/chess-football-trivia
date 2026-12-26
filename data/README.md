@@ -38,3 +38,10 @@ Each question:
     python3 tools/build_whoami.py data/whoami.json
 
 Each set has five clues (hardest first), four `options`, the `answer` index, `club` (null for general Premier League players, or a club id for a club set) and the Wikipedia `source` every clue was checked against (v1 on 2026-11-04: 30 general, 10 West Ham, 8 Brighton; v2 on 2026-11-23: 40 more general Premier League players, 70 general in all).
+
+## Daily puzzle
+
+The daily puzzle (Play > Daily puzzle) is the same for everyone on the same day. Day 1 was 26 December 2026 (local date), and day N uses the Nth entry of each list. Both lists are append-only: never reorder or remove entries, or a day people have already played changes.
+
+- `daily-puzzles.json`: chess positions with their solutions, found by Stockfish. Build or extend with `python3 tools/build_daily_puzzles.py data/daily-puzzles.json --append --count 100` (needs `pip install chess` and a Stockfish binary). Each puzzle: `fen` (solver to move), `moves` (UCI, solver first, ending on the solver's move), `kind` (`mate`, `material` or `advantage`) and `length` (solver moves). After the last puzzle the list starts again from the top.
+- `daily-questions.json`: one question id per day, two years ahead, verified general questions only. Adding questions to the bank doesn't change it; run `python3 tools/build_daily_questions.py data/daily-questions.json` to add more days at the end.
