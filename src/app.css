@@ -821,6 +821,9 @@ button.htp-power:focus-visible, .htp-close:focus-visible { outline: 3px solid #1
 .daily-board.style-tactics .pc, .daily-board.style-sticker .pc, .daily-board.style-tabletop .pc { font-size: min(4.8vw, 22px); }
 .daily-status { min-height: 26px; display: grid; justify-items: center; gap: 6px; text-align: center; }
 .daily-status p { margin: 0; font-weight: 700; }
+.daily-hints { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.daily-hint-count { font-size: 13px; opacity: .75; }
+.daily-board .sq.hint::after { content: ""; position: absolute; inset: 4%; border: 3px dashed #ff2d95; border-radius: 50%; box-sizing: border-box; z-index: 2; pointer-events: none; }
 .daily .good { color: #2e7d3f; }
 .daily .bad { color: #c4302b; }
 .daily-quiz { display: grid; gap: 8px; padding: 12px; background: #fff; border: 2px solid #18304a; border-radius: 14px 18px 12px 16px; }

@@ -145,6 +145,8 @@ export function puzzleTitle(p: DailyPuzzle): string {
 export interface DayResult {
   /** Wrong moves tried on the puzzle. */
   misses: number;
+  /** Hints taken: each shows the piece to move, then the move, one step at a time. */
+  hints?: number;
   /** "solved" once the line is played out, "shown" if the answer was revealed. */
   chess?: "solved" | "shown";
   /** The option picked (in the day's order), and whether it was right. */
@@ -202,7 +204,9 @@ export function recordDay(r: DailyRecord, day: number, patch: Partial<DayResult>
 
 /** "Daily #12" summary for sharing with a mate. */
 export function shareText(day: number, res: DayResult, streak: number, gameName: string): string {
-  const chess = res.chess === "shown" ? "♟️ ❌ shown the answer" : res.misses === 0 ? "♟️ ✅ first go" : `♟️ ✅ ${res.misses} wrong move${res.misses === 1 ? "" : "s"} first`;
+  const hints = res.hints ?? 0;
+  const chess = res.chess === "shown" ? "♟️ ❌ shown the answer"
+    : `♟️ ✅ ${[hints ? `${hints} hint${hints === 1 ? "" : "s"}` : "no hints", res.misses ? `${res.misses} wrong move${res.misses === 1 ? "" : "s"}` : "first go"].join(", ")}`;
   const quiz = res.right ? "⚽ ✅ right" : "⚽ ❌ wrong";
   return `${gameName} Daily #${day}\n${chess}\n${quiz}\n🔥 ${streak}-day streak`;
 }

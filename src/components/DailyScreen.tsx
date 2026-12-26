@@ -6,7 +6,7 @@ import { GAME_NAME, ScreenHead } from "./Menus";
 import { FILES, GLYPH, MarkerArrow, boardArray } from "./BoardArt";
 import {
   applyUci, checkMove, dateOf, dayNumber, isDone, legalDests, loadDaily, loadDailyData, msToNext, puzzleFor, puzzleTitle, questionFor, recordDay,
-  shareText, streakOf, turnOfFen, type DailyData, type DailyPuzzle, type DailyRecord,
+  shareText, streakOf, turnOfFen, type DailyData, type DailyPuzzle, type DailyRecord, type DayResult,
 } from "../game/daily";
 import type { Question } from "../game/types";
 import type { SfxName } from "../audio/sfx";
@@ -27,8 +27,10 @@ function countdown(ms: number): string {
   return h ? `${h}h ${m % 60}m` : `${m}m`;
 }
 
-function PuzzleBoard({ puzzle, styleId, step, fen, last, solved, onMove }: {
+function PuzzleBoard({ puzzle, styleId, step, fen, last, solved, hint, onMove }: {
   puzzle: DailyPuzzle; styleId: string; step: number; fen: string; last: [string, string] | null; solved: boolean;
+  /** The hinted piece's square, and the square it goes to once the move is hinted too. */
+  hint: { from: string; to?: string } | null;
   onMove: (from: string, to: string) => void;
 }) {
   const [sel, setSel] = useState<string | null>(null);
@@ -51,10 +53,10 @@ function PuzzleBoard({ puzzle, styleId, step, fen, last, solved, onMove }: {
           const sq = FILES[c] + (r + 1);
           const p = board[r][c];
           const isDest = !!sel && !!dests.get(sel)?.includes(sq);
-          const cls = ["sq", (r + c) % 2 === 1 ? "l" : "", last && (last[0] === sq || last[1] === sq) ? "last" : "", sel === sq ? "sel" : ""].join(" ");
+          const cls = ["sq", (r + c) % 2 === 1 ? "l" : "", last && (last[0] === sq || last[1] === sq) ? "last" : "", sel === sq ? "sel" : "", hint?.from === sq ? "hint" : ""].join(" ");
           return (
             <button key={sq} type="button" className={cls} data-sq={sq} onClick={() => tap(sq)}
-              aria-label={`${sq}${p ? ` ${p.color} ${p.role}` : ""}${isDest ? (p ? " (can capture here)" : " (can move here)") : ""}`}>
+              aria-label={`${sq}${p ? ` ${p.color} ${p.role}` : ""}${hint?.from === sq ? " (hint: move this piece)" : ""}${hint?.to === sq ? " (hint: move it here)" : ""}${isDest ? (p ? " (can capture here)" : " (can move here)") : ""}`}>
               {p && <span className={`pc ${p.color === "white" ? "w" : "b"}`}>{GLYPH[p.role]}{"\uFE0E"}</span>}
               {isDest && <span className={p ? "dot cap" : "dot"} />}
               {c === cols[0] && <span className="coord rank" aria-hidden="true">{r + 1}</span>}
@@ -62,7 +64,8 @@ function PuzzleBoard({ puzzle, styleId, step, fen, last, solved, onMove }: {
             </button>
           );
         }))}
-        {styleId === "tactics" && last && <MarkerArrow from={last[0]} to={last[1]} orientation={solver} color="#fff7a8" id="daily-ah" />}
+        {hint?.to && <MarkerArrow from={hint.from} to={hint.to} orientation={solver} color="#ff2d95" id="daily-hint" outline />}
+        {styleId === "tactics" && last && !hint?.to && <MarkerArrow from={last[0]} to={last[1]} orientation={solver} color="#fff7a8" id="daily-ah" />}
       </div>
     </div>
   );
@@ -91,6 +94,8 @@ export function DailyScreen({ styleId, play, onBack }: { styleId: string; play: 
   const [fen, setFen] = useState<string | null>(null);
   const [last, setLast] = useState<[string, string] | null>(null);
   const [miss, setMiss] = useState<string | null>(null);
+  /** Hints shown for the current move: 0 none, 1 the piece, 2 the move. */
+  const [hintLevel, setHintLevel] = useState(0);
   const timers = useRef<number[]>([]);
   useEffect(() => () => timers.current.forEach(clearTimeout), []);
   const later = (fn: () => void, ms: number) => { timers.current.push(window.setTimeout(fn, ms)); };
@@ -139,6 +144,7 @@ export function DailyScreen({ styleId, play, onBack }: { styleId: string; play: 
       return;
     }
     setMiss(null);
+    setHintLevel(0);
     const next = applyUci(fen, uci)!;
     const target = parseCapture(fen, uci);
     setFen(next); setLast([from, to]); setStep(step + 1);
@@ -150,6 +156,14 @@ export function DailyScreen({ styleId, play, onBack }: { styleId: string; play: 
     }
     playOut(next, step + 1, false);
   };
+
+  const takeHint = () => {
+    if (!puzzle || hintLevel >= 2) return;
+    setHintLevel(hintLevel + 1);
+    update({ hints: (res?.hints ?? 0) + 1 });
+  };
+  const want = puzzle && step % 2 === 0 ? puzzle.moves[step] : undefined;
+  const hint = want && hintLevel > 0 && !res?.chess ? { from: want.slice(0, 2), to: hintLevel > 1 ? want.slice(2, 4) : undefined } : null;
 
   const showMe = () => { if (fen && puzzle) { setMiss(null); playOut(fen, step, true); } };
 
@@ -187,12 +201,18 @@ export function DailyScreen({ styleId, play, onBack }: { styleId: string; play: 
         <>
           <h3>1. The position</h3>
           <p className="daily-task">{puzzleTitle(puzzle)}{chessDone ? "" : ". Tap a piece, then its square."}</p>
-          <PuzzleBoard puzzle={puzzle} styleId={styleId} step={step} fen={fen} last={last} solved={chessDone} onMove={onMove} />
+          <PuzzleBoard puzzle={puzzle} styleId={styleId} step={step} fen={fen} last={last} solved={chessDone} hint={hint} onMove={onMove} />
           <div className="daily-status" aria-live="polite">
-            {res?.chess === "solved" && <p className="good">Solved{res.misses ? ` (after ${res.misses} wrong move${res.misses === 1 ? "" : "s"})` : " first go"}. Nice finish.</p>}
+            {res?.chess === "solved" && <p className="good">Solved {solvedHow(res)}. Nice finish.</p>}
             {res?.chess === "shown" && <p>That's the answer. Tomorrow's yours.</p>}
             {!chessDone && miss && <p className="bad">{miss}</p>}
-            {!chessDone && (res?.misses ?? 0) >= SHOW_AFTER && step % 2 === 0 && <button type="button" className="ghost" onClick={showMe}>Show me the answer</button>}
+            {!chessDone && step % 2 === 0 && (
+              <div className="daily-hints">
+                {hintLevel < 2 && <button type="button" className="ghost" onClick={takeHint}>{hintLevel === 0 ? "Hint: which piece?" : "Hint: where to?"}</button>}
+                {(res?.misses ?? 0) >= SHOW_AFTER && <button type="button" className="ghost" onClick={showMe}>Show me the answer</button>}
+              </div>
+            )}
+            {!chessDone && <small className="daily-hint-count">{hintCount(res?.hints ?? 0)} so far. Fewer is better.</small>}
           </div>
         </>
       )}
@@ -221,7 +241,7 @@ export function DailyScreen({ styleId, play, onBack }: { styleId: string; play: 
       {done && res && (
         <div className="daily-done">
           <b>{streak > 1 ? `${streak} days in a row` : "Streak started"}</b>
-          <span>{res.chess === "solved" ? "♟️ ✅" : "♟️ ❌"} {res.right ? "⚽ ✅" : "⚽ ❌"} · Best streak {Math.max(rec.best, streak)}</span>
+          <span>{res.chess === "solved" ? `♟️ ✅${res.hints ? ` (${hintCount(res.hints).toLowerCase()})` : ""}` : "♟️ ❌"} {res.right ? "⚽ ✅" : "⚽ ❌"} · Best streak {Math.max(rec.best, streak)}</span>
           <small>Next puzzle in {countdown(msToNext(new Date(now)))}</small>
           <button type="button" className="kickoff" onClick={share}>Share your result</button>
           {shared && <small className="daily-shared">{shared}</small>}
@@ -230,6 +250,15 @@ export function DailyScreen({ styleId, play, onBack }: { styleId: string; play: 
       {!done && <p className="muted daily-rule">Same puzzle for everyone today. Finish both halves to keep your streak going.</p>}
     </section>
   );
+}
+
+const hintCount = (n: number) => (n ? `${n} hint${n === 1 ? "" : "s"}` : "No hints");
+
+/** "with 2 hints, after 1 wrong move", or "first go, no hints". */
+function solvedHow(r: DayResult): string {
+  const hints = r.hints ?? 0;
+  const parts = [hints ? `with ${hintCount(hints).toLowerCase()}` : "", r.misses ? `after ${r.misses} wrong move${r.misses === 1 ? "" : "s"}` : ""].filter(Boolean);
+  return parts.length ? parts.join(", ") : "first go, no hints";
 }
 
 /** Whether a UCI move takes something (for the sound). */

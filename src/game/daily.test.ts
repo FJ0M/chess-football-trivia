@@ -98,6 +98,7 @@ describe("streak", () => {
     expect(loadDaily(s)).toEqual(r);
   });
   it("shares a short result", () => {
-    expect(shareText(12, { misses: 0, chess: "solved", choice: 2, right: true }, 3, "Game")).toBe("Game Daily #12\n♟️ ✅ first go\n⚽ ✅ right\n🔥 3-day streak");
+    expect(shareText(12, { misses: 0, chess: "solved", choice: 2, right: true }, 3, "Game")).toBe("Game Daily #12\n♟️ ✅ no hints, first go\n⚽ ✅ right\n🔥 3-day streak");
+    expect(shareText(13, { misses: 1, hints: 2, chess: "solved", choice: 0, right: false }, 4, "Game")).toBe("Game Daily #13\n♟️ ✅ 2 hints, 1 wrong move\n⚽ ❌ wrong\n🔥 4-day streak");
   });
 });
