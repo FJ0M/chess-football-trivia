@@ -134,7 +134,7 @@ export function CabinetScreen({ onBack, head }: { onBack: () => void; head?: Rea
           );
         })}
       </div>
-      <p className="muted">Only games against a bot count. Cups and badges live on this device.</p>
+      <p className="muted">Badges count in games against a bot or a mate online; cups are for beating the bots. They live on this device.</p>
       {pick && <Detail pick={pick} cab={cab} onClose={() => setPick(null)} />}
     </section>
   );
