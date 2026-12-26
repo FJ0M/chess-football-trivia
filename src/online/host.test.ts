@@ -76,11 +76,13 @@ describe("online host: turns and answers", () => {
       expect(v.kind === "question" && v.q.answer).toBe(-1);
       expect(v.kind === "question" && v.q.explanation).toBeUndefined();
     }
-    act(host, "white", { type: "answer", choice: 1 }, (now += 100));
+    // The options are shuffled per question, so the right one is wherever the server put it.
+    const right = p.kind === "question" ? p.q.answer : -1;
+    act(host, "white", { type: "answer", choice: right }, (now += 100));
     const r = host.view("white", now).match!.phase;
     expect(r.kind).toBe("result");
     expect(r.kind === "result" && r.correct).toBe(true);
-    expect(r.kind === "result" && r.answer).toBe(1);
+    expect(r.kind === "result" && r.answer).toBe(right);
   });
 
   it("an answer after the time is up counts as too late", () => {
