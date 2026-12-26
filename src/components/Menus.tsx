@@ -17,7 +17,7 @@ const BOT = BOT_NAMES;
 const levelTag = (id: string | undefined, level: string | undefined) =>
   level && !(id && LADDER_BOT_IDS.includes(id)) ? ` · ${LEVEL[level] ?? level}` : "";
 
-type IconName = "play" | "cup" | "cog" | "bot" | "pass" | "book" | "resume" | "restart" | "exit" | "daily" | "online";
+type IconName = "play" | "cup" | "cog" | "bot" | "pass" | "book" | "resume" | "restart" | "exit" | "daily" | "online" | "chat";
 const ICONS: Record<IconName, string> = {
   play: "M8 5v14l11-7z",
   cup: "M7 4h10v5a5 5 0 0 1-10 0z M7 6H4v1a3 3 0 0 0 3 3 M17 6h3v1a3 3 0 0 1-3 3 M12 14v3 M8 20h8 M9.5 17h5",
@@ -30,6 +30,7 @@ const ICONS: Record<IconName, string> = {
   exit: "M14 5h5v14h-5 M10 8l-4 4 4 4 M6 12h10",
   daily: "M5 6h14v13H5z M5 10h14 M9 4v4 M15 4v4 M9 14.5l2 2 4-4",
   online: "M3 6h7v12H3z M14 6h7v12h-7z M6 15h1 M17 15h1 M10 10h4 M12 8l2 2-2 2",
+  chat: "M4 5h16v11H10l-5 4v-4H4z M8 9h8 M8 12h5",
 };
 
 /** A marker-drawn icon in a round magnet, as on the manager's whiteboard. */
@@ -324,7 +325,7 @@ export function HistoryScreen({ onBack, head, onReplay }: { onBack: () => void; 
   );
 }
 
-export function PauseMenu({ onResume, onRestart, onSettings, onQuit, online }: { onResume: () => void; onRestart?: () => void; onSettings: () => void; onQuit: () => void; online?: boolean }) {
+export function PauseMenu({ onResume, onRestart, onSettings, onFeedback, onQuit, online }: { onResume: () => void; onRestart?: () => void; onSettings: () => void; onFeedback?: () => void; onQuit: () => void; online?: boolean }) {
   return (
     <div className="sheet-backdrop" onClick={onResume}>
       <section className="sheet pause" role="dialog" aria-modal="true" aria-labelledby="pause-title" onClick={(e) => e.stopPropagation()}>
@@ -333,6 +334,7 @@ export function PauseMenu({ onResume, onRestart, onSettings, onQuit, online }: {
         <MenuButton icon="resume" title={online ? "Back to the match" : "Resume"} sub={online ? "The match doesn't pause online" : undefined} primary onClick={onResume} />
         {onRestart && <MenuButton icon="restart" title="Restart" sub="Same opponent and rules" onClick={onRestart} />}
         <MenuButton icon="cog" title="Settings" onClick={onSettings} />
+        {onFeedback && <MenuButton icon="chat" title="Report a problem" sub="Or send an idea. This match goes with it" onClick={onFeedback} />}
         <MenuButton icon="exit" title={online ? "Leave for now" : "Quit to menu"} sub={online ? "Come back to it from Play online" : undefined} onClick={onQuit} />
       </section>
     </div>

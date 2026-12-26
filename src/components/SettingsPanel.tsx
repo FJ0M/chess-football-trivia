@@ -10,9 +10,11 @@ interface Props {
   onChange: (s: Settings) => void;
   onClose: () => void;
   play: (s: SfxName) => void;
+  /** Opens Send feedback (left out when the app has no server to send it to). */
+  onFeedback?: () => void;
 }
 
-export function SettingsPanel({ settings, onChange, onClose, play }: Props) {
+export function SettingsPanel({ settings, onChange, onClose, play, onFeedback }: Props) {
   const set = <K extends keyof Settings>(k: K, v: Settings[K]) => onChange({ ...settings, [k]: v });
   const matchName = TRACKS.find((t) => t.id === getStyle(settings.style).music)?.name;
 
@@ -101,6 +103,14 @@ export function SettingsPanel({ settings, onChange, onClose, play }: Props) {
             </label>
           ))}
         </div>
+
+        {onFeedback && (
+          <>
+            <h3>Feedback</h3>
+            <p className="sheet-note">Found a bug, or got an idea? Only the game's maker reads it.</p>
+            <button type="button" className="ghost feedback-btn" onClick={onFeedback}>Send feedback</button>
+          </>
+        )}
 
         <button type="button" className="ghost reset" onClick={() => onChange({ ...DEFAULT_SETTINGS })}>Reset to defaults</button>
       </section>
