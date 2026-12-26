@@ -112,6 +112,75 @@ describe("online host: turns and answers", () => {
   });
 });
 
+describe("online host: sleeping between moves", () => {
+  it("knows when the clock next needs looking at, and is quiet while it's stopped", () => {
+    const { host } = room("live", true);
+    host.connect("white", 1000);
+    expect(host.nextDue(1000)).toBeNull();
+    host.connect("black", 2000);
+    // White's 5 minutes: nothing until the last 10 seconds.
+    expect(host.nextDue(2000)).toBe(5 * 60_000 - 10_000 + 5);
+    host.disconnect("black", 3000);
+    expect(host.nextDue(3000)).toBeNull();
+  });
+
+  it("waking only when due still ticks the last 10 seconds and lets the flag fall on time", () => {
+    const { host } = room("live", true);
+    host.connect("white", 0); host.connect("black", 0);
+    let now = 0, ticks = 0, wakes = 0;
+    while (!host.s.match!.game.outcome && wakes < 100) {
+      now += host.nextDue(now)!;
+      wakes++;
+      ticks += host.tick(now).fx.filter((e) => e.kind === "sfx" && e.sound === "tick").length;
+    }
+    const o = host.s.match!.game.outcome;
+    expect(o && "winner" in o && o.winner).toBe("black");
+    expect(now).toBeGreaterThanOrEqual(5 * 60_000);
+    expect(now).toBeLessThan(5 * 60_000 + 100);
+    expect(ticks).toBe(10);
+    expect(wakes).toBe(11);
+  });
+
+  it("an online question times out when due, with its last 3 seconds ticking", () => {
+    const { host } = room("live");
+    host.connect("white", 0); host.connect("black", 0);
+    // Captures and Hot Spots aside, a question comes when a player picks a card: play until one does.
+    let now = 0;
+    const moves = ["e2e4", "d7d5", "e4d5"];
+    for (const uci of moves) {
+      const m = host.s.match!;
+      if (m.phase.kind !== "move") break;
+      now += 100;
+      act(host, m.phase.kind === "move" && m.game.history.length % 2 ? "black" : "white", { type: "move", uci }, now);
+    }
+    const m = host.s.match!;
+    if (m.phase.kind === "cards") { now += 100; act(host, m.phase.color, { type: "pick", index: 0 }, now); }
+    const p = host.s.match!.phase;
+    expect(p.kind).toBe("question");
+    if (p.kind !== "question") return;
+    let ticks = 0, wakes = 0;
+    while (host.s.match!.phase.kind === "question" && wakes < 20) {
+      now += host.nextDue(now)!;
+      wakes++;
+      ticks += host.tick(now).fx.filter((e) => e.kind === "sfx" && e.sound === "tick").length;
+    }
+    expect(host.s.match!.phase.kind).not.toBe("question");
+    expect(now - p.startedAt).toBeLessThan(p.limitMs + 100);
+    expect(ticks).toBe(3);
+    expect(wakes).toBe(4);
+  });
+
+  it("recounting phones pauses and resumes the same as one at a time", () => {
+    const { host } = room("live", true);
+    host.recount({ white: 1, black: 2 }, 0);
+    expect(host.running()).toBe(true);
+    const out = host.recount({ white: 1, black: 0 }, 5000);
+    expect(out.changed).toBe(true);
+    expect(host.running()).toBe(false);
+    expect(host.s.match!.game.players.white.clockMs).toBe(5 * 60_000 - 5000);
+  });
+});
+
 describe("online host: pausing", () => {
   it("live: the clocks run only while both phones are connected", () => {
     const { host } = room("live", true);

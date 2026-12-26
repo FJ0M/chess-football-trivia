@@ -9,9 +9,9 @@
 // open (a locked phone or a lost signal pauses it until they're back). Taking turns, they run while
 // the player whose turn it is has it open.
 
-import { actorOf, startMatch, step, type Action, type Data, type Effect, type Match } from "../game/match";
+import { actorOf, clockOwner, startMatch, step, ONLINE_CLUE_MS, RESULT_MS, RESULT_MS_HUMAN, type Action, type Data, type Effect, type Match } from "../game/match";
 import { newGame, turnOf } from "../game/rules";
-import { QuestionBank, withMatchSeen, type SeenStore } from "../game/trivia";
+import { QuestionBank, TIMER_MS, withMatchSeen, type SeenStore } from "../game/trivia";
 import { WhoAmIBank, type WhoAmI } from "../game/whoami";
 import type { Color, PromoRole, Question } from "../game/types";
 import {
@@ -386,7 +386,7 @@ export class Host {
     return none();
   }
 
-  /** The clocks move on: called a few times a second while they're running. */
+  /** The clocks move on: called when something is due (see nextDue) and whenever the server wakes. */
   tick(now: number): Out {
     return this.tell(merge(this.advance(now), this.settle(now)));
   }
@@ -404,16 +404,52 @@ export class Host {
   }
 
   connect(color: Color, now: number): Out {
-    this.connected[color]++;
-    const out = merge(this.advance(now), this.settle(now));
-    // Their Manager's Tip was waiting on the engine when they dropped out: ask again.
-    if (this.s.lookup?.color === color) out.lookup = this.s.lookup;
-    return { ...out, changed: true };
+    return this.recount({ ...this.connected, [color]: this.connected[color] + 1 }, now);
   }
 
   disconnect(color: Color, now: number): Out {
-    this.connected[color] = Math.max(0, this.connected[color] - 1);
-    return this.tell({ ...merge(this.advance(now), this.settle(now)), changed: true });
+    return this.recount({ ...this.connected, [color]: Math.max(0, this.connected[color] - 1) }, now);
+  }
+
+  /** Phones came or went: `counts` is how many each side has open now. Stops or restarts the clocks. */
+  recount(counts: Record<Color, number>, now: number): Out {
+    const arrived = (["white", "black"] as Color[]).filter((c) => counts[c] > this.connected[c]);
+    const moved = counts.white !== this.connected.white || counts.black !== this.connected.black;
+    this.connected = { ...counts };
+    const out = this.tell(merge(this.advance(now), this.settle(now)));
+    // Their Manager's Tip was waiting on the engine when they dropped out: ask again.
+    if (this.s.lookup && arrived.includes(this.s.lookup.color)) out.lookup = this.s.lookup;
+    return { ...out, changed: out.changed || moved };
+  }
+
+  /**
+   * How long until the clocks make something happen by themselves: a flag falls, a question or penalty
+   * runs out, the next "Who am I?" clue comes, a result moves on, or a countdown second ticks (the
+   * last 3 seconds of a question or penalty, the last 10 of a chess clock). Null while the clocks are
+   * stopped. The server sleeps until then instead of ticking all the time.
+   */
+  nextDue(now: number): number | null {
+    const m = this.s.match;
+    if (!this.live || !m || this.s.pausedAt !== null || !this.running()) return null;
+    const p = m.phase;
+    const times: number[] = [];
+    // `left` ms to go, with a tick at each whole second from `last` down.
+    const countdown = (left: number, last: number) => {
+      times.push(left);
+      const k = Math.min(last, Math.ceil(left / 1000) - 1);
+      if (k >= 1) times.push(left - k * 1000);
+    };
+    if (p.kind === "question") countdown(p.limitMs - (now - p.startedAt), 3);
+    else if (p.kind === "whoami" && p.clueAt !== undefined) times.push(ONLINE_CLUE_MS - (now - p.clueAt));
+    else if (p.kind === "result") times.push((p.auto ? RESULT_MS : RESULT_MS_HUMAN) - (now - p.shownAt));
+    // A penalty runs out just after its time (see tick() in match.ts).
+    else if (p.kind === "shootout" && p.choice === null) countdown(TIMER_MS.normal - (now - p.startedAt) + 1, 3);
+    const g = m.game;
+    const c = g.options.timed ? clockOwner(g, p) : null;
+    if (c) countdown((g.players[c].clockMs ?? 0) - (now - this.s.lastTick), 10);
+    if (!times.length) return null;
+    // A few ms late, so the moment has surely passed when the server looks.
+    return Math.max(0, Math.min(...times)) + 5;
   }
 
   /** After the server was asleep: anything that was waiting on a timer. */
