@@ -17,6 +17,7 @@ CATS = {
     "intl": "Copa América, Nations League, Africa Cup of Nations",
     "streets": "These Streets Won't Forget (cult heroes)",
     "records": "Premier League stat records",
+    "season": "The 2026-27 season so far (settled facts only)",
 }
 
 Q = [
@@ -593,9 +594,12 @@ Q += Q2
 # Third batch (2026-11-30), appended after Q2 so existing ids stay stable.
 from extra_general2 import Q3
 Q += Q3
+# Fourth batch (2026-12-26): 2026-27 season questions, appended after Q3 so existing ids stay stable.
+from extra_season import Q4
+Q += Q4
 
 TOPICS = {"titles":"Title races","goals":"Goals & records","players":"Legends","transfers":"Transfers","managers":"Managers","moments":"Big moments","clubs":"Clubs & grounds","cups":"Cups & Europe",
-          "worldcup":"World Cup","euros":"Euros","intl":"International cups","streets":"These Streets Won't Forget","records":"Record books"}
+          "worldcup":"World Cup","euros":"Euros","intl":"International cups","streets":"These Streets Won't Forget","records":"Record books","season":"2026-27 season"}
 DIFF = {1:"easy",2:"medium",3:"hard"}
 def topic(cat, q):
     if cat != "west-ham": return TOPICS[cat]
