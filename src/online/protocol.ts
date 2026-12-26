@@ -62,6 +62,10 @@ export type ClientMessage =
   | { t: "act"; a: Action }
   /** The engine on this phone answered a Manager's Tip or Scout Report. */
   | { t: "lookup"; best: string | null | "error" }
+  /** Offer a draw, or answer your mate's offer. */
+  | { t: "draw"; op: "offer" | "accept" | "decline" }
+  /** At full time: play again, colours swapped. */
+  | { t: "rematch" }
   | { t: "ping" };
 
 export interface View {
@@ -75,6 +79,12 @@ export interface View {
   running: boolean;
   /** The server's clock when this was sent (question timers count from server times). */
   serverNow: number;
+  /** Who has offered a draw that hasn't been answered. */
+  drawOffer: Color | null;
+  /** At full time: who has asked for a rematch. */
+  rematchWant: Color[];
+  /** The rematch is on: your seat in it. */
+  rematch: { id: string; token: string; color: Color } | null;
 }
 
 export type ServerMessage =

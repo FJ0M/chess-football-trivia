@@ -259,14 +259,46 @@ interface MatchProps {
   onReplay?: () => void;
   /** The match has kicked off (true) or is still waiting on the invite (false). */
   onLive: (live: boolean) => void;
+  /** Go to another online match (the rematch). */
+  onOpen: (g: MyGame) => void;
 }
 
-export function OnlineMatch({ entry, onFinish, onExit, onLive, ...rest }: MatchProps) {
-  const { g, view, link, error } = useOnlineGame(entry, rest.play);
+export function OnlineMatch({ entry, onFinish, onExit, onLive, onOpen, ...rest }: MatchProps) {
+  const { g, view, link, error, send } = useOnlineGame(entry, rest.play);
   const live = !!(g && view);
   useEffect(() => { onLive(live); }, [live, onLive]);
+  // The rematch is on: remember the new seat and go straight to it.
+  const next = view?.rematch;
+  useEffect(() => {
+    if (!next || !view?.match) return;
+    const opp = view.match.game.players[view.you === "white" ? "black" : "white"].name;
+    const ng: MyGame = { id: next.id, token: next.token, color: next.color, kind: entry.kind, name: entry.name, opponent: opp, createdAt: Date.now() };
+    if (!loadGames().some((x) => x.id === ng.id)) rememberGame(ng);
+    onOpen(ng);
+  }, [next?.id]); // eslint-disable-line react-hooks/exhaustive-deps
   if (g && view) {
-    return <MatchView {...rest} g={g} me={view.you} onExit={onExit} exitLabel="Back to online matches" onFinish={(game, stats) => onFinish(game, stats, view.you)} />;
+    const me = view.you;
+    const opp = g.game.players[me === "white" ? "black" : "white"].name;
+    const offer = view.drawOffer;
+    const banner = offer === me ? (
+      <div className="online-offer" role="status"><span>Draw offered. Waiting for {opp} to answer…</span></div>
+    ) : offer ? (
+      <div className="online-offer" role="alert">
+        <span><b>{opp} offers a draw.</b>{g.game.options.trivia ? " Say yes and it goes to penalties." : ""}</span>
+        <button type="button" onClick={() => send({ t: "draw", op: "accept" })}>Accept</button>
+        <button type="button" onClick={() => send({ t: "draw", op: "decline" })}>No thanks</button>
+      </div>
+    ) : null;
+    const want = view.rematchWant;
+    const overExtra = (
+      <div className="online-rematch">
+        {want.includes(me) ? <p className="fine" role="status">Rematch asked for. Waiting for {opp}…</p> : (
+          <button type="button" className="cta" onClick={() => send({ t: "rematch" })}>{want.length ? `${opp} wants a rematch: play again` : "Rematch (swap colours)"}</button>
+        )}
+      </div>
+    );
+    return <MatchView {...rest} g={g} me={me} onExit={onExit} exitLabel="Back to online matches" onFinish={(game, stats) => onFinish(game, stats, me)}
+      onOfferDraw={() => send({ t: "draw", op: "offer" })} banner={banner} overExtra={overExtra} />;
   }
   return <InviteWait entry={entry} link={link} error={error} onExit={onExit} />;
 }

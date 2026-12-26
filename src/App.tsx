@@ -171,6 +171,7 @@ export function App() {
       {screen === "online-game" && onlineGame && (
         <OnlineMatch key={onlineGame.id} entry={onlineGame} style={style} play={play} view={settings.passAndPlayView} motion={!settings.reduceMotion} commentary={settings.commentary}
           onPause={pause} onExit={() => setScreen("online")} onLive={setOnlineLive}
+          onOpen={(g) => { setOnlineGame(g); setOnlineLive(false); setPaused(false); }}
           onReplay={() => { const r = lastReplay.current; if (r) { setReplay({ r, back: () => setScreen("online") }); setScreen("replay"); } }}
           onFinish={(g: GameState, stats: MatchStats, you: Color) => {
             // Online results go in Game history (with the replay); ratings and badges are for games against the bots.

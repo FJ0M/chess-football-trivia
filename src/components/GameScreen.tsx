@@ -3,7 +3,7 @@
 // Class names (.board, .sq, .pc, .quiz, .powers, .pw, .player) are the ones every
 // style in themes.css dresses up.
 
-import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import type { GameStyle } from "../theme/themes";
 import type { SfxName } from "../audio/sfx";
 import { setDucked } from "../audio/engine";
@@ -62,9 +62,15 @@ interface ViewProps extends Omit<Props, "setup" | "paused" | "resume"> {
   resume?: SavedMatch;
   /** Online: the side this phone plays. The board faces it and only it can move. */
   me?: Color;
+  /** Online: offer the other player a draw (they answer on their phone). */
+  onOfferDraw?: () => void;
+  /** Online: a line above the buttons (a draw offer to answer, or waiting on one). */
+  banner?: ReactNode;
+  /** Online: more on the full-time panel (Rematch). */
+  overExtra?: ReactNode;
 }
 
-export function MatchView({ g, style, play, setup, view, motion = true, commentary = true, onPause, onExit, exitLabel, onFinish, onReplay, resume, me }: ViewProps) {
+export function MatchView({ g, style, play, setup, view, motion = true, commentary = true, onPause, onExit, exitLabel, onFinish, onReplay, resume, me, onOfferDraw, banner, overExtra }: ViewProps) {
   const { game, phase } = g;
   const online = me !== undefined;
   // The clocks change the game state 5 times a second. Everything that only depends on the
@@ -255,7 +261,7 @@ export function MatchView({ g, style, play, setup, view, motion = true, commenta
           largest square that fits in it. Questions and the "Who am I?" are drawn in the same space. */}
       <div className="board-wrap">
         {/* During a "Who am I?" the board is hidden (and the clocks stop): it's just the footballer. */}
-        {phase.kind === "whoami" && <div className="whoami-stage"><Panel g={g} phase={phase} game={game} humanToAct={humanToAct} onExit={onExit} onReplay={onReplay} exitLabel={exitLabel} /></div>}
+        {phase.kind === "whoami" && <div className="whoami-stage"><Panel g={g} phase={phase} game={game} humanToAct={humanToAct} onExit={onExit} onReplay={onReplay} exitLabel={exitLabel} overExtra={overExtra} /></div>}
         <div className={`board${drag ? " dragging" : ""}`} role="grid" aria-label="Chess board" hidden={phase.kind === "whoami"} {...dragHandlers}>
           {rows.map((r) => cols.map((c) => {
             const sq = FILES[c] + (r + 1);
@@ -304,7 +310,7 @@ export function MatchView({ g, style, play, setup, view, motion = true, commenta
         {/* After a Hot Spot the cards wait a moment, so the Scorched Turf animation shows before they cover the board. */}
         {panelOnBoard && (
           <div className={`board-cover${coverDelay}${peek ? " peek" : ""}`}>
-            {!peek && <Panel g={g} phase={phase} game={game} humanToAct={humanToAct} onExit={onExit} onReplay={onReplay} exitLabel={exitLabel} />}
+            {!peek && <Panel g={g} phase={phase} game={game} humanToAct={humanToAct} onExit={onExit} onReplay={onReplay} exitLabel={exitLabel} overExtra={overExtra} />}
             {/* The card choice depends on the position (a wrong Screamer freezes the piece you moved), so you can look first,
                 and while a question or its result is up the board is a tap away too. */}
             {phase.kind !== "shootout" && (
@@ -327,7 +333,7 @@ export function MatchView({ g, style, play, setup, view, motion = true, commenta
             {!flipMode && commentaryLine}
             <div className="panel-slot">
               <div className="quiz idle slot-ghost" aria-hidden="true"><div className="meta"><span>Open play</span></div><p className="q small">&nbsp;<span className="ghost-2"><br />&nbsp;</span></p></div>
-              {botTrivia ? <BotTrivia phase={phase} game={game} /> : phase.kind !== "whoami" && !panelOnBoard && <Panel g={g} phase={phase} game={game} humanToAct={humanToAct} onExit={onExit} onReplay={onReplay} exitLabel={exitLabel} />}
+              {botTrivia ? <BotTrivia phase={phase} game={game} /> : phase.kind !== "whoami" && !panelOnBoard && <Panel g={g} phase={phase} game={game} humanToAct={humanToAct} onExit={onExit} onReplay={onReplay} exitLabel={exitLabel} overExtra={overExtra} />}
             </div>
             {tip && (
               <div className="tip-bar" role="status">
@@ -340,18 +346,19 @@ export function MatchView({ g, style, play, setup, view, motion = true, commenta
             <PowerBar game={board0} phase={phase} color={me ?? (local ? active : humans[0] ?? turn)} enabled={humanToAct && phase.kind === "move"} onPick={g.choosePower} play={play} />
           )}
           {style.id === "broadcast" ? <div className="ticker"><b>LIVE</b> · {selNote ?? g.note}</div> : <p className="hint" aria-live="polite">{phase.kind === "over" ? "" : selNote ?? g.note}</p>}
+          {phase.kind !== "over" && banner}
           {phase.kind !== "over" && (
             <div className="game-actions">
               {confirm ? (
                 <>
-                  <span>{confirm === "resign" ? "Resign this game?" : "Both agree a draw?"}</span>
-                  <button type="button" onClick={() => { if (confirm === "resign") g.resign(me ?? (humans.length === 1 ? humans[0] : turn)); else g.agreeDraw(); setConfirm(null); }}>Yes</button>
+                  <span>{confirm === "resign" ? "Resign this game?" : onOfferDraw ? `Offer a draw?${game.options.trivia ? " (It goes to penalties.)" : ""}` : "Both agree a draw?"}</span>
+                  <button type="button" onClick={() => { if (confirm === "resign") g.resign(me ?? (humans.length === 1 ? humans[0] : turn)); else if (onOfferDraw) onOfferDraw(); else g.agreeDraw(); setConfirm(null); }}>Yes</button>
                   <button type="button" onClick={() => setConfirm(null)}>No</button>
                 </>
               ) : (
                 <>
                   <button type="button" onClick={() => setConfirm("resign")}>Resign</button>
-                  {local && <button type="button" onClick={() => setConfirm("draw")}>Offer draw</button>}
+                  {(local || onOfferDraw) && <button type="button" disabled={!!onOfferDraw && (phase.kind !== "move" || !!banner)} onClick={() => setConfirm("draw")}>Offer draw</button>}
                   <button type="button" onClick={onPause}>Menu</button>
                 </>
               )}

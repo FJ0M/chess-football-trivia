@@ -18,6 +18,7 @@ import type { Color, Question } from "../../src/game/types";
 import type { WhoAmI } from "../../src/game/whoami";
 import type { Action } from "../../src/game/match";
 import { CLUBS } from "../../src/game/clubs";
+import { randomPosition } from "../../src/game/chess960";
 import questionsJson from "../../data/questions.json";
 import whoamiJson from "../../data/whoami.json";
 
@@ -221,6 +222,28 @@ export class Room extends DurableObject<Env> {
     for (const [ws, c] of this.sockets) this.send(ws, { t: "state", view: this.host.view(c, now), fx: out.fx });
   }
 
+  /** Both want a rematch: set up the new match in a room of its own and hand each player their seat. */
+  private async startRematch() {
+    const host = this.host;
+    if (!host || host.s.rematch?.id) return;
+    const id = randomToken(8);
+    const next = Host.rematch(host.s, id, Date.now(), loadContent, Math.random, randomPosition());
+    await this.env.ROOMS.get(this.env.ROOMS.idFromName(id)).adopt(next.s);
+    host.setRematch(id, next.s);
+    await this.save(true);
+    this.broadcast({ changed: true, fx: [], later: [], lookup: null, notify: [] });
+    const away = (["white", "black"] as Color[]).filter((c) => host.connected[c] === 0);
+    this.notify(away.map((c) => ({ color: c, title: `Rematch on v ${host.s.seats[c === "white" ? "black" : "white"]!.name}`, body: "Same rules, colours swapped. Tap to play." })));
+  }
+
+  /** A rematch arriving from the last match's room. */
+  async adopt(state: RoomState) {
+    await this.load();
+    if (this.host) return;
+    this.host = new Host(state, loadContent);
+    await this.save(true);
+  }
+
   /** Sends notifications to the phones of players who are away (and forgets phones that have unsubscribed). */
   private notify(list: Notice[]) {
     const host = this.host;
@@ -241,6 +264,7 @@ export class Room extends DurableObject<Env> {
     if (out.changed || out.fx.length || (host.running() && now - this.lastSync >= RESYNC_MS)) this.broadcast(out);
     if (out.lookup) for (const [ws, c] of this.sockets) if (c === out.lookup.color) this.send(ws, { t: "lookup", e: out.lookup });
     if (out.notify.length) this.notify(out.notify);
+    if (out.rematch) void this.startRematch();
     for (const l of out.later) setTimeout(() => this.host && this.carryOut(this.host.later(l.action as Action, Date.now())), l.delayMs);
     if (out.changed) void this.save(true);
     else if (host.running()) void this.save();

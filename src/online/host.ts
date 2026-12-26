@@ -65,6 +65,10 @@ export interface RoomState {
   lastActor?: Color | null;
   /** Players already told about full time. */
   toldOver?: Color[];
+  /** A draw offer waiting for an answer (it lapses when a move is made). */
+  drawOffer?: Color | null;
+  /** At full time: who wants a rematch, and once both do, the new match. */
+  rematch?: { want: Color[]; id?: string; tokens?: Record<Color, string> };
 }
 
 /** The questions and "Who am I?" sets (loaded once per server, shared by every match on it). */
@@ -86,12 +90,15 @@ export interface Out {
   lookup: Lookup | null;
   /** Notifications for players who are away. */
   notify: Notice[];
+  /** Both want a rematch: the server should set up the new match (see rematchState). */
+  rematch?: boolean;
 }
 
 const none = (): Out => ({ changed: false, fx: [], later: [], lookup: null, notify: [] });
 function merge(a: Out, b: Out): Out {
-  return { changed: a.changed || b.changed, fx: [...a.fx, ...b.fx], later: [...a.later, ...b.later], lookup: b.lookup ?? a.lookup, notify: [...a.notify, ...b.notify] };
+  return { changed: a.changed || b.changed, fx: [...a.fx, ...b.fx], later: [...a.later, ...b.later], lookup: b.lookup ?? a.lookup, notify: [...a.notify, ...b.notify], rematch: a.rematch || b.rematch };
 }
+const other = (c: Color): Color => (c === "white" ? "black" : "white");
 const MAX_PHONES = 4;
 
 const NAME_MAX = 16;
@@ -157,6 +164,12 @@ export class Host {
     if (name.toLowerCase() === host.name.toLowerCase()) name = `${name} 2`.slice(0, NAME_MAX + 2);
     const seat: Seat = { token: randomToken(24, this.rng), name, club: typeof req.club === "string" ? req.club : null, seen: cleanSeen(req.seen) };
     this.s.seats[color] = seat;
+    this.start(now);
+    return { token: seat.token, color };
+  }
+
+  /** Both seats are taken: kick off. */
+  private start(now: number) {
     const w = this.s.seats.white!, b = this.s.seats.black!;
     const others = this.content().clubs.filter((c) => c !== w.club && c !== b.club);
     this.s.awayDay = others.length ? others[Math.floor(this.rng() * others.length)] : null;
@@ -169,7 +182,25 @@ export class Host {
     this.s.pausedAt = now;
     this.s.lastActor = null;
     this.touch(now);
-    return { token: seat.token, color };
+  }
+
+  /** The rematch: the same two players and rules, colours swapped (and a new Chess960 position). */
+  static rematch(old: RoomState, id: string, now: number, content: () => Content, rng: () => number = Math.random, position?: number): Host {
+    const seen = (c: Color) => [...old.seats[c]!.seen, ...old.matchSeen].slice(-4000);
+    const seat = (c: Color): Seat => ({ ...old.seats[c]!, token: randomToken(24, rng), seen: seen(c) });
+    const s: RoomState = {
+      v: 1, id, settings: { ...old.settings, position: old.settings.chess960 ? position ?? old.settings.position : 518 }, hostColor: other(old.hostColor),
+      seats: { white: seat("black"), black: seat("white") },
+      match: null, awayDay: null, matchSeen: [], pausedAt: null, lastTick: now, lookup: null, createdAt: now, updatedAt: now,
+    };
+    const h = new Host(s, content, rng);
+    h.start(now);
+    return h;
+  }
+
+  /** Remembers the rematch, so each player's view can hand them their new seat. */
+  setRematch(id: string, next: RoomState) {
+    this.s.rematch = { want: ["white", "black"], id, tokens: { white: next.seats.black!.token, black: next.seats.white!.token } };
   }
 
   /** The note for the inviter, if they've gone, that their mate has joined. */
@@ -255,6 +286,9 @@ export class Host {
     return {
       you: color, kind: this.s.settings.kind, match: this.s.match ? redact(this.s.match) : null,
       connected: { white: this.connected.white > 0, black: this.connected.black > 0 }, running: this.running(), serverNow: now,
+      drawOffer: this.s.drawOffer ?? null, rematchWant: this.s.rematch?.want ?? [],
+      // In the rematch the colours swap: your seat there is the other colour.
+      rematch: this.s.rematch?.id && this.s.rematch.tokens ? { id: this.s.rematch.id, token: this.s.rematch.tokens[color], color: other(color) } : null,
     };
   }
 
@@ -290,6 +324,8 @@ export class Host {
     const before = m;
     const res = step(m, action, { now, banks: this.s.settings.trivia ? this.data() : null, engineReady: true });
     this.s.match = res.match;
+    // A draw offer lapses once a move is made.
+    if (this.s.drawOffer && res.match.game.history.length !== m.game.history.length) this.s.drawOffer = null;
     const out = none();
     out.changed = !onlyClocks(before, res.match);
     for (const e of res.fx) {
@@ -372,7 +408,38 @@ export class Host {
   receive(color: Color, msg: ClientMessage, now: number): Out | { error: string } {
     const m = this.s.match;
     if (!m) return { error: "Waiting for your opponent to join" };
+    const name = this.s.seats[color]!.name;
+    const away = (c: Color) => this.connected[c] === 0;
+    if (msg.t === "rematch") {
+      if (!m.game.outcome) return none();
+      const r = this.s.rematch ?? { want: [] };
+      if (r.id || r.want.includes(color)) return none();
+      this.s.rematch = { want: [...r.want, color] };
+      this.touch(now);
+      const out = none();
+      out.changed = true;
+      if (this.s.rematch.want.length === 2) out.rematch = true;
+      else if (away(other(color))) out.notify.push({ color: other(color), title: `${name} wants a rematch`, body: "Same rules, colours swapped. Tap to say yes." });
+      return out;
+    }
     if (m.game.outcome) return none();
+    if (msg.t === "draw") {
+      const pre = this.advance(now);
+      const offer = this.s.drawOffer ?? null;
+      if (m.phase.kind !== "move" && m.phase.kind !== "target") return pre;
+      if (msg.op === "offer" && !offer) {
+        this.s.drawOffer = color;
+        this.touch(now);
+        const out = { ...pre, changed: true };
+        if (away(other(color))) out.notify = [...out.notify, { color: other(color), title: `${name} offers a draw`, body: this.s.settings.trivia ? "Say yes and it goes to a Penalty Shootout." : "Tap to answer." }];
+        return out;
+      }
+      if (offer !== other(color)) return pre;
+      this.s.drawOffer = null;
+      if (msg.op === "decline") return { ...pre, changed: true };
+      if (msg.op === "accept") return this.tell(merge(merge(pre, this.run({ type: "agree-draw" }, now)), this.settle(now)));
+      return pre;
+    }
     if (msg.t === "lookup") {
       const l = this.s.lookup;
       if (!l || l.color !== color || m.phase.kind !== "thinking") return none();

@@ -229,3 +229,57 @@ describe("online host: your-move notifications", () => {
     expect(host.s.seats.white!.push!.length).toBe(2);
   });
 });
+
+describe("online host: draws and rematches", () => {
+  const draw = (h: Host, c: Color, op: "offer" | "accept" | "decline", now = 1100) => h.receive(c, { t: "draw", op }, now);
+
+  it("a draw offer needs the other player to say yes (and with trivia on it goes to penalties)", () => {
+    const { host } = room();
+    host.connect("white", 1000); host.connect("black", 1000);
+    draw(host, "white", "offer");
+    expect(host.view("black", 1100).drawOffer).toBe("white");
+    draw(host, "white", "accept");
+    expect(host.s.match!.phase.kind).toBe("move");
+    draw(host, "black", "accept");
+    expect(host.s.match!.phase.kind).toBe("shootout");
+    expect(host.s.drawOffer).toBeNull();
+  });
+
+  it("an offer can be turned down, and lapses once a move is made", () => {
+    const { host } = room();
+    host.connect("white", 1000); host.connect("black", 1000);
+    draw(host, "white", "offer");
+    draw(host, "black", "decline");
+    expect(host.s.drawOffer).toBeNull();
+    draw(host, "white", "offer");
+    act(host, "white", { type: "move", uci: "e2e4" }, 1200);
+    expect(host.s.drawOffer).toBeNull();
+  });
+
+  it("the player who's away hears about a draw offer", () => {
+    const { host } = room("turns");
+    host.connect("white", 1000);
+    const out = draw(host, "white", "offer") as { notify: { color: Color; title: string }[] };
+    expect(out.notify).toEqual([expect.objectContaining({ color: "black", title: "Freddie offers a draw" })]);
+  });
+
+  it("a rematch needs both, and swaps colours with fresh seats", () => {
+    const { host, white, black } = room();
+    host.connect("white", 1000); host.connect("black", 1000);
+    expect((host.receive("white", { t: "rematch" }, 1000) as { changed: boolean }).changed).toBe(false);
+    act(host, "black", { type: "resign" }, 1100);
+    expect((host.receive("white", { t: "rematch" }, 1200) as { rematch?: boolean }).rematch).toBeFalsy();
+    expect(host.view("black", 1200).rematchWant).toEqual(["white"]);
+    expect((host.receive("black", { t: "rematch" }, 1300) as { rematch?: boolean }).rematch).toBe(true);
+    const next = Host.rematch(host.s, "room2", 2000, () => CONTENT);
+    host.setRematch("room2", next.s);
+    expect(next.s.match!.game.players.white.name).toBe("Ryan");
+    expect(next.s.match!.game.players.black.name).toBe("Freddie");
+    const mine = host.view("white", 2000).rematch!;
+    expect(mine).toMatchObject({ id: "room2", color: "black" });
+    expect(next.colorOf(mine.token)).toBe("black");
+    expect(next.colorOf(white)).toBeNull();
+    expect(next.colorOf(host.view("black", 2000).rematch!.token)).toBe("white");
+    expect(next.colorOf(black)).toBeNull();
+  });
+});

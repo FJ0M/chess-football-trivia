@@ -23,6 +23,7 @@ export interface OnlineExtras {
   link: Link;
   /** Something the server turned down. */
   error: string | null;
+  send: (m: ClientMessage) => void;
 }
 
 export function useOnlineGame(entry: MyGame, play: (s: SfxName) => void): { g: MatchControls | null } & OnlineExtras {
@@ -205,5 +206,5 @@ export function useOnlineGame(entry: MyGame, play: (s: SfxName) => void): { g: M
       engineReady: !!mod, events, ebk: match.ebk, runs: match.runs, evaluate, ...actions,
     };
   }
-  return { g, view, link, error };
+  return { g, view, link, error, send };
 }
