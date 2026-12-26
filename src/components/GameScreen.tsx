@@ -41,11 +41,13 @@ interface Props {
   /** Label for the button on the full-time panel (default "New game"). */
   exitLabel?: string;
   onFinish: (game: GameState, stats: MatchStats) => void;
+  /** Watch the replay of the match that just finished. */
+  onReplay?: () => void;
   /** A saved match to carry on with. */
   resume?: SavedMatch;
 }
 
-export function GameScreen({ style, play, setup, view, motion = true, commentary = true, paused, onPause, onExit, exitLabel, onFinish, resume }: Props) {
+export function GameScreen({ style, play, setup, view, motion = true, commentary = true, paused, onPause, onExit, exitLabel, onFinish, onReplay, resume }: Props) {
   const g = useGame(setup, play, paused, resume?.game);
   const { game, phase } = g;
   // The clocks change the game state 5 times a second. Everything that only depends on the
@@ -234,7 +236,7 @@ export function GameScreen({ style, play, setup, view, motion = true, commentary
           largest square that fits in it. Questions and the "Who am I?" are drawn in the same space. */}
       <div className="board-wrap">
         {/* During a "Who am I?" the board is hidden (and the clocks stop): it's just the footballer. */}
-        {phase.kind === "whoami" && <div className="whoami-stage"><Panel g={g} phase={phase} game={game} humanToAct={humanToAct} onExit={onExit} exitLabel={exitLabel} /></div>}
+        {phase.kind === "whoami" && <div className="whoami-stage"><Panel g={g} phase={phase} game={game} humanToAct={humanToAct} onExit={onExit} onReplay={onReplay} exitLabel={exitLabel} /></div>}
         <div className={`board${drag ? " dragging" : ""}`} role="grid" aria-label="Chess board" hidden={phase.kind === "whoami"} {...dragHandlers}>
           {rows.map((r) => cols.map((c) => {
             const sq = FILES[c] + (r + 1);
@@ -283,7 +285,7 @@ export function GameScreen({ style, play, setup, view, motion = true, commentary
         {/* After a Hot Spot the cards wait a moment, so the Scorched Turf animation shows before they cover the board. */}
         {panelOnBoard && (
           <div className={`board-cover${coverDelay}${peek ? " peek" : ""}`}>
-            {!peek && <Panel g={g} phase={phase} game={game} humanToAct={humanToAct} onExit={onExit} exitLabel={exitLabel} />}
+            {!peek && <Panel g={g} phase={phase} game={game} humanToAct={humanToAct} onExit={onExit} onReplay={onReplay} exitLabel={exitLabel} />}
             {/* The card choice depends on the position (a wrong Screamer freezes the piece you moved), so you can look first,
                 and while a question or its result is up the board is a tap away too. */}
             {phase.kind !== "shootout" && (
@@ -306,7 +308,7 @@ export function GameScreen({ style, play, setup, view, motion = true, commentary
             {!flipMode && commentaryLine}
             <div className="panel-slot">
               <div className="quiz idle slot-ghost" aria-hidden="true"><div className="meta"><span>Open play</span></div><p className="q small">&nbsp;<span className="ghost-2"><br />&nbsp;</span></p></div>
-              {botTrivia ? <BotTrivia phase={phase} game={game} /> : phase.kind !== "whoami" && !panelOnBoard && <Panel g={g} phase={phase} game={game} humanToAct={humanToAct} onExit={onExit} exitLabel={exitLabel} />}
+              {botTrivia ? <BotTrivia phase={phase} game={game} /> : phase.kind !== "whoami" && !panelOnBoard && <Panel g={g} phase={phase} game={game} humanToAct={humanToAct} onExit={onExit} onReplay={onReplay} exitLabel={exitLabel} />}
             </div>
             {tip && (
               <div className="tip-bar" role="status">

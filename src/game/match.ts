@@ -21,6 +21,7 @@ import { TIMER_MS, type Card, type QuestionBank } from "./trivia";
 import type { WhoAmI, WhoAmIBank } from "./whoami";
 import { DRAW_WORDS } from "./history";
 import { material } from "./material";
+import { startFrame, withReplay } from "./replay";
 import type { Color, GameOptions, GameState, PowerUpId, PromoRole, Question } from "./types";
 import type { PlayerInit } from "./rules";
 
@@ -126,7 +127,7 @@ export function cardLabel(c: Card, puskas = false): string {
 /** A match about to kick off, or a saved one picking up where it was (the position after the last finished turn). */
 export function startMatch(game: GameState, resumed = false): Match {
   return {
-    game: resumed ? { ...game, step: game.step ?? "normal" } : game,
+    game: { ...game, ...(resumed ? { step: game.step ?? "normal" } : {}), replay: game.replay ?? [startFrame(game)] },
     phase: { kind: "move" },
     note: resumed ? "Welcome back! The match carries on where you left it" : "Kick-off! White to move",
     overlay: {},
@@ -213,7 +214,7 @@ export interface Step {
 export function step(match: Match, action: Action, env: Env): Step {
   const t = new Turn(match, env);
   t.run(action);
-  return { match: t.m, fx: t.fx };
+  return { match: withReplay(match, t.m, t.fx), fx: t.fx };
 }
 
 /** Whose chess clock is running in this phase, or null when the clocks are stopped. */

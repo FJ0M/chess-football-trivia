@@ -139,6 +139,28 @@ export interface GameState {
   /** A draw that will go to a Penalty Shootout (trivia games only). */
   pendingDraw: DrawReason | null;
   log: string[];
+  /** Everything that happened, frame by frame, for the replay (see replay.ts). Missing in matches saved before replays. */
+  replay?: ReplayFrame[];
+}
+
+/** One moment of a finished match's replay: the board after it, and what happened. */
+export interface ReplayFrame {
+  kind: "start" | "move" | "power" | "answer" | "whoami" | "kick" | "end";
+  /** The position after this moment. */
+  fen: string;
+  last?: [string, string];
+  /** Who did it (none for kick-off and full time). */
+  color?: Color;
+  /** One line: "12. Nxe5", "Red Card on e5", "Right answer: Highlight". */
+  text: string;
+  /** More about it: the question asked, the power-up's effect. */
+  detail?: string;
+  /** A right answer or a scored penalty (true), a wrong one or a miss (false). */
+  good?: boolean;
+  /** Each side's Form after this moment: [white, black]. */
+  form: [number, number];
+  /** Moves played so far (half-moves). */
+  ply: number;
 }
 
 /** What a move triggered, decided after the move is played. */
