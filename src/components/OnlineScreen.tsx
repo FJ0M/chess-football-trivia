@@ -19,6 +19,7 @@ import {
 } from "../online/client";
 import type { OnlineKind, RoomInfo, RoomStatus } from "../online/protocol";
 import { useOnlineGame } from "../online/useOnlineGame";
+import { pushState, signUpMatch, turnOffPush, turnOnPush, type PushState } from "../online/push";
 
 const SETUP_KEY = "cft.setup.v1";
 /** Your club from the last game you set up (the same one the bot setup remembers). */
@@ -71,6 +72,7 @@ function MyGames({ onOpen, onNew, onBack }: { onOpen: (g: MyGame) => void; onNew
     <section className="setup online" aria-labelledby="online-title">
       <ScreenHead id="online-title" title="Play online" onBack={onBack} />
       <button type="button" className="kickoff" onClick={onNew}>Invite a mate</button>
+      <Alerts />
       <h3>Your online matches</h3>
       {sorted.length === 0 && <p className="fine">None yet. Invite a mate and send them the link.</p>}
       <ul className="online-games">
@@ -133,6 +135,7 @@ function NewMatch({ onOpen, onBack }: { onOpen: (g: MyGame) => void; onBack: () 
       });
       const g: MyGame = { id: r.id, token: r.token, color: r.color, kind, name: me, opponent: null, createdAt: Date.now() };
       rememberGame(g);
+      void signUpMatch(g);
       onOpen(g);
     } catch (e) {
       setError((e as Error).message);
@@ -210,6 +213,7 @@ function JoinScreen({ id, onOpen, onBack }: { id: string; onOpen: (g: MyGame) =>
       const r = await joinRoom(id, { name: me, club, seen: seenIds(me) });
       const g: MyGame = { id, token: r.token, color: r.color, kind: info?.kind ?? "live", name: me, opponent: info?.host.name ?? null, createdAt: Date.now() };
       rememberGame(g);
+      void signUpMatch(g);
       onOpen(g);
     } catch (e) {
       setError((e as Error).message);
@@ -296,9 +300,44 @@ function InviteWait({ entry, link, error, onExit }: { entry: MyGame; link: strin
           {note && <p className="fine" role="status">{note}</p>}
           <p className="fine" aria-live="polite">{link === "open" ? "Waiting for your mate to join…" : link === "connecting" ? "Connecting…" : "No connection. Trying again…"}</p>
           {entry.kind === "turns" && <p className="fine">Taking turns: you can leave this screen. The match is under Play online until it's over.</p>}
+          <Alerts />
         </>
       )}
       {error && <p className="why" role="alert">{error}</p>}
     </section>
+  );
+}
+
+/** "Your move" notifications: turn them on, or what's stopping them. */
+export function Alerts() {
+  const [state, setState] = useState<PushState>(pushState);
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState<string | null>(null);
+  const flip = async (on: boolean) => {
+    setBusy(true); setErr(null);
+    try { setState(await (on ? turnOnPush() : turnOffPush())); } catch { setErr("Couldn't set that up. Check your connection and try again."); }
+    setBusy(false);
+  };
+  if (state === "unsupported") return null;
+  return (
+    <div className={`online-alerts alerts-${state}`} role="group" aria-label="Your-move notifications">
+      {state === "home-screen" && (
+        <p><b>Want a buzz when it's your move?</b> On iPhone, add the game to your Home Screen first: tap Share <span aria-hidden="true">⎋</span>, then <b>Add to Home Screen</b>, and open it from there. Matches started here in Safari stay in Safari, so start new ones from the Home Screen app.</p>
+      )}
+      {state === "off" && (
+        <>
+          <p><b>Your-move alerts</b><br /><small>A notification when it's your go and you're not looking.</small></p>
+          <button type="button" className="ghost" disabled={busy} onClick={() => flip(true)}>{busy ? "…" : "Turn on"}</button>
+        </>
+      )}
+      {state === "on" && (
+        <>
+          <p><b>Your-move alerts are on</b><br /><small>For every online match on this phone.</small></p>
+          <button type="button" className="ghost" disabled={busy} onClick={() => flip(false)}>Turn off</button>
+        </>
+      )}
+      {state === "blocked" && <p><b>Notifications are turned off for the game</b> in your phone's settings. Turn them back on there to get your-move alerts.</p>}
+      {err && <p className="why" role="alert">{err}</p>}
+    </div>
   );
 }

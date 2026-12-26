@@ -20,7 +20,7 @@ import { SeasonScreen } from "./components/SeasonScreen";
 import { applyResult, honourOf, loadSeason, saveSeason } from "./game/season";
 import { SettingsPanel } from "./components/SettingsPanel";
 import { OnlineLobby, OnlineMatch } from "./components/OnlineScreen";
-import { loadGames, takeInvite, updateGame, type MyGame } from "./online/client";
+import { loadGames, takeLink, updateGame, type MyGame } from "./online/client";
 import type { Color } from "./game/types";
 import { getStyle } from "./theme/themes";
 import { loadStyleFonts } from "./theme/fonts";
@@ -30,8 +30,9 @@ import { MENU_TRACK, music } from "./audio/music";
 import { crowdReact, startCrowd, stopCrowd } from "./audio/crowd";
 import { playSfx, type SfxName } from "./audio/sfx";
 
-/** A match id from an invite link (?join=...), read once when the app opens. */
-const INVITE = takeInvite();
+/** A match from the address the app was opened with: an invite (?join=...) or a notification (?open=...). Read once. */
+const LINK = takeLink();
+const OPEN = LINK.open ? loadGames().find((g) => g.id === LINK.open) ?? null : null;
 
 /** Vibration patterns (ms) for the moments that matter. */
 const BUZZ: Partial<Record<SfxName, number | number[]>> = { capture: 25, bigCapture: [25, 30, 40], check: [20, 40, 20], wrong: 90, correct: 15, fulltime: [60, 60, 120], redCard: [30, 40, 30] };
@@ -40,10 +41,23 @@ export function App() {
   const [settings, setSettings] = useState<Settings>(() => loadSettings());
   const [open, setOpen] = useState(false);
   /** A match id from an invite link the app was opened with. */
-  const [joinId, setJoinId] = useState<string | null>(INVITE);
-  const [screen, setScreen] = useState<"menu" | "play" | "setup" | "season" | "game" | "achievements" | "rules" | "daily" | "replay" | "online" | "online-game">(() => (joinId ? "online" : "menu"));
+  const [joinId, setJoinId] = useState<string | null>(LINK.join);
+  const [screen, setScreen] = useState<"menu" | "play" | "setup" | "season" | "game" | "achievements" | "rules" | "daily" | "replay" | "online" | "online-game">(() => (OPEN ? "online-game" : joinId ? "online" : LINK.open ? "online" : "menu"));
   /** The online match on screen. */
-  const [onlineGame, setOnlineGame] = useState<MyGame | null>(null);
+  const [onlineGame, setOnlineGame] = useState<MyGame | null>(OPEN);
+  // A notification tapped while the game is already open: go to that match.
+  useEffect(() => {
+    const sw = "serviceWorker" in navigator ? navigator.serviceWorker : null;
+    if (!sw) return;
+    const onMsg = (e: MessageEvent) => {
+      const id = (e.data as { open?: unknown } | null)?.open;
+      const g = typeof id === "string" ? loadGames().find((x) => x.id === id) : undefined;
+      if (!g) return;
+      setOnlineGame(g); setOnlineLive(false); setPaused(false); setScreen("online-game");
+    };
+    sw.addEventListener("message", onMsg);
+    return () => sw.removeEventListener("message", onMsg);
+  }, []);
   /** The online match has kicked off (before that, its screen is the invite link, a menu screen). */
   const [onlineLive, setOnlineLive] = useState(false);
   /** The replay being watched, and the screen to go back to. */

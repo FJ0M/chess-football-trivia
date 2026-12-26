@@ -184,3 +184,48 @@ describe("online: what each player can see", () => {
     expect(onlyClocks(m, { ...t, note: "x" })).toBe(false);
   });
 });
+
+describe("online host: your-move notifications", () => {
+  it("the inviter hears when their mate joins, if they've left", () => {
+    const host = Host.create("r", { settings: cleanSettings({ kind: "turns" }), side: "white", name: "Freddie", club: null, seen: [] }, 0);
+    host.setContent(() => CONTENT);
+    host.join({ name: "Ryan", club: null, seen: [] }, 0);
+    expect(host.joinedNotice()).toEqual([{ color: "white", title: "Ryan joined your match", body: "You're White: your move." }]);
+  });
+
+  it("taking turns: the player who's away hears it's their move, once", () => {
+    const { host } = room("turns");
+    host.connect("white", 1000);
+    const out = act(host, "white", { type: "move", uci: "e2e4" }, 1100) as { notify: { color: Color; title: string }[] };
+    expect(out.notify).toEqual([expect.objectContaining({ color: "black", title: "Your move v Freddie" })]);
+    expect(host.tick(1400).notify).toEqual([]);
+    host.disconnect("white", 1500);
+    expect(host.tick(1600).notify).toEqual([]);
+  });
+
+  it("nobody is told about a move they're watching", () => {
+    const { host } = room("live");
+    host.connect("white", 1000); host.connect("black", 1000);
+    const out = act(host, "white", { type: "move", uci: "e2e4" }, 1100) as { notify: unknown[] };
+    expect(out.notify).toEqual([]);
+  });
+
+  it("full time reaches whoever isn't there, once", () => {
+    const { host } = room("turns");
+    host.connect("white", 1000);
+    const out = act(host, "white", { type: "resign", color: "white" }, 1100) as { notify: { color: Color; body: string }[] };
+    expect(out.notify).toEqual([expect.objectContaining({ color: "black", body: "Ryan wins by resignation." })]);
+    host.disconnect("white", 1200);
+    expect(host.tick(1300).notify).toEqual([]);
+  });
+
+  it("keeps a few phones per player, newest first, and forgets one that's gone", () => {
+    const { host } = room();
+    const sub = (n: number) => ({ endpoint: `https://push.example/${n}`, keys: { p256dh: "p", auth: "a" } });
+    for (let i = 0; i < 6; i++) host.setPush("white", sub(i));
+    expect(host.s.seats.white!.push!.map((p) => p.endpoint)).toEqual([5, 4, 3, 2].map((n) => `https://push.example/${n}`));
+    host.dropPush("https://push.example/5");
+    host.setPush("white", null, "https://push.example/4");
+    expect(host.s.seats.white!.push!.length).toBe(2);
+  });
+});

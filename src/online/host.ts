@@ -19,6 +19,8 @@ import {
   type ClientMessage, type CreateRequest, type JoinRequest, type OnlineSettings, type RoomInfo, type RoomStatus, type View,
 } from "./protocol";
 import { TIME_CONTROLS } from "../game/powerups";
+import { outcomeText } from "../game/replay";
+import type { PushSubscriptionJSON } from "./webpush";
 
 type Lookup = Extract<Effect, { kind: "lookup" }>;
 
@@ -28,6 +30,15 @@ export interface Seat {
   club: string | null;
   /** Question ids this player had already seen on their phone when they joined. */
   seen: string[];
+  /** Phones that want a notification when it's this player's move (at most a few). */
+  push?: PushSubscriptionJSON[];
+}
+
+/** A notification for a player who doesn't have the match open. */
+export interface Notice {
+  color: Color;
+  title: string;
+  body: string;
 }
 
 /** Everything the server keeps about a match (saved after every change). */
@@ -50,6 +61,10 @@ export interface RoomState {
   lookup: Lookup | null;
   createdAt: number;
   updatedAt: number;
+  /** Who had to act last time we looked (a notification goes out when it changes to someone who's away). */
+  lastActor?: Color | null;
+  /** Players already told about full time. */
+  toldOver?: Color[];
 }
 
 /** The questions and "Who am I?" sets (loaded once per server, shared by every match on it). */
@@ -69,12 +84,15 @@ export interface Out {
   later: Array<{ delayMs: number; action: Action }>;
   /** Ask that player's phone for an engine move. */
   lookup: Lookup | null;
+  /** Notifications for players who are away. */
+  notify: Notice[];
 }
 
-const none = (): Out => ({ changed: false, fx: [], later: [], lookup: null });
+const none = (): Out => ({ changed: false, fx: [], later: [], lookup: null, notify: [] });
 function merge(a: Out, b: Out): Out {
-  return { changed: a.changed || b.changed, fx: [...a.fx, ...b.fx], later: [...a.later, ...b.later], lookup: b.lookup ?? a.lookup };
+  return { changed: a.changed || b.changed, fx: [...a.fx, ...b.fx], later: [...a.later, ...b.later], lookup: b.lookup ?? a.lookup, notify: [...a.notify, ...b.notify] };
 }
+const MAX_PHONES = 4;
 
 const NAME_MAX = 16;
 const cleanName = (s: unknown, fallback: string): string => (typeof s === "string" ? s.replace(/\s+/g, " ").trim().slice(0, NAME_MAX) : "") || fallback;
@@ -149,8 +167,61 @@ export class Host {
     this.s.match = startMatch(game);
     this.s.lastTick = now;
     this.s.pausedAt = now;
+    this.s.lastActor = null;
     this.touch(now);
     return { token: seat.token, color };
+  }
+
+  /** The note for the inviter, if they've gone, that their mate has joined. */
+  joinedNotice(): Notice[] {
+    const c = this.s.hostColor;
+    const other = this.s.seats[c === "white" ? "black" : "white"];
+    if (!other || this.connected[c] > 0) return [];
+    const first = actorOf(this.s.match!) === c;
+    this.s.lastActor = actorOf(this.s.match!);
+    return [{ color: c, title: `${other.name} joined your match`, body: first ? "You're White: your move." : `${other.name} has the first move.` }];
+  }
+
+  /** A phone that wants your-move notifications for this seat (or stops wanting them). */
+  setPush(color: Color, sub: PushSubscriptionJSON | null, endpoint?: string) {
+    const seat = this.s.seats[color];
+    if (!seat) return;
+    const rest = (seat.push ?? []).filter((p) => p.endpoint !== (sub?.endpoint ?? endpoint));
+    seat.push = sub ? [sub, ...rest].slice(0, MAX_PHONES) : rest;
+  }
+
+  /** Drops a subscription the push service says has gone. */
+  dropPush(endpoint: string) {
+    for (const c of ["white", "black"] as Color[]) {
+      const seat = this.s.seats[c];
+      if (seat?.push) seat.push = seat.push.filter((p) => p.endpoint !== endpoint);
+    }
+  }
+
+  /** Who should hear what, now: it's become your move while you're away, or the match is over. */
+  private notices(): Notice[] {
+    const m = this.s.match;
+    if (!m) return [];
+    const out: Notice[] = [];
+    const name = (c: Color) => this.s.seats[c]?.name ?? "Your mate";
+    const opp = (c: Color): Color => (c === "white" ? "black" : "white");
+    if (m.game.outcome) {
+      const told = this.s.toldOver ?? [];
+      for (const c of ["white", "black"] as Color[]) {
+        if (told.includes(c) || this.connected[c] > 0) continue;
+        out.push({ color: c, title: `Full time v ${name(opp(c))}`, body: outcomeText(m.game, m.game.outcome) });
+      }
+      this.s.toldOver = ["white", "black"];
+      return out;
+    }
+    const actor = actorOf(m);
+    if (actor && actor !== this.s.lastActor && this.connected[actor] === 0) {
+      const p = m.phase;
+      const what = p.kind === "shootout" ? "Penalty Shootout: your kick" : p.kind === "move" || p.kind === "target" ? "Your move" : "Your go";
+      out.push({ color: actor, title: `${what} v ${name(opp(actor))}`, body: m.note || "Tap to carry on." });
+    }
+    if (actor) this.s.lastActor = actor;
+    return out;
   }
 
   /** Both players have joined and the match isn't over. */
@@ -261,13 +332,19 @@ export class Host {
 
   /** The clocks move on: called a few times a second while they're running. */
   tick(now: number): Out {
-    return merge(this.advance(now), this.settle(now));
+    return this.tell(merge(this.advance(now), this.settle(now)));
+  }
+
+  /** Adds any notifications due after something happened. */
+  private tell(out: Out): Out {
+    const n = this.notices();
+    return n.length ? { ...out, notify: [...out.notify, ...n] } : out;
   }
 
   /** A delayed action comes due. */
   later(action: Action, now: number): Out {
     if (!this.live) return none();
-    return merge(merge(this.advance(now), this.run(action, now)), this.settle(now));
+    return this.tell(merge(merge(this.advance(now), this.run(action, now)), this.settle(now)));
   }
 
   connect(color: Color, now: number): Out {
@@ -280,7 +357,7 @@ export class Host {
 
   disconnect(color: Color, now: number): Out {
     this.connected[color] = Math.max(0, this.connected[color] - 1);
-    return { ...merge(this.advance(now), this.settle(now)), changed: true };
+    return this.tell({ ...merge(this.advance(now), this.settle(now)), changed: true });
   }
 
   /** After the server was asleep: anything that was waiting on a timer. */
@@ -301,7 +378,7 @@ export class Host {
       if (!l || l.color !== color || m.phase.kind !== "thinking") return none();
       const best = msg.best === null || msg.best === "error" ? msg.best : typeof msg.best === "string" && /^[a-h][1-8][a-h][1-8][nbrq]?$/.test(msg.best) ? msg.best : "error";
       const pre = this.advance(now);
-      return merge(merge(pre, this.run({ type: "lookup-done", id: l.id, color: l.color, targets: l.targets, best }, now)), this.settle(now));
+      return this.tell(merge(merge(pre, this.run({ type: "lookup-done", id: l.id, color: l.color, targets: l.targets, best }, now)), this.settle(now)));
     }
     if (msg.t !== "act") return none();
     const a = clean(msg.a, color);
@@ -310,7 +387,7 @@ export class Host {
     const pre = this.advance(now);
     // Not their turn (two taps crossing on the network, say): nothing happens.
     if (!this.allowed(color, a)) return pre;
-    return merge(merge(pre, this.run(a, now)), this.settle(now));
+    return this.tell(merge(merge(pre, this.run(a, now)), this.settle(now)));
   }
 
   private allowed(color: Color, a: Action): boolean {

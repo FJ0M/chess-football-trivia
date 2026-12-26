@@ -923,3 +923,8 @@ button.htp-power:focus-visible, .htp-close:focus-visible { outline: 3px solid #1
 .online-share { display: flex; gap: 8px; align-items: center; }
 .online-share .kickoff { flex: 1; }
 .online-invite { font-size: 17px; margin: 0; }
+.online-alerts { display: flex; gap: 10px; align-items: center; justify-content: space-between; background: #fff; border: 2px dashed #c9d1d4; border-radius: 12px; padding: 8px 12px; font-size: 14px; }
+.online-alerts p { margin: 0; }
+.online-alerts small { opacity: .8; }
+.online-alerts.alerts-on { border-style: solid; border-color: #2e9d4f; }
+.online-alerts.alerts-home-screen, .online-alerts.alerts-blocked { display: block; }
