@@ -7,19 +7,34 @@
 //   POST /rooms/:id/join            take the empty seat: { name, club, seen } → { token, color }
 //   GET  /rooms/:id/status?token=   your match for the games list (whose move it is, the result)
 //   GET  /rooms/:id/ws?token=       the match itself (WebSocket)
+//   POST /rooms/:id/push?token=     your-move notifications for this seat: { subscription } or { remove: endpoint }
+//   GET  /push-key                  the server's public key, for phones subscribing to notifications
 
 import { DurableObject } from "cloudflare:workers";
-import { Host, randomToken, type Content, type Out, type RoomState } from "../../src/online/host";
-import type { ClientMessage, CreateRequest, JoinRequest, ServerMessage } from "../../src/online/protocol";
+import { Host, randomToken, type Content, type Notice, type Out, type RoomState } from "../../src/online/host";
+import { cleanSubscription, makeVapidKeys, sendPush, type VapidKeys } from "../../src/online/webpush";
+import { addResult, pairKey, type ClientMessage, type CreateRequest, type JoinRequest, type ServerMessage, type Tally } from "../../src/online/protocol";
 import type { Color, Question } from "../../src/game/types";
 import type { WhoAmI } from "../../src/game/whoami";
 import type { Action } from "../../src/game/match";
 import { CLUBS } from "../../src/game/clubs";
+import { randomPosition } from "../../src/game/chess960";
 import questionsJson from "../../data/questions.json";
 import whoamiJson from "../../data/whoami.json";
 
 interface Env {
   ROOMS: DurableObjectNamespace<Room>;
+  LEDGER: DurableObjectNamespace<Ledger>;
+  /** Who's sending the notifications (the VAPID "sub"): the game's address. */
+  PUSH_SUBJECT: string;
+}
+
+let vapid: Promise<VapidKeys> | null = null;
+/** The server's notification keys: made once, kept by the Ledger, cached here. */
+function vapidKeys(env: Env): Promise<VapidKeys> {
+  vapid ??= env.LEDGER.get(env.LEDGER.idFromName("vapid")).vapidKeys();
+  vapid.catch(() => { vapid = null; });
+  return vapid;
 }
 
 let content: Content | null = null;
@@ -54,6 +69,7 @@ export default {
     if (request.method === "OPTIONS") return new Response(null, { headers: CORS });
     const url = new URL(request.url);
     const parts = url.pathname.split("/").filter(Boolean);
+    if (parts[0] === "push-key") return json({ key: (await vapidKeys(env)).publicKey });
     if (parts[0] !== "rooms") return json({ ok: true, name: "They Think It's Checkmate… online" });
     let id = parts[1];
     if (!id) {
@@ -134,14 +150,24 @@ export class Room extends DurableObject<Env> {
       if (!req) return json({ error: "Bad request" }, 400);
       const seat = host.join(req, now);
       if (!seat) return json({ error: "Someone's already taken that seat" }, 409);
+      this.notify(host.joinedNotice());
+      await this.loadScore();
       await this.save(true);
       // The inviter may be waiting on the link screen: kick off.
-      this.broadcast({ changed: true, fx: [{ kind: "sfx", sound: "kickoff" }], later: [], lookup: null });
+      this.broadcast({ changed: true, fx: [{ kind: "sfx", sound: "kickoff" }], later: [], lookup: null, notify: [] });
       return json(seat);
     }
     const color = host.colorOf(url.searchParams.get("token"));
     if (!color) return json({ error: "That link isn't for this match" }, 403);
     if (what === "status") return json(host.status(color, now));
+    if (what === "push" && request.method === "POST") {
+      const body = (await request.json().catch(() => null)) as { subscription?: unknown; remove?: string } | null;
+      const sub = cleanSubscription(body?.subscription);
+      if (!sub && typeof body?.remove !== "string") return json({ error: "Bad request" }, 400);
+      host.setPush(color, sub, body?.remove);
+      await this.save(true);
+      return json({ ok: true });
+    }
     if (what === "ws") {
       if (request.headers.get("Upgrade") !== "websocket") return json({ error: "Expected a WebSocket" }, 426);
       const pair = new WebSocketPair();
@@ -197,6 +223,65 @@ export class Room extends DurableObject<Env> {
     for (const [ws, c] of this.sockets) this.send(ws, { t: "state", view: this.host.view(c, now), fx: out.fx });
   }
 
+  /** Both want a rematch: set up the new match in a room of its own and hand each player their seat. */
+  private async startRematch() {
+    const host = this.host;
+    if (!host || host.s.rematch?.id) return;
+    const id = randomToken(8);
+    const next = Host.rematch(host.s, id, Date.now(), loadContent, Math.random, randomPosition());
+    await this.env.ROOMS.get(this.env.ROOMS.idFromName(id)).adopt(next.s);
+    host.setRematch(id, next.s);
+    await this.save(true);
+    this.broadcast({ changed: true, fx: [], later: [], lookup: null, notify: [] });
+    const away = (["white", "black"] as Color[]).filter((c) => host.connected[c] === 0);
+    this.notify(away.map((c) => ({ color: c, title: `Rematch on v ${host.s.seats[c === "white" ? "black" : "white"]!.name}`, body: "Same rules, colours swapped. Tap to play." })));
+  }
+
+  /** A rematch arriving from the last match's room. */
+  async adopt(state: RoomState) {
+    await this.load();
+    if (this.host) return;
+    this.host = new Host(state, loadContent);
+    await this.loadScore();
+    await this.save(true);
+  }
+
+  private ledger() { return this.env.LEDGER.get(this.env.LEDGER.idFromName("scores")); }
+  private pair(): string | null {
+    const s = this.host?.s;
+    return s?.seats.white && s.seats.black ? pairKey(s.seats.white.name, s.seats.black.name) : null;
+  }
+  /** The two players' running score so far, for the match screen and the list. */
+  private async loadScore() {
+    const key = this.pair();
+    if (key && this.host) this.host.s.h2h = await this.ledger().tally(key).catch(() => null);
+  }
+  /** Full time: the result goes into the running score (once). */
+  private async recordScore() {
+    const host = this.host;
+    const r = host?.resultToRecord();
+    const key = this.pair();
+    if (!host || !r || !key) return;
+    host.s.h2hDone = true;
+    try {
+      host.s.h2h = await this.ledger().record(key, r.a, r.b, r.winner);
+    } catch { host.s.h2hDone = false; return; }
+    await this.save(true);
+    this.broadcast({ changed: true, fx: [], later: [], lookup: null, notify: [] });
+  }
+
+  /** Sends notifications to the phones of players who are away (and forgets phones that have unsubscribed). */
+  private notify(list: Notice[]) {
+    const host = this.host;
+    if (!host || !list.length) return;
+    const id = host.s.id;
+    const jobs = list.flatMap((n) => (host.s.seats[n.color]?.push ?? []).map(async (sub) => {
+      const res = await sendPush(sub, { title: n.title, body: n.body, open: id, tag: `cft-${id}` }, await vapidKeys(this.env), this.env.PUSH_SUBJECT);
+      if (res === "gone") { host.dropPush(sub.endpoint); await this.save(true); }
+    }));
+    if (jobs.length) this.ctx.waitUntil(Promise.allSettled(jobs));
+  }
+
   /** Sends the news, asks for engine moves, sets timers, saves, and starts or stops the clock. */
   private carryOut(out: Out) {
     const host = this.host;
@@ -204,10 +289,34 @@ export class Room extends DurableObject<Env> {
     const now = Date.now();
     if (out.changed || out.fx.length || (host.running() && now - this.lastSync >= RESYNC_MS)) this.broadcast(out);
     if (out.lookup) for (const [ws, c] of this.sockets) if (c === out.lookup.color) this.send(ws, { t: "lookup", e: out.lookup });
+    if (out.notify.length) this.notify(out.notify);
+    if (out.rematch) void this.startRematch();
+    if (host.s.match?.game.outcome && !host.s.h2hDone) void this.recordScore();
     for (const l of out.later) setTimeout(() => this.host && this.carryOut(this.host.later(l.action as Action, Date.now())), l.delayMs);
     if (out.changed) void this.save(true);
     else if (host.running()) void this.save();
     if (host.running() && !this.timer) this.timer = setInterval(() => this.host && this.carryOut(this.host.tick(Date.now())), TICK_MS);
     else if (!host.running() && this.timer) { clearInterval(this.timer); this.timer = null; }
+  }
+}
+
+/** Things kept once for the whole server: the notification keys, and each pair of players' running score. */
+export class Ledger extends DurableObject<Env> {
+  async tally(key: string): Promise<Tally | null> {
+    return (await this.ctx.storage.get<Tally>(`h2h:${key}`)) ?? null;
+  }
+  async record(key: string, a: string, b: string, winner: string | null): Promise<Tally> {
+    const t = addResult(await this.tally(key), a, b, winner, Date.now());
+    await this.ctx.storage.put(`h2h:${key}`, t);
+    return t;
+  }
+
+  async vapidKeys(): Promise<VapidKeys> {
+    let keys = await this.ctx.storage.get<VapidKeys>("vapid");
+    if (!keys) {
+      keys = await makeVapidKeys();
+      await this.ctx.storage.put("vapid", keys);
+    }
+    return keys;
   }
 }

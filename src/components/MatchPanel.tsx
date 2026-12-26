@@ -13,7 +13,7 @@ import type { Color, GameState } from "../game/types";
 
 type G = ReturnType<typeof useGame>;
 
-export function Panel({ g, phase, game, humanToAct, onExit, onReplay, exitLabel }: { g: G; phase: Phase; game: GameState; humanToAct: boolean; onExit: () => void; onReplay?: () => void; exitLabel?: string }): ReactNode {
+export function Panel({ g, phase, game, humanToAct, onExit, onReplay, exitLabel, overExtra }: { g: G; phase: Phase; game: GameState; humanToAct: boolean; onExit: () => void; onReplay?: () => void; exitLabel?: string; overExtra?: ReactNode }): ReactNode {
   const timerStyle = (startedAt: number, limit: number) => ({ "--left": `${Math.max(0, 1 - (g.now - startedAt) / limit) * 100}%` }) as CSSProperties;
 
   if (!g.ready && game.options.trivia) return <div className="quiz"><p className="q">Warming up the question bank…</p></div>;
@@ -136,6 +136,7 @@ export function Panel({ g, phase, game, humanToAct, onExit, onReplay, exitLabel 
           <button type="button" className="cta" onClick={onExit}>{exitLabel ?? "New game"}</button>
           {onReplay && game.replay && game.replay.length > 1 && <button type="button" className="cta ghost-cta" onClick={onReplay}>Watch the replay</button>}
         </div>
+        {overExtra}
       </div>
     );
   }

@@ -78,3 +78,34 @@ self.addEventListener("fetch", (e) => {
   if (path.startsWith("stockfish/")) { e.respondWith(cacheFirst(req, ENGINE_CACHE)); return; }
   if (path.startsWith("assets/") || path.startsWith("icons/")) { e.respondWith(cacheFirst(req)); return; }
 });
+
+// Online play: "your move" notifications from the game's server (see src/online/push.ts).
+self.addEventListener("push", (e) => {
+  let data = {};
+  try { data = e.data ? e.data.json() : {}; } catch { /* not ours */ }
+  const title = data.title || "They Think It's Checkmate…";
+  e.waitUntil(self.registration.showNotification(title, {
+    body: data.body || "",
+    tag: data.tag || "cft",
+    icon: `${self.registration.scope}icons/icon-192.png`,
+    badge: `${self.registration.scope}icons/icon-192.png`,
+    data: { open: typeof data.open === "string" ? data.open : null },
+  }));
+});
+
+// Tapping one opens that match: in the game if it's already open, or in a new window.
+self.addEventListener("notificationclick", (e) => {
+  e.notification.close();
+  const open = e.notification.data?.open;
+  const url = open ? `${self.registration.scope}?open=${encodeURIComponent(open)}` : self.registration.scope;
+  e.waitUntil((async () => {
+    const wins = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
+    const win = wins.find((w) => w.url.startsWith(self.registration.scope));
+    if (win) {
+      await win.focus();
+      if (open) win.postMessage({ open });
+      return;
+    }
+    await self.clients.openWindow(url);
+  })());
+});

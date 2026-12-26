@@ -17,8 +17,9 @@ import {
   createRoom, forgetGame, inviteLink, joinRoom, loadGames, loadOnlineName, onlineAvailable, rememberGame, roomInfo, roomStatus, saveOnlineName, seenIds,
   type MyGame,
 } from "../online/client";
-import type { OnlineKind, RoomInfo, RoomStatus } from "../online/protocol";
+import type { HeadToHead, OnlineKind, RoomInfo, RoomStatus } from "../online/protocol";
 import { useOnlineGame } from "../online/useOnlineGame";
+import { pushState, signUpMatch, turnOffPush, turnOnPush, type PushState } from "../online/push";
 
 const SETUP_KEY = "cft.setup.v1";
 /** Your club from the last game you set up (the same one the bot setup remembers). */
@@ -27,6 +28,13 @@ function lastClub(): string {
 }
 
 const KIND_TEXT: Record<OnlineKind, string> = { live: "Live", turns: "Taking turns" };
+
+/** "Head to head: you 3, Ryan 1, 2 drawn" (every online match under your two names). */
+export function scoreLine(h: HeadToHead, opp: string): string {
+  const played = h.you + h.them + h.draws;
+  if (!played) return `First match against ${opp}`;
+  return `Head to head: you ${h.you}, ${opp} ${h.them}${h.draws ? `, ${h.draws} drawn` : ""}`;
+}
 
 // ---------------------------------------------------------------- the lobby
 
@@ -67,10 +75,19 @@ function MyGames({ onOpen, onNew, onBack }: { onOpen: (g: MyGame) => void; onNew
   // Your move first, then waiting on them, then finished.
   const rank = (g: MyGame) => { const s = status[g.id]; return typeof s === "object" ? (s.over ? 2 : s.yourMove ? 0 : 1) : 1; };
   const sorted = [...games].sort((a, b) => rank(a) - rank(b) || b.createdAt - a.createdAt);
+  // The latest running score with each opponent (an older match only knows the score as it was then).
+  const best = new Map<string, HeadToHead>();
+  for (const st of Object.values(status)) {
+    if (typeof st !== "object" || !st.opponent || !st.h2h) continue;
+    const n = (h: HeadToHead) => h.you + h.them + h.draws;
+    const cur = best.get(st.opponent);
+    if (n(st.h2h) > 0 && (!cur || n(st.h2h) > n(cur))) best.set(st.opponent, st.h2h);
+  }
   return (
     <section className="setup online" aria-labelledby="online-title">
       <ScreenHead id="online-title" title="Play online" onBack={onBack} />
       <button type="button" className="kickoff" onClick={onNew}>Invite a mate</button>
+      <Alerts />
       <h3>Your online matches</h3>
       {sorted.length === 0 && <p className="fine">None yet. Invite a mate and send them the link.</p>}
       <ul className="online-games">
@@ -89,6 +106,7 @@ function MyGames({ onOpen, onNew, onBack }: { onOpen: (g: MyGame) => void; onNew
                 <b>{typeof s === "object" && s.opponent ? `vs ${s.opponent}` : g.opponent ? `vs ${g.opponent}` : "Invite sent"}</b>
                 <span>{KIND_TEXT[g.kind]} · {g.color === "white" ? "White" : "Black"}{typeof s === "object" && s.moves ? ` · move ${s.moves}` : ""}</span>
                 <small>{line}</small>
+                {typeof s === "object" && s.opponent && best.get(s.opponent) && <small className="online-h2h">{scoreLine(best.get(s.opponent)!, s.opponent)}</small>}
               </button>
               {(s === "gone" || (typeof s === "object" && s.over)) && <button type="button" className="ghost" aria-label="Remove from the list" onClick={() => drop(g.id)}>×</button>}
             </li>
@@ -133,6 +151,7 @@ function NewMatch({ onOpen, onBack }: { onOpen: (g: MyGame) => void; onBack: () 
       });
       const g: MyGame = { id: r.id, token: r.token, color: r.color, kind, name: me, opponent: null, createdAt: Date.now() };
       rememberGame(g);
+      void signUpMatch(g);
       onOpen(g);
     } catch (e) {
       setError((e as Error).message);
@@ -210,6 +229,7 @@ function JoinScreen({ id, onOpen, onBack }: { id: string; onOpen: (g: MyGame) =>
       const r = await joinRoom(id, { name: me, club, seen: seenIds(me) });
       const g: MyGame = { id, token: r.token, color: r.color, kind: info?.kind ?? "live", name: me, opponent: info?.host.name ?? null, createdAt: Date.now() };
       rememberGame(g);
+      void signUpMatch(g);
       onOpen(g);
     } catch (e) {
       setError((e as Error).message);
@@ -255,14 +275,47 @@ interface MatchProps {
   onReplay?: () => void;
   /** The match has kicked off (true) or is still waiting on the invite (false). */
   onLive: (live: boolean) => void;
+  /** Go to another online match (the rematch). */
+  onOpen: (g: MyGame) => void;
 }
 
-export function OnlineMatch({ entry, onFinish, onExit, onLive, ...rest }: MatchProps) {
-  const { g, view, link, error } = useOnlineGame(entry, rest.play);
+export function OnlineMatch({ entry, onFinish, onExit, onLive, onOpen, ...rest }: MatchProps) {
+  const { g, view, link, error, send } = useOnlineGame(entry, rest.play);
   const live = !!(g && view);
   useEffect(() => { onLive(live); }, [live, onLive]);
+  // The rematch is on: remember the new seat and go straight to it.
+  const next = view?.rematch;
+  useEffect(() => {
+    if (!next || !view?.match) return;
+    const opp = view.match.game.players[view.you === "white" ? "black" : "white"].name;
+    const ng: MyGame = { id: next.id, token: next.token, color: next.color, kind: entry.kind, name: entry.name, opponent: opp, createdAt: Date.now() };
+    if (!loadGames().some((x) => x.id === ng.id)) rememberGame(ng);
+    onOpen(ng);
+  }, [next?.id]); // eslint-disable-line react-hooks/exhaustive-deps
   if (g && view) {
-    return <MatchView {...rest} g={g} me={view.you} onExit={onExit} exitLabel="Back to online matches" onFinish={(game, stats) => onFinish(game, stats, view.you)} />;
+    const me = view.you;
+    const opp = g.game.players[me === "white" ? "black" : "white"].name;
+    const offer = view.drawOffer;
+    const banner = offer === me ? (
+      <div className="online-offer" role="status"><span>Draw offered. Waiting for {opp} to answer…</span></div>
+    ) : offer ? (
+      <div className="online-offer" role="alert">
+        <span><b>{opp} offers a draw.</b>{g.game.options.trivia ? " Say yes and it goes to penalties." : ""}</span>
+        <button type="button" onClick={() => send({ t: "draw", op: "accept" })}>Accept</button>
+        <button type="button" onClick={() => send({ t: "draw", op: "decline" })}>No thanks</button>
+      </div>
+    ) : null;
+    const want = view.rematchWant;
+    const overExtra = (
+      <div className="online-rematch">
+        {view.h2h && <p className="online-h2h">{scoreLine(view.h2h, opp)}</p>}
+        {want.includes(me) ? <p className="fine" role="status">Rematch asked for. Waiting for {opp}…</p> : (
+          <button type="button" className="cta" onClick={() => send({ t: "rematch" })}>{want.length ? `${opp} wants a rematch: play again` : "Rematch (swap colours)"}</button>
+        )}
+      </div>
+    );
+    return <MatchView {...rest} g={g} me={me} onExit={onExit} exitLabel="Back to online matches" onFinish={(game, stats) => onFinish(game, stats, me)}
+      onOfferDraw={() => send({ t: "draw", op: "offer" })} banner={banner} overExtra={overExtra} />;
   }
   return <InviteWait entry={entry} link={link} error={error} onExit={onExit} />;
 }
@@ -296,9 +349,44 @@ function InviteWait({ entry, link, error, onExit }: { entry: MyGame; link: strin
           {note && <p className="fine" role="status">{note}</p>}
           <p className="fine" aria-live="polite">{link === "open" ? "Waiting for your mate to join…" : link === "connecting" ? "Connecting…" : "No connection. Trying again…"}</p>
           {entry.kind === "turns" && <p className="fine">Taking turns: you can leave this screen. The match is under Play online until it's over.</p>}
+          <Alerts />
         </>
       )}
       {error && <p className="why" role="alert">{error}</p>}
     </section>
+  );
+}
+
+/** "Your move" notifications: turn them on, or what's stopping them. */
+export function Alerts() {
+  const [state, setState] = useState<PushState>(pushState);
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState<string | null>(null);
+  const flip = async (on: boolean) => {
+    setBusy(true); setErr(null);
+    try { setState(await (on ? turnOnPush() : turnOffPush())); } catch { setErr("Couldn't set that up. Check your connection and try again."); }
+    setBusy(false);
+  };
+  if (state === "unsupported") return null;
+  return (
+    <div className={`online-alerts alerts-${state}`} role="group" aria-label="Your-move notifications">
+      {state === "home-screen" && (
+        <p><b>Want a buzz when it's your move?</b> On iPhone, add the game to your Home Screen first: tap Share <span aria-hidden="true">⎋</span>, then <b>Add to Home Screen</b>, and open it from there. Matches started here in Safari stay in Safari, so start new ones from the Home Screen app.</p>
+      )}
+      {state === "off" && (
+        <>
+          <p><b>Your-move alerts</b><br /><small>A notification when it's your go and you're not looking.</small></p>
+          <button type="button" className="ghost" disabled={busy} onClick={() => flip(true)}>{busy ? "…" : "Turn on"}</button>
+        </>
+      )}
+      {state === "on" && (
+        <>
+          <p><b>Your-move alerts are on</b><br /><small>For every online match on this phone.</small></p>
+          <button type="button" className="ghost" disabled={busy} onClick={() => flip(false)}>Turn off</button>
+        </>
+      )}
+      {state === "blocked" && <p><b>Notifications are turned off for the game</b> in your phone's settings. Turn them back on there to get your-move alerts.</p>}
+      {err && <p className="why" role="alert">{err}</p>}
+    </div>
   );
 }

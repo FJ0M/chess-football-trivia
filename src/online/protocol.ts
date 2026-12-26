@@ -50,6 +50,8 @@ export interface RoomStatus {
   /** It's your move (or your question, or your penalty). */
   yourMove: boolean;
   over: boolean;
+  /** The running score with this opponent (all your online matches under these names). */
+  h2h?: HeadToHead | null;
   /** Won, lost or drawn, from your side, once it's over. */
   result?: "won" | "lost" | "drawn";
   moves: number;
@@ -62,6 +64,10 @@ export type ClientMessage =
   | { t: "act"; a: Action }
   /** The engine on this phone answered a Manager's Tip or Scout Report. */
   | { t: "lookup"; best: string | null | "error" }
+  /** Offer a draw, or answer your mate's offer. */
+  | { t: "draw"; op: "offer" | "accept" | "decline" }
+  /** At full time: play again, colours swapped. */
+  | { t: "rematch" }
   | { t: "ping" };
 
 export interface View {
@@ -75,6 +81,44 @@ export interface View {
   running: boolean;
   /** The server's clock when this was sent (question timers count from server times). */
   serverNow: number;
+  /** Who has offered a draw that hasn't been answered. */
+  drawOffer: Color | null;
+  /** At full time: who has asked for a rematch. */
+  rematchWant: Color[];
+  /** The rematch is on: your seat in it. */
+  rematch: { id: string; token: string; color: Color } | null;
+  /** Every online match between these two names so far (this one counts at full time). */
+  h2h: HeadToHead | null;
+}
+
+/** Wins each and draws, from your side. */
+export interface HeadToHead { you: number; them: number; draws: number }
+
+/**
+ * The running score between two players, kept by the server. There are no accounts, so the two
+ * are recognised by their names (capitals and spaces don't matter): play under the same names and
+ * the score carries on, whichever phone or browser you use.
+ */
+export interface Tally { wins: Record<string, number>; draws: number; at: number }
+
+/** The key for two players' score: both names, folded, in order. */
+export function pairKey(a: string, b: string): string {
+  return [a, b].map(foldName).sort().join("\n");
+}
+export function foldName(s: string): string {
+  return s.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, " ").trim().toLowerCase();
+}
+/** Adds a finished match to the score. */
+export function addResult(t: Tally | null, a: string, b: string, winner: string | null, now: number): Tally {
+  const out: Tally = { wins: { ...(t?.wins ?? {}) }, draws: t?.draws ?? 0, at: now };
+  for (const n of [a, b]) out.wins[foldName(n)] ??= 0;
+  if (winner) out.wins[foldName(winner)]++;
+  else out.draws++;
+  return out;
+}
+export function fromSide(t: Tally | null, you: string, them: string): HeadToHead | null {
+  if (!t) return null;
+  return { you: t.wins[foldName(you)] ?? 0, them: t.wins[foldName(them)] ?? 0, draws: t.draws };
 }
 
 export type ServerMessage =

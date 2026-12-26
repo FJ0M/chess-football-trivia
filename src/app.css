@@ -923,3 +923,14 @@ button.htp-power:focus-visible, .htp-close:focus-visible { outline: 3px solid #1
 .online-share { display: flex; gap: 8px; align-items: center; }
 .online-share .kickoff { flex: 1; }
 .online-invite { font-size: 17px; margin: 0; }
+.online-alerts { display: flex; gap: 10px; align-items: center; justify-content: space-between; background: #fff; border: 2px dashed #c9d1d4; border-radius: 12px; padding: 8px 12px; font-size: 14px; }
+.online-alerts p { margin: 0; }
+.online-alerts small { opacity: .8; }
+.online-alerts.alerts-on { border-style: solid; border-color: #2e9d4f; }
+.online-alerts.alerts-home-screen, .online-alerts.alerts-blocked { display: block; }
+.online-offer { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; justify-content: center; font-size: 13px; padding: 6px 8px; border-radius: 10px; background: rgba(255,255,255,.9); color: #18304a; border: 2px solid #1f5fbf; }
+.online-offer button { font: inherit; font-weight: 700; padding: 4px 12px; border-radius: 10px; border: 2px solid #18304a; background: #fff; color: #18304a; cursor: pointer; }
+.online-offer button:first-of-type { background: #2e9d4f; color: #fff; }
+.online-rematch { margin-top: 6px; display: grid; }
+.online-h2h { font-weight: 700; color: #1f5fbf; margin: 0; }
+.online-rematch .online-h2h { text-align: center; font-size: 14px; }

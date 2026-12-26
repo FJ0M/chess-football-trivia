@@ -3,6 +3,7 @@
 
 import { seenKey } from "../game/trivia";
 import type { Color } from "../game/types";
+import type { PushSubscriptionJSON } from "./webpush";
 import type { CreateReply, CreateRequest, JoinReply, JoinRequest, OnlineKind, RoomInfo, RoomStatus } from "./protocol";
 
 /** The server's address, set when the app is built (see .github/workflows/deploy.yml). Empty: online play is off. */
@@ -72,16 +73,19 @@ export function inviteLink(id: string): string {
   return u.toString();
 }
 
-/** A match id from the address (?join=...), removed from the address once read. */
-export function takeInvite(): string | null {
+/** A match from the address: ?join=<id> from an invite, ?open=<id> from a notification. Removed from the address once read. */
+export function takeLink(): { join: string | null; open: string | null } {
   try {
     const u = new URL(location.href);
-    const id = u.searchParams.get("join");
-    if (!id) return null;
+    const ok = (id: string | null) => (id && /^[a-z0-9]{6,12}$/.test(id) ? id : null);
+    const join = ok(u.searchParams.get("join"));
+    const open = ok(u.searchParams.get("open"));
+    if (!u.searchParams.has("join") && !u.searchParams.has("open")) return { join: null, open: null };
     u.searchParams.delete("join");
+    u.searchParams.delete("open");
     history.replaceState(null, "", u.toString());
-    return /^[a-z0-9]{6,12}$/.test(id) ? id : null;
-  } catch { return null; }
+    return { join, open };
+  } catch { return { join: null, open: null }; }
 }
 
 export class OnlineError extends Error {
@@ -105,4 +109,6 @@ export const createRoom = (req: CreateRequest) => call<CreateReply>("/rooms", re
 export const roomInfo = (id: string) => call<RoomInfo>(`/rooms/${id}`);
 export const joinRoom = (id: string, req: JoinRequest) => call<JoinReply>(`/rooms/${id}/join`, req);
 export const roomStatus = (g: MyGame) => call<RoomStatus>(`/rooms/${g.id}/status?token=${encodeURIComponent(g.token)}`);
+export const pushKey = () => call<{ key: string }>("/push-key");
+export const setRoomPush = (g: MyGame, body: { subscription: PushSubscriptionJSON } | { remove: string }) => call<{ ok: true }>(`/rooms/${g.id}/push?token=${encodeURIComponent(g.token)}`, body);
 export const socketUrl = (g: MyGame) => `${SERVER.replace(/^http/, "ws")}/rooms/${g.id}/ws?token=${encodeURIComponent(g.token)}`;

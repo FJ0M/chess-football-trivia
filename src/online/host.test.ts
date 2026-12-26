@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { Host, cleanSettings, type Content } from "./host";
-import { redact, onlyClocks } from "./protocol";
+import { addResult, fromSide, onlyClocks, pairKey, redact } from "./protocol";
 import { ONLINE_CLUE_MS, startMatch, step, type Match } from "../game/match";
 import { newGame } from "../game/rules";
 import type { Color, Difficulty, Question } from "../game/types";
@@ -182,5 +182,126 @@ describe("online: what each player can see", () => {
     const t = { ...m, game: { ...m.game, players: { ...m.game.players, white: { ...m.game.players.white, clockMs: 5 } } } };
     expect(onlyClocks(m, t)).toBe(true);
     expect(onlyClocks(m, { ...t, note: "x" })).toBe(false);
+  });
+});
+
+describe("online host: your-move notifications", () => {
+  it("the inviter hears when their mate joins, if they've left", () => {
+    const host = Host.create("r", { settings: cleanSettings({ kind: "turns" }), side: "white", name: "Freddie", club: null, seen: [] }, 0);
+    host.setContent(() => CONTENT);
+    host.join({ name: "Ryan", club: null, seen: [] }, 0);
+    expect(host.joinedNotice()).toEqual([{ color: "white", title: "Ryan joined your match", body: "You're White: your move." }]);
+  });
+
+  it("taking turns: the player who's away hears it's their move, once", () => {
+    const { host } = room("turns");
+    host.connect("white", 1000);
+    const out = act(host, "white", { type: "move", uci: "e2e4" }, 1100) as { notify: { color: Color; title: string }[] };
+    expect(out.notify).toEqual([expect.objectContaining({ color: "black", title: "Your move v Freddie" })]);
+    expect(host.tick(1400).notify).toEqual([]);
+    host.disconnect("white", 1500);
+    expect(host.tick(1600).notify).toEqual([]);
+  });
+
+  it("nobody is told about a move they're watching", () => {
+    const { host } = room("live");
+    host.connect("white", 1000); host.connect("black", 1000);
+    const out = act(host, "white", { type: "move", uci: "e2e4" }, 1100) as { notify: unknown[] };
+    expect(out.notify).toEqual([]);
+  });
+
+  it("full time reaches whoever isn't there, once", () => {
+    const { host } = room("turns");
+    host.connect("white", 1000);
+    const out = act(host, "white", { type: "resign", color: "white" }, 1100) as { notify: { color: Color; body: string }[] };
+    expect(out.notify).toEqual([expect.objectContaining({ color: "black", body: "Ryan wins by resignation." })]);
+    host.disconnect("white", 1200);
+    expect(host.tick(1300).notify).toEqual([]);
+  });
+
+  it("keeps a few phones per player, newest first, and forgets one that's gone", () => {
+    const { host } = room();
+    const sub = (n: number) => ({ endpoint: `https://push.example/${n}`, keys: { p256dh: "p", auth: "a" } });
+    for (let i = 0; i < 6; i++) host.setPush("white", sub(i));
+    expect(host.s.seats.white!.push!.map((p) => p.endpoint)).toEqual([5, 4, 3, 2].map((n) => `https://push.example/${n}`));
+    host.dropPush("https://push.example/5");
+    host.setPush("white", null, "https://push.example/4");
+    expect(host.s.seats.white!.push!.length).toBe(2);
+  });
+});
+
+describe("online host: draws and rematches", () => {
+  const draw = (h: Host, c: Color, op: "offer" | "accept" | "decline", now = 1100) => h.receive(c, { t: "draw", op }, now);
+
+  it("a draw offer needs the other player to say yes (and with trivia on it goes to penalties)", () => {
+    const { host } = room();
+    host.connect("white", 1000); host.connect("black", 1000);
+    draw(host, "white", "offer");
+    expect(host.view("black", 1100).drawOffer).toBe("white");
+    draw(host, "white", "accept");
+    expect(host.s.match!.phase.kind).toBe("move");
+    draw(host, "black", "accept");
+    expect(host.s.match!.phase.kind).toBe("shootout");
+    expect(host.s.drawOffer).toBeNull();
+  });
+
+  it("an offer can be turned down, and lapses once a move is made", () => {
+    const { host } = room();
+    host.connect("white", 1000); host.connect("black", 1000);
+    draw(host, "white", "offer");
+    draw(host, "black", "decline");
+    expect(host.s.drawOffer).toBeNull();
+    draw(host, "white", "offer");
+    act(host, "white", { type: "move", uci: "e2e4" }, 1200);
+    expect(host.s.drawOffer).toBeNull();
+  });
+
+  it("the player who's away hears about a draw offer", () => {
+    const { host } = room("turns");
+    host.connect("white", 1000);
+    const out = draw(host, "white", "offer") as { notify: { color: Color; title: string }[] };
+    expect(out.notify).toEqual([expect.objectContaining({ color: "black", title: "Freddie offers a draw" })]);
+  });
+
+  it("a rematch needs both, and swaps colours with fresh seats", () => {
+    const { host, white, black } = room();
+    host.connect("white", 1000); host.connect("black", 1000);
+    expect((host.receive("white", { t: "rematch" }, 1000) as { changed: boolean }).changed).toBe(false);
+    act(host, "black", { type: "resign" }, 1100);
+    expect((host.receive("white", { t: "rematch" }, 1200) as { rematch?: boolean }).rematch).toBeFalsy();
+    expect(host.view("black", 1200).rematchWant).toEqual(["white"]);
+    expect((host.receive("black", { t: "rematch" }, 1300) as { rematch?: boolean }).rematch).toBe(true);
+    const next = Host.rematch(host.s, "room2", 2000, () => CONTENT);
+    host.setRematch("room2", next.s);
+    expect(next.s.match!.game.players.white.name).toBe("Ryan");
+    expect(next.s.match!.game.players.black.name).toBe("Freddie");
+    const mine = host.view("white", 2000).rematch!;
+    expect(mine).toMatchObject({ id: "room2", color: "black" });
+    expect(next.colorOf(mine.token)).toBe("black");
+    expect(next.colorOf(white)).toBeNull();
+    expect(next.colorOf(host.view("black", 2000).rematch!.token)).toBe("white");
+    expect(next.colorOf(black)).toBeNull();
+  });
+});
+
+describe("online: the running score", () => {
+  it("is kept by name, whoever's White, and capitals don't matter", () => {
+    let t = addResult(null, "Freddie", "Ryan", "Ryan", 0);
+    t = addResult(t, "ryan ", "FREDDIE", "FREDDIE", 0);
+    t = addResult(t, "Ryan", "Freddie", null, 0);
+    expect(pairKey("Freddie", "Ryan")).toBe(pairKey(" ryan", "freddie"));
+    expect(fromSide(t, "Freddie", "Ryan")).toEqual({ you: 1, them: 1, draws: 1 });
+  });
+
+  it("a finished match is handed over for the score once, and both sides see it from their side", () => {
+    const { host } = room();
+    host.connect("white", 1000); host.connect("black", 1000);
+    act(host, "black", { type: "resign" }, 1100);
+    expect(host.resultToRecord()).toEqual({ a: "Freddie", b: "Ryan", winner: "Freddie" });
+    host.s.h2hDone = true;
+    host.s.h2h = addResult({ wins: { freddie: 2, ryan: 4 }, draws: 1, at: 0 }, "Freddie", "Ryan", "Freddie", 0);
+    expect(host.resultToRecord()).toBeNull();
+    expect(host.view("white", 0).h2h).toEqual({ you: 3, them: 4, draws: 1 });
+    expect(host.status("black").h2h).toEqual({ you: 4, them: 3, draws: 1 });
   });
 });
