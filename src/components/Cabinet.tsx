@@ -17,7 +17,6 @@ const METAL: Record<Tier, { fill: string; dark: string; light: string }> = {
 const ENAMEL: Record<BadgeGroup, string> = { trivia: "#1f5fbf", chess: "#18304a", career: "#d1342f", season: "#7a263a" };
 const GROUP_NAME: Record<BadgeGroup, string> = { trivia: "Trivia", chess: "Chess", career: "Power-ups and career", season: "Season" };
 const TIER_NAME: Record<Tier, string> = { bronze: "Bronze", silver: "Silver", gold: "Gold" };
-const LEVEL_NAME: Record<string, string> = { low: "Easy", medium: "Medium", hard: "Hard" };
 
 const date = (iso: string) => new Date(iso).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" });
 const badgeName = (b: BadgeDef, e?: Earned) => (b.id === "club-legend" && e?.label ? e.label : b.name);
@@ -65,8 +64,6 @@ export function CabinetScreen({ onBack, head }: { onBack: () => void; head?: Rea
   const [scores] = useState(loadScores);
   const [pick, setPick] = useState<Pick | null>(null);
   const all = cups(scores);
-  const ladder = all.filter((c) => !c.level);
-  const originals = all.filter((c) => c.level);
   const cupsWon = all.filter((c) => c.won > 0).length;
   const found = BADGES.filter((b) => cab.earned[b.id]).length;
   const groups: BadgeGroup[] = ["trivia", "chess", "career", "season"];
@@ -82,22 +79,13 @@ export function CabinetScreen({ onBack, head }: { onBack: () => void; head?: Rea
       <div className="cabinet">
         <div className="shelf-label">The ladder</div>
         <div className="shelf cups">
-          {ladder.map((c) => (
+          {all.map((c) => (
             <button key={c.botId} type="button" className="cup-slot" onClick={() => setPick({ kind: "cup", cup: c })} aria-label={`${c.name}: ${c.won ? `won ${c.won}` : "not won yet"}`}>
               <CupArt tier={c.tier} won={c.won > 0} />
               <span className="plaque">{c.who}</span>
             </button>
           ))}
         </div>
-        {originals.length > 0 && <div className="shelf-label">The originals</div>}
-        {originals.length > 0 && <div className="shelf cups originals">
-          {originals.map((c) => (
-            <button key={`${c.botId}:${c.level}`} type="button" className="cup-slot" onClick={() => setPick({ kind: "cup", cup: c })} aria-label={`${c.name}, ${LEVEL_NAME[c.level ?? ""]}: ${c.won ? `won ${c.won}` : "not won yet"}`}>
-              <CupArt tier={c.tier} won={c.won > 0} />
-              <span className="plaque">{c.who} · {LEVEL_NAME[c.level ?? ""]}</span>
-            </button>
-          ))}
-        </div>}
         <div className="shelf-label">Season honours <span>{honours.length ? `${titles} title${titles === 1 ? "" : "s"} · ${cupsSeason} Cup${cupsSeason === 1 ? "" : "s"} · ${ups} promotion${ups === 1 ? "" : "s"}` : ""}</span></div>
         <div className="shelf honours">
           {honours.length ? (
@@ -147,8 +135,8 @@ function Detail({ pick, cab, onClose }: { pick: Pick; cab: ReturnType<typeof loa
     body = (
       <>
         <CupArt tier={c.tier} won={c.won > 0} />
-        <h2>{c.name}{c.level ? ` (${LEVEL_NAME[c.level]})` : ""}</h2>
-        <p>{c.won ? `Beaten ${c.who} ${c.won === 1 ? "once" : `${c.won} times`}.` : `Beat ${c.who}${c.level ? ` on ${LEVEL_NAME[c.level]}` : ""} to put this cup in the cabinet.`}</p>
+        <h2>{c.name}</h2>
+        <p>{c.won ? `Beaten ${c.who} ${c.won === 1 ? "once" : `${c.won} times`}.` : `Beat ${c.who} to put this cup in the cabinet.`}</p>
       </>
     );
   } else {
