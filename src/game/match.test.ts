@@ -384,3 +384,19 @@ describe("match engine: sounds", () => {
     expect(sounds(run(m, [{ type: "move", uci: "e1g1" }]).fx)).toContain("castle");
   });
 });
+
+describe("match engine: a saved match stuck with no legal move", () => {
+  // Freddie's game, 2026-12-26: Billy used Back from Injury on g2, blocking his king's only way out.
+  const STUCK = "5rk1/7p/2p3n1/P7/1p5q/3P3K/6P1/8 w - - 0 46";
+  it("finishes as checkmate when resumed", () => {
+    const g = { ...at(STUCK), powerUsed: true, powerUsedId: "substitution" as const };
+    const { m, fx } = run(startMatch(g, true), [{ type: "settle" }]);
+    expect(m.game.outcome).toEqual({ kind: "checkmate", winner: "black" });
+    expect(m.phase.kind).toBe("over");
+    expect(fx.some((e) => e.kind === "event" && e.event.kind === "checkmate")).toBe(true);
+  });
+  it("does nothing in a normal position", () => {
+    const m0 = startMatch(at("5rk1/7p/2p3n1/P7/1p5q/3P3K/8/8 w - - 0 46"), true);
+    expect(run(m0, [{ type: "settle" }]).m).toBe(m0);
+  });
+});

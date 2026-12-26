@@ -128,6 +128,8 @@ export function useGame(setup: SetupChoice, play: (s: SfxName) => void, paused =
     for (const e of out.fx) perform(e);
     return out.match;
   }).current;
+  // A saved match stuck with no legal move (a bug before 2026-12-26) finishes as checkmate or stalemate.
+  useEffect(() => { if (resume) dispatch({ type: "settle" }); }, []); // eslint-disable-line react-hooks/exhaustive-deps
   function perform(e: Effect) {
     switch (e.kind) {
       case "sfx":
