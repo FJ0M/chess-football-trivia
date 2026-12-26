@@ -934,3 +934,14 @@ button.htp-power:focus-visible, .htp-close:focus-visible { outline: 3px solid #1
 .online-rematch { margin-top: 6px; display: grid; }
 .online-h2h { font-weight: 700; color: #1f5fbf; margin: 0; }
 .online-rematch .online-h2h { text-align: center; font-size: 14px; }
+
+/* Send feedback sheet */
+.sheet.feedback { gap: 10px; }
+.feedback-kinds { display: flex; flex-wrap: wrap; gap: 6px; }
+.feedback-kinds .chip { font: inherit; font-size: 14px; cursor: pointer; padding: 4px 12px; border-radius: 999px; background: #fff; color: #18304a; border: 2px solid #c9d1d4; }
+.feedback-kinds .chip.on { background: #fff7a8; border-color: #18304a; }
+.feedback-kinds .chip:focus-visible { outline: 3px solid #1f5fbf; outline-offset: 2px; }
+.field textarea { font: inherit; font-size: 15px; padding: 8px; border-radius: 8px; border: 2px solid #c9d1d4; background: #fff; color: #18304a; min-width: 0; resize: vertical; }
+.feedback-error { margin: 0; color: #c4302b; font-size: 14px; }
+.feedback-sent { margin: 8px 0 16px; font-size: 17px; }
+.sheet .feedback-btn { justify-self: start; margin-top: 4px; }

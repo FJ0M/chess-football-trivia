@@ -20,7 +20,8 @@ import { SeasonScreen } from "./components/SeasonScreen";
 import { applyResult, honourOf, loadSeason, saveSeason } from "./game/season";
 import { SettingsPanel } from "./components/SettingsPanel";
 import { OnlineLobby, OnlineMatch } from "./components/OnlineScreen";
-import { loadGames, takeLink, updateGame, type MyGame } from "./online/client";
+import { loadGames, onlineAvailable, takeLink, updateGame, type MyGame } from "./online/client";
+import { FeedbackSheet, type FeedbackContext } from "./components/FeedbackSheet";
 import type { Color } from "./game/types";
 import { getStyle } from "./theme/themes";
 import { loadStyleFonts } from "./theme/fonts";
@@ -69,6 +70,9 @@ export function App() {
   const [setup, setSetup] = useState<SetupChoice | null>(null);
   const [gameKey, setGameKey] = useState(0);
   const [paused, setPaused] = useState(false);
+  /** Send feedback is open (on top of whatever else is). */
+  const [feedback, setFeedback] = useState<FeedbackContext | null>(null);
+  const canFeedback = onlineAvailable();
   /** A match saved before the page was reloaded, offered on the main menu. */
   const [saved, setSaved] = useState<SavedMatch | null>(() => loadMatch());
   const [resume, setResume] = useState<SavedMatch | undefined>(undefined);
@@ -229,15 +233,19 @@ export function App() {
           }} />
       )}
       {screen === "game" && paused && !open && (
-        <PauseMenu onResume={() => setPaused(false)} onRestart={() => { clearMatch(); setResume(undefined); setGameKey((k) => k + 1); setPaused(false); }} onSettings={() => setOpen(true)} onQuit={() => { setPaused(false); leave(); }} />
+        <PauseMenu onResume={() => setPaused(false)} onRestart={() => { clearMatch(); setResume(undefined); setGameKey((k) => k + 1); setPaused(false); }} onSettings={() => setOpen(true)} onQuit={() => { setPaused(false); leave(); }}
+          onFeedback={canFeedback ? () => setFeedback({ from: "pause menu", look: settings.style, match: loadMatch() ?? undefined }) : undefined} />
       )}
       {screen === "online-game" && paused && !open && (
-        <PauseMenu online onResume={() => setPaused(false)} onSettings={() => setOpen(true)} onQuit={() => { setPaused(false); setScreen("online"); }} />
+        <PauseMenu online onResume={() => setPaused(false)} onSettings={() => setOpen(true)} onQuit={() => { setPaused(false); setScreen("online"); }}
+          onFeedback={canFeedback && onlineGame ? () => setFeedback({ from: "online pause menu", look: settings.style, online: onlineGame.id }) : undefined} />
       )}
       {newBadges.length > 0 && !(screen === "achievements" && tab === "cabinet") && (
         <BadgeToast badges={newBadges} onOpen={() => { setNewBadges([]); setPaused(false); setTab("cabinet"); setScreen("achievements"); }} onClose={() => setNewBadges([])} />
       )}
-      {open && <SettingsPanel settings={settings} onChange={setSettings} onClose={() => setOpen(false)} play={play} />}
+      {open && <SettingsPanel settings={settings} onChange={setSettings} onClose={() => setOpen(false)} play={play}
+        onFeedback={canFeedback ? () => setFeedback({ from: `settings (${screen})`, look: settings.style }) : undefined} />}
+      {feedback && <FeedbackSheet context={feedback} onClose={() => setFeedback(null)} />}
     </div>
   );
 }

@@ -9,6 +9,7 @@
 //   GET  /rooms/:id/ws?token=       the match itself (WebSocket)
 //   POST /rooms/:id/push?token=     your-move notifications for this seat: { subscription } or { remove: endpoint }
 //   GET  /push-key                  the server's public key, for phones subscribing to notifications
+//   /feedback                       players' feedback and the private inbox (see feedback.ts)
 
 import { DurableObject } from "cloudflare:workers";
 import { Host, randomToken, type Content, type Notice, type Out, type RoomState } from "../../src/online/host";
@@ -19,6 +20,8 @@ import type { WhoAmI } from "../../src/game/whoami";
 import type { Action } from "../../src/game/match";
 import { CLUBS } from "../../src/game/clubs";
 import { randomPosition } from "../../src/game/chess960";
+import { handleFeedback, KEEP_FEEDBACK, PER_HOUR, type FeedbackStore } from "./feedback";
+import type { FeedbackEntry } from "../../src/online/feedback";
 import questionsJson from "../../data/questions.json";
 import whoamiJson from "../../data/whoami.json";
 
@@ -27,6 +30,8 @@ interface Env {
   LEDGER: DurableObjectNamespace<Ledger>;
   /** Who's sending the notifications (the VAPID "sub"): the game's address. */
   PUSH_SUBJECT: string;
+  /** SHA-256 (hex) of the key that opens the feedback inbox. */
+  FEEDBACK_KEY_HASH?: string;
 }
 
 let vapid: Promise<VapidKeys> | null = null;
@@ -70,6 +75,7 @@ export default {
     const url = new URL(request.url);
     const parts = url.pathname.split("/").filter(Boolean);
     if (parts[0] === "push-key") return json({ key: (await vapidKeys(env)).publicKey });
+    if (parts[0] === "feedback" && !parts[1]) return handleFeedback(request, url, env.LEDGER.get(env.LEDGER.idFromName("feedback")), env.FEEDBACK_KEY_HASH, json);
     if (parts[0] !== "rooms") return json({ ok: true, name: "They Think It's Checkmate… online" });
     let id = parts[1];
     if (!id) {
@@ -300,8 +306,8 @@ export class Room extends DurableObject<Env> {
   }
 }
 
-/** Things kept once for the whole server: the notification keys, and each pair of players' running score. */
-export class Ledger extends DurableObject<Env> {
+/** Things kept once for the whole server: the notification keys, each pair of players' running score, and players' feedback. */
+export class Ledger extends DurableObject<Env> implements FeedbackStore {
   async tally(key: string): Promise<Tally | null> {
     return (await this.ctx.storage.get<Tally>(`h2h:${key}`)) ?? null;
   }
@@ -318,5 +324,26 @@ export class Ledger extends DurableObject<Env> {
       await this.ctx.storage.put("vapid", keys);
     }
     return keys;
+  }
+
+  /** Keeps a player's feedback, unless that phone has sent too much this hour. */
+  async addFeedback(entry: FeedbackEntry, who: string): Promise<boolean> {
+    const hour = Math.floor(entry.at / 3600_000);
+    const rateKey = `rate:${who}`;
+    const rate = await this.ctx.storage.get<{ hour: number; n: number }>(rateKey);
+    const n = rate?.hour === hour ? rate.n : 0;
+    if (n >= PER_HOUR) return false;
+    await this.ctx.storage.put(rateKey, { hour, n: n + 1 });
+    await this.ctx.storage.put(`fb:${entry.id}`, entry);
+    const all = await this.ctx.storage.list({ prefix: "fb:" });
+    if (all.size > KEEP_FEEDBACK) await this.ctx.storage.delete([...all.keys()].slice(0, all.size - KEEP_FEEDBACK));
+    return true;
+  }
+  /** Newest first. */
+  async listFeedback(): Promise<FeedbackEntry[]> {
+    return [...(await this.ctx.storage.list<FeedbackEntry>({ prefix: "fb:", reverse: true })).values()];
+  }
+  async deleteFeedback(id: string): Promise<void> {
+    await this.ctx.storage.delete(`fb:${id}`);
   }
 }
