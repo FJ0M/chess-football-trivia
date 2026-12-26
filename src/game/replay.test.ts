@@ -4,7 +4,7 @@ import { newGame, type PlayerInit } from "./rules";
 import type { Card } from "./trivia";
 import type { WhoAmI } from "./whoami";
 import type { Color, GameOptions, GameState, Question, ReplayFrame } from "./types";
-import { REPLAY_MAX, edgeLine, findReplay, loadReplays, saveReplay, staticCp, turningPoints, winChance, type SavedReplay } from "./replay";
+import { REPLAY_MAX, boardFrames, edgeLine, findReplay, loadReplays, saveReplay, staticCp, turningPoints, winChance, type SavedReplay } from "./replay";
 
 const human = (name: string): PlayerInit => ({ name, kind: "human", club: null });
 const opts = (o: Partial<GameOptions> = {}): GameOptions => ({ mode: "local", trivia: true, timed: false, chess960: false, position: 518, ...o });
@@ -132,5 +132,16 @@ describe("storing replays", () => {
     const full = { getItem: s.getItem, setItem: (k: string, v: string) => { if (JSON.parse(v).length > 2) throw new Error("full"); s.setItem(k, v); } };
     saveReplay(rep("c"), full);
     expect(loadReplays(s).map((r) => r.at)).toEqual(["c", "b"]);
+  });
+});
+
+describe("boardFrames (flicking back mid-match)", () => {
+  const f = (kind: ReplayFrame["kind"], fen: string, text: string = kind): ReplayFrame => ({ kind, fen, text, form: [0, 0], ply: 0 });
+  it("keeps kick-off, moves and power-ups that changed the board", () => {
+    const frames = [f("start", "a"), f("answer", "a"), f("move", "b"), f("power", "b", "Scout Report"), f("power", "c", "Red Card"), f("kick", "c"), f("end", "c")];
+    expect(boardFrames(frames).map((x) => x.text)).toEqual(["start", "move", "Red Card"]);
+  });
+  it("is empty with no replay", () => {
+    expect(boardFrames(undefined)).toEqual([]);
   });
 });

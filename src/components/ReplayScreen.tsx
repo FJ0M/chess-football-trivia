@@ -3,7 +3,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ScreenHead } from "./Menus";
-import { FILES, GLYPH, MarkerArrow, boardArray } from "./BoardArt";
+import { FILES, GLYPH, MarkerArrow, TvGlyph, boardArray } from "./BoardArt";
 import { loadBots } from "../game/bots";
 import { edgeLine, turningPoints, type SavedReplay, type TurningPoint } from "../game/replay";
 import type { Color, ReplayFrame } from "../game/types";
@@ -177,11 +177,11 @@ export function ReplayScreen({ replay, styleId, play, onBack }: { replay: SavedR
           : f.detail && <small>{f.detail}</small>}
       </div>
       <div className="replay-controls">
-        <button type="button" aria-label="Kick-off" onClick={() => { setPlaying(false); go(0, false); }}>⏮</button>
-        <button type="button" aria-label="Back one" onClick={() => { setPlaying(false); go(at - 1); }}>◀</button>
-        <button type="button" className="play" aria-label={playing ? "Pause" : "Play"} onClick={() => { if (at >= frames.length - 1) setAt(0); setPlaying(!playing); }}>{playing ? "❚❚" : "▶"}</button>
-        <button type="button" aria-label="Forward one" onClick={() => { setPlaying(false); go(at + 1); }}>▶</button>
-        <button type="button" aria-label="Full time" onClick={() => { setPlaying(false); go(frames.length - 1, false); }}>⏭</button>
+        <button type="button" aria-label="Kick-off" onClick={() => { setPlaying(false); go(0, false); }}><TvGlyph kind="start" /></button>
+        <button type="button" aria-label="Back one" onClick={() => { setPlaying(false); go(at - 1); }}><TvGlyph kind="back" /></button>
+        <button type="button" className="play" aria-label={playing ? "Pause" : "Play"} onClick={() => { if (at >= frames.length - 1) setAt(0); setPlaying(!playing); }}><TvGlyph kind={playing ? "pause" : "play"} /></button>
+        <button type="button" aria-label="Forward one" onClick={() => { setPlaying(false); go(at + 1); }}><TvGlyph kind="on" /></button>
+        <button type="button" aria-label="Full time" onClick={() => { setPlaying(false); go(frames.length - 1, false); }}><TvGlyph kind="end" /></button>
       </div>
       <EdgeGraph edge={edge} top={viewer} points={points} at={at} names={names} onSeek={(i) => { setPlaying(false); go(i, false); }} />
       <div className="replay-points">

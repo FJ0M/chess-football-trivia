@@ -4,6 +4,7 @@
 
 import type { Action, Effect, Match } from "../game/match";
 import type { Color, GameOptions } from "../game/types";
+import { boardFrames } from "../game/replay";
 
 /** Live: both on at once, with clocks if they like. Turns: a move whenever you're free, over hours or days. */
 export type OnlineKind = "live" | "turns";
@@ -143,7 +144,8 @@ export function onlineOptions(s: OnlineSettings): GameOptions {
 
 /**
  * The match as one player may see it: no right answer while a question, "Who am I?" or penalty
- * is still open, no clues that haven't been read out, and no replay until full time.
+ * is still open, no clues that haven't been read out, and until full time only the board part
+ * of the replay (the positions to flick back through, without the questions' details).
  */
 export function redact(m: Match): Match {
   const p = m.phase;
@@ -153,7 +155,7 @@ export function redact(m: Match): Match {
   else if (p.kind === "whoami") {
     phase = { ...p, set: { id: p.set.id, clues: p.set.clues.slice(0, p.clues), options: [], answer: -1, club: p.set.club, verified: true } };
   } else if (p.kind === "result") phase = { ...p, next: { ...p.next, replay: undefined } };
-  const game = m.game.outcome ? m.game : { ...m.game, replay: undefined };
+  const game = m.game.outcome ? m.game : { ...m.game, replay: m.game.replay && boardFrames(m.game.replay).map((f) => ({ ...f, detail: undefined })) };
   return { ...m, phase, game };
 }
 

@@ -107,6 +107,22 @@ export function startFrame(g: GameState): ReplayFrame {
   return frame(g, "start", g.history.length ? "Picked up a saved match (earlier moves weren't kept)" : "Kick-off");
 }
 
+// ---------------------------------------------------------------- looking back mid-match
+
+/**
+ * The positions a player can flick back through during a match: kick-off, then every move
+ * and every power-up that changed the board (questions and penalties don't move a piece).
+ */
+export function boardFrames(frames: ReplayFrame[] | undefined): ReplayFrame[] {
+  const out: ReplayFrame[] = [];
+  for (const f of frames ?? []) {
+    if (f.kind !== "start" && f.kind !== "move" && f.kind !== "power") continue;
+    if (f.kind !== "start" && out.length && out[out.length - 1].fen === f.fen) continue;
+    out.push(f);
+  }
+  return out;
+}
+
 // ---------------------------------------------------------------- where it turned
 
 export const MATE_CP = 100000;

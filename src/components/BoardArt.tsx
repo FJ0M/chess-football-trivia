@@ -75,3 +75,17 @@ export function HotSpotIcon() {
     </svg>
   );
 }
+
+/** The TV action-replay buttons' symbols (the match screen's look-back bar and the Replay screen). */
+export function TvGlyph({ kind }: { kind: "rewind" | "back" | "on" | "start" | "end" | "play" | "pause" }) {
+  const d = {
+    rewind: "M11 5 2 12l9 7zM21 5l-9 7 9 7z",
+    back: "M17 4 6 12l11 8z",
+    on: "M7 4l11 8-11 8z",
+    start: "M5 5h2.5v14H5zM19 5 9 12l10 7z",
+    end: "M16.5 5H19v14h-2.5zM5 5l10 7-10 7z",
+    play: "M7 4l12 8-12 8z",
+    pause: "M6 5h4v14H6zM14 5h4v14h-4z",
+  }[kind];
+  return <svg className="tv-glyph" viewBox="0 0 24 24" aria-hidden="true"><path d={d} fill="currentColor" /></svg>;
+}
