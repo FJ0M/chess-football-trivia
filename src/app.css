@@ -905,3 +905,18 @@ button.htp-power:focus-visible, .htp-close:focus-visible { outline: 3px solid #1
   .replay-card small { -webkit-line-clamp: 1; }
   .replay-controls button { height: 34px; }
 }
+
+/* Play online: your matches, the invite link */
+.online-games { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.online-game { display: flex; gap: 6px; align-items: stretch; }
+.online-open { flex: 1; display: grid; gap: 1px; text-align: left; font: inherit; color: #18304a; background: #fff; border: 2px solid #c9d1d4; border-radius: 12px; padding: 8px 12px; cursor: pointer; }
+.online-open:disabled { opacity: .55; cursor: default; }
+.online-open span { font-size: 13px; }
+.online-open small { font-size: 13px; opacity: .8; }
+.online-game.hot .online-open { border-color: #c4302b; box-shadow: 0 0 0 2px rgba(196,48,43,.15); }
+.online-game.hot .online-open small { color: #c4302b; font-weight: 700; opacity: 1; }
+.online-link { word-break: break-all; background: #fff; border: 2px dashed #1f5fbf; border-radius: 10px; padding: 8px 10px; margin: 0; font-size: 14px; }
+.online-link a { color: #1f5fbf; }
+.online-share { display: flex; gap: 8px; align-items: center; }
+.online-share .kickoff { flex: 1; }
+.online-invite { font-size: 17px; margin: 0; }

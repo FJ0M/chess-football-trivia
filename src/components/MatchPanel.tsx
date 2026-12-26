@@ -3,7 +3,7 @@
 
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { useGame } from "../game/useGame";
-import { cardLabel, RESULT_MS, RESULT_MS_HUMAN, type Phase } from "../game/match";
+import { cardLabel, ONLINE_CLUE_MS, RESULT_MS, RESULT_MS_HUMAN, type Phase } from "../game/match";
 import { POWER_UP_BY_ID } from "../game/powerups";
 import { SET_PIECE_EVERY, PROMO_ORDER, PUSKAS_MISS_FORM, REWARD, promotionChoices, promotionStalemates, turnOf, WHO_AM_I_PIECES, ROLE_NAME } from "../game/rules";
 import { clubShort } from "../game/clubs";
@@ -110,7 +110,6 @@ export function Panel({ g, phase, game, humanToAct, onExit, onReplay, exitLabel 
   if (phase.kind === "shootout") {
     const taker = game.players[phase.taker];
     const tally = (c: Color) => phase.kicks.filter((k) => k.color === c).map((k) => (k.scored ? "●" : "○")).join(" ");
-    const takerHuman = taker.kind === "human";
     return (
       <div className="quiz">
         <div className="meta"><span>Penalty Shootout · {taker.name} to take</span><span>{game.players.white.name} {tally("white") || "–"} | {game.players.black.name} {tally("black") || "–"}</span></div>
@@ -118,7 +117,7 @@ export function Panel({ g, phase, game, humanToAct, onExit, onReplay, exitLabel 
         <div className="timer live" style={timerStyle(phase.startedAt, TIMER_MS.normal)} />
         <div className="answers">
           {phase.q.options.map((o, k) => (
-            <button key={k} type="button" disabled={!takerHuman || phase.choice !== null} className={phase.choice === null ? "" : k === phase.q.answer ? "right" : k === phase.choice ? "wrong" : "dim"} onClick={() => g.kick(k)}>
+            <button key={k} type="button" disabled={!humanToAct || phase.choice !== null} className={phase.choice === null ? "" : k === phase.q.answer ? "right" : k === phase.choice ? "wrong" : "dim"} onClick={() => g.kick(k)}>
               <b>{"ABCD"[k]}</b><span>{o}</span>
               {phase.choice !== null && k === phase.q.answer ? <i className="mark" aria-hidden="true">✓</i> : phase.choice !== null && k === phase.choice ? <i className="mark" aria-hidden="true">✗</i> : null}
             </button>
@@ -181,7 +180,11 @@ function WhoAmIPanel({ g, phase, game, humanToAct }: {
   return (
     <div className="quiz whoami">
       <div className="meta"><span>Promotion · Who am I?{phase.bonus ? ` · ${clubShort(game.players[phase.color].club)}` : ""}</span><span>{name} · guess now for a {ROLE_NAME[piece]}</span></div>
-      <p className="fine">The clock is paused and the board is hidden. No rush: type the footballer's name when you know it.</p>
+      {phase.clueAt !== undefined ? (
+        <p className="fine">The clock is paused and the board is hidden. Next clue in {Math.max(0, Math.ceil((phase.clueAt + ONLINE_CLUE_MS - g.now) / 1000))}s{phase.clues >= 5 ? ", then it's a knight" : ""}.</p>
+      ) : (
+        <p className="fine">The clock is paused and the board is hidden. No rush: type the footballer's name when you know it.</p>
+      )}
       <ol className="clues">
         {phase.set.clues.slice(0, phase.clues).map((c, i) => <li key={i}>{c}</li>)}
       </ol>

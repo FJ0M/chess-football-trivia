@@ -59,7 +59,7 @@ export const PowerBar = memo(function PowerBar({ game, phase, color, enabled, on
   const pendingCost = pending ? powerCost(game, color, pending) : 0;
   const pendingBlocked = useMemo(() => (pending ? powerBlocked(game, pending) ?? (hasTargets(game, pending) ? null : "No valid target right now") : null), [game, pending]);
   const ready = enabled ? list.filter((p) => !powerBlocked(game, p.id)).length : 0;
-  const label = (me.kind === "human" && game.options.mode === "bot") || me.name.toLowerCase() === "you" ? "Your Form" : `${me.name}'s Form`;
+  const label = (me.kind === "human" && (game.options.mode === "bot" || game.options.mode === "online")) || me.name.toLowerCase() === "you" ? "Your Form" : `${me.name}'s Form`;
   const close = () => { setOpen(false); setPending(null); };
   const meter = (
     <>

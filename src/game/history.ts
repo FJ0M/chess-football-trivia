@@ -20,9 +20,9 @@ export interface MatchStats {
 export interface HistoryEntry {
   /** When the game ended, as an ISO date. */
   at: string;
-  mode: "bot" | "local";
+  mode: "bot" | "local" | "online";
   names: Record<Color, string>;
-  /** vs bot: which colour the human played, and the bot's level. */
+  /** vs bot or online: which colour you played (and vs bot, the bot's level). */
   you?: Color;
   botId?: string;
   botLevel?: string;
@@ -80,18 +80,18 @@ function how(o: Outcome): string {
 }
 
 /** Builds the history entry for a finished game. Returns null if the game hasn't ended. */
-export function entryFor(game: GameState, stats: MatchStats, botLevel: string, at = new Date()): HistoryEntry | null {
+export function entryFor(game: GameState, stats: MatchStats, botLevel: string, at = new Date(), online?: Color): HistoryEntry | null {
   const o = game.outcome;
   if (!o) return null;
   const { white, black } = game.players;
   const bot = game.options.mode === "bot";
-  const you: Color | undefined = bot ? (white.kind === "human" ? "white" : "black") : undefined;
-  const botPlayer = you ? game.players[you === "white" ? "black" : "white"] : undefined;
+  const you: Color | undefined = bot ? (white.kind === "human" ? "white" : "black") : online;
+  const botPlayer = bot && you ? game.players[you === "white" ? "black" : "white"] : undefined;
   return {
     at: at.toISOString(),
     mode: game.options.mode,
     names: { white: white.name, black: black.name },
-    ...(bot ? { you, botId: botPlayer?.botId, botLevel } : {}),
+    ...(bot ? { you, botId: botPlayer?.botId, botLevel } : you ? { you } : {}),
     winner: "winner" in o ? o.winner : null,
     how: how(o),
     ...(o.kind === "shootout" ? { shootout: o.score } : {}),

@@ -15,8 +15,40 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  build:
+  # The online play server (server/, a Cloudflare Worker). Skipped until the repo has the
+  # CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID secrets; then online play stays switched off.
+  server:
     runs-on: ubuntu-latest
+    outputs:
+      url: ${{ steps.deploy.outputs.url }}
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      WRANGLER_SEND_METRICS: "false"
+    steps:
+      - uses: actions/checkout@v4
+        if: env.CLOUDFLARE_API_TOKEN != ''
+      - uses: actions/setup-node@v4
+        if: env.CLOUDFLARE_API_TOKEN != ''
+        with:
+          node-version: 22
+          cache: npm
+      - if: env.CLOUDFLARE_API_TOKEN != ''
+        run: npm ci && npm ci --prefix server
+      # A failed server deploy doesn't stop the site going out (online play is off in that build until the next one works).
+      - id: deploy
+        if: env.CLOUDFLARE_API_TOKEN != ''
+        continue-on-error: true
+        working-directory: server
+        run: |
+          npx wrangler deploy | tee deploy.log
+          echo "url=$(grep -o 'https://[a-z0-9.-]*workers\.dev' deploy.log | head -1)" >> "$GITHUB_OUTPUT"
+  build:
+    needs: server
+    runs-on: ubuntu-latest
+    env:
+      # Where the app finds the online server (empty: online play is off).
+      VITE_ONLINE_URL: ${{ needs.server.outputs.url }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

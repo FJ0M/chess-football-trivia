@@ -19,6 +19,9 @@ import { DailyScreen } from "./components/DailyScreen";
 import { SeasonScreen } from "./components/SeasonScreen";
 import { applyResult, honourOf, loadSeason, saveSeason } from "./game/season";
 import { SettingsPanel } from "./components/SettingsPanel";
+import { OnlineLobby, OnlineMatch } from "./components/OnlineScreen";
+import { loadGames, takeInvite, updateGame, type MyGame } from "./online/client";
+import type { Color } from "./game/types";
 import { getStyle } from "./theme/themes";
 import { loadStyleFonts } from "./theme/fonts";
 import { loadSettings, saveSettings, type Settings } from "./settings/settings";
@@ -27,13 +30,22 @@ import { MENU_TRACK, music } from "./audio/music";
 import { crowdReact, startCrowd, stopCrowd } from "./audio/crowd";
 import { playSfx, type SfxName } from "./audio/sfx";
 
+/** A match id from an invite link (?join=...), read once when the app opens. */
+const INVITE = takeInvite();
+
 /** Vibration patterns (ms) for the moments that matter. */
 const BUZZ: Partial<Record<SfxName, number | number[]>> = { capture: 25, bigCapture: [25, 30, 40], check: [20, 40, 20], wrong: 90, correct: 15, fulltime: [60, 60, 120], redCard: [30, 40, 30] };
 
 export function App() {
   const [settings, setSettings] = useState<Settings>(() => loadSettings());
   const [open, setOpen] = useState(false);
-  const [screen, setScreen] = useState<"menu" | "play" | "setup" | "season" | "game" | "achievements" | "rules" | "daily" | "replay">("menu");
+  /** A match id from an invite link the app was opened with. */
+  const [joinId, setJoinId] = useState<string | null>(INVITE);
+  const [screen, setScreen] = useState<"menu" | "play" | "setup" | "season" | "game" | "achievements" | "rules" | "daily" | "replay" | "online" | "online-game">(() => (joinId ? "online" : "menu"));
+  /** The online match on screen. */
+  const [onlineGame, setOnlineGame] = useState<MyGame | null>(null);
+  /** The online match has kicked off (before that, its screen is the invite link, a menu screen). */
+  const [onlineLive, setOnlineLive] = useState(false);
   /** The replay being watched, and the screen to go back to. */
   const [replay, setReplay] = useState<{ r: SavedReplay; back: () => void } | null>(null);
   /** The match that just finished (its Game history date), for "Watch the replay". */
@@ -68,7 +80,7 @@ export function App() {
 
   // The walk-out anthem plays on the menus; the match track plays in a match.
   const matchTrack = settings.musicTrack === "match" ? style.music : settings.musicTrack;
-  const inMatch = screen === "game";
+  const inMatch = screen === "game" || (screen === "online-game" && onlineLive);
   const track = !inMatch && settings.menuMusic ? MENU_TRACK : matchTrack;
   useEffect(() => {
     if (!audioReady) return;
@@ -116,19 +128,19 @@ export function App() {
   }, [settings.sfxOn, settings.reduceMotion, style.voice]);
 
   return (
-    <div className={`app${screen === "menu" ? " app-menu" : screen === "game" ? " app-game" : ""}`}>
+    <div className={`app${screen === "menu" ? " app-menu" : inMatch ? " app-game" : ""}`}>
       {/* No header during a match: the game fills the screen, and its Menu button pauses (Settings are in there). */}
-      {screen !== "menu" && screen !== "game" && <header className="appbar">
+      {screen !== "menu" && !inMatch && <header className="appbar">
         <button type="button" className="title" onClick={() => setScreen("menu")}>{GAME_NAME}</button>
         <button type="button" className="gear" aria-label="Settings" onClick={() => setOpen(true)}>
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3" /><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z" /></svg>
         </button>
       </header>}
-      {screen !== "game" && <p className="tap-note" style={{ visibility: audioReady ? "hidden" : "visible" }}>Tap anywhere to turn on sound</p>}
+      {!inMatch && <p className="tap-note" style={{ visibility: audioReady ? "hidden" : "visible" }}>Tap anywhere to turn on sound</p>}
       {screen === "menu" && <MainMenu
         resume={saved ? { label: matchLabel(saved), onResume: () => { setSetup(saved.setup); setResume(saved); setGameKey((k) => k + 1); setPaused(true); setScreen("game"); } } : undefined}
         onPlay={() => setScreen("play")} onAchievements={() => setScreen("achievements")} onScores={() => { setTab("scores"); setScreen("achievements"); }} onSettings={() => setOpen(true)} />}
-      {screen === "play" && <PlayMenu onPick={(m) => { setMode(m); setScreen("setup"); }} onSeason={() => setScreen("season")} onDaily={() => setScreen("daily")} onRules={() => setScreen("rules")} onBack={() => setScreen("menu")} />}
+      {screen === "play" && <PlayMenu onPick={(m) => { setMode(m); setScreen("setup"); }} onSeason={() => setScreen("season")} onDaily={() => setScreen("daily")} onOnline={() => setScreen("online")} onRules={() => setScreen("rules")} onBack={() => setScreen("menu")} />}
       {screen === "setup" && <SetupScreen mode={mode} onBack={() => setScreen("play")} onStart={start} />}
       {screen === "season" && <SeasonScreen onBack={() => setScreen("play")} onStart={start} />}
       {screen === "achievements" && (() => {
@@ -140,6 +152,24 @@ export function App() {
       })()}
       {screen === "daily" && <DailyScreen styleId={style.id} play={play} onBack={() => setScreen("play")} />}
       {screen === "rules" && <RulesScreen onBack={() => setScreen("play")} />}
+      {screen === "online" && <OnlineLobby key={joinId ?? "lobby"} joinId={joinId} onBack={() => { setJoinId(null); setScreen(joinId ? "menu" : "play"); }}
+        onOpen={(g) => { setJoinId(null); setOnlineGame(g); setOnlineLive(false); setPaused(false); setScreen("online-game"); }} />}
+      {screen === "online-game" && onlineGame && (
+        <OnlineMatch key={onlineGame.id} entry={onlineGame} style={style} play={play} view={settings.passAndPlayView} motion={!settings.reduceMotion} commentary={settings.commentary}
+          onPause={pause} onExit={() => setScreen("online")} onLive={setOnlineLive}
+          onReplay={() => { const r = lastReplay.current; if (r) { setReplay({ r, back: () => setScreen("online") }); setScreen("replay"); } }}
+          onFinish={(g: GameState, stats: MatchStats, you: Color) => {
+            // Online results go in Game history (with the replay); ratings and badges are for games against the bots.
+            if (loadGames().find((x) => x.id === onlineGame.id)?.recorded) return;
+            const entry = entryFor(g, stats, BOT_LEVEL, new Date(), you);
+            if (!entry) return;
+            updateGame(onlineGame.id, { recorded: true, over: true });
+            recordHistory(entry);
+            const r: SavedReplay | null = g.replay?.length ? { at: entry.at, names: entry.names, you, chess960: entry.chess960, result: resultText(entry), frames: g.replay } : null;
+            if (r) saveReplay(r);
+            lastReplay.current = r;
+          }} />
+      )}
       {screen === "replay" && replay && <ReplayScreen key={replay.r.at} replay={replay.r} styleId={style.id} play={play} onBack={replay.back} />}
       {screen === "game" && setup && (
         <GameScreen key={gameKey} resume={resume} style={style} play={play} setup={setup} view={settings.passAndPlayView} motion={!settings.reduceMotion} commentary={settings.commentary} paused={paused || open}
@@ -185,6 +215,9 @@ export function App() {
       )}
       {screen === "game" && paused && !open && (
         <PauseMenu onResume={() => setPaused(false)} onRestart={() => { clearMatch(); setResume(undefined); setGameKey((k) => k + 1); setPaused(false); }} onSettings={() => setOpen(true)} onQuit={() => { setPaused(false); leave(); }} />
+      )}
+      {screen === "online-game" && paused && !open && (
+        <PauseMenu online onResume={() => setPaused(false)} onSettings={() => setOpen(true)} onQuit={() => { setPaused(false); setScreen("online"); }} />
       )}
       {newBadges.length > 0 && !(screen === "achievements" && tab === "cabinet") && (
         <BadgeToast badges={newBadges} onOpen={() => { setNewBadges([]); setPaused(false); setTab("cabinet"); setScreen("achievements"); }} onClose={() => setNewBadges([])} />

@@ -45,7 +45,8 @@ export type Phase =
       kind: "question"; color: Color; q: Question; card: Card; puskas: boolean; bonus: boolean; landed: string | null;
       startedAt: number; limitMs: number; label: string;
     }
-  | { kind: "whoami"; color: Color; set: WhoAmI; square: string; clues: number; bonus: boolean }
+  /** `clueAt`: online matches only, when the last clue came (the next one comes by itself after ONLINE_CLUE_MS). */
+  | { kind: "whoami"; color: Color; set: WhoAmI; square: string; clues: number; bonus: boolean; clueAt?: number }
   /** A right "Who am I?": the player picks the earned piece or a lower one (handy when a queen would stalemate). */
   | { kind: "promote"; color: Color; set: WhoAmI; square: string; clues: number; earned: PromoRole }
   | {
@@ -114,6 +115,8 @@ export const EBK_RUN = 10;
 export const RESULT_MS = 1500;
 /** A person gets longer to read the answer and its explanation ("Play on" moves on sooner). */
 export const RESULT_MS_HUMAN = 5000;
+/** Online, a "Who am I?" can't hold the other player up for ever: the next clue comes by itself after this long. */
+export const ONLINE_CLUE_MS = 15000;
 /** After a penalty, the shootout waits this long before the next kick. */
 export const KICK_PAUSE_MS = 1800;
 /** Difficulty names, as goals: Tap-in, Highlight, Screamer, and the Puskás (the top-tier upgrade of a Screamer). */
@@ -410,7 +413,7 @@ class Turn {
       this.note(`${name} reaches the end: "Who am I?" decides the new piece`);
       const club = r.state.players[mover].club;
       const set = banks[mover].whoami.draw(club);
-      this.go({ kind: "whoami", color: mover, set, square: t.square, clues: 1, bonus: !!club && set.club === club });
+      this.go({ kind: "whoami", color: mover, set, square: t.square, clues: 1, bonus: !!club && set.club === club, ...(this.g.options.mode === "online" ? { clueAt: this.env.now } : {}) });
       return;
     }
     const bonus = t.kind === "hot-spot";
@@ -578,7 +581,7 @@ class Turn {
     if (p.kind !== "whoami") return;
     if (p.clues >= 5) { this.guess(null); return; }
     this.sfx("tick");
-    this.go({ ...p, clues: p.clues + 1 });
+    this.go({ ...p, clues: p.clues + 1, ...(p.clueAt !== undefined ? { clueAt: this.env.now } : {}) });
   }
 
   /** Ends a "Who am I?": sets the piece and shows the result. */
@@ -686,8 +689,10 @@ class Turn {
   private tick(dt: number) {
     const now = this.env.now;
     const p = this.p;
-    // A person who runs out of time on a question or a penalty (bots act on their own; "Who am I?" has no timer).
+    // A person who runs out of time on a question or a penalty (bots act on their own; "Who am I?" has no timer,
+    // apart from online, where the next clue comes by itself).
     if (p.kind === "question" && !this.isBot(p.color) && p.limitMs - (now - p.startedAt) <= 0) this.answer(null);
+    else if (p.kind === "whoami" && p.clueAt !== undefined && !this.isBot(p.color) && now - p.clueAt >= ONLINE_CLUE_MS) this.nextClue();
     else if (p.kind === "result" && now - p.shownAt >= (p.auto ? RESULT_MS : RESULT_MS_HUMAN)) this.continueOn();
     else if (p.kind === "shootout" && p.choice === null && !this.isBot(p.taker) && now - p.startedAt > TIMER_MS.normal) this.kick(null);
     // The last 3 seconds of a person's question or penalty tick away.
@@ -722,5 +727,6 @@ class Turn {
     const p = this.p;
     if (p.kind === "question" || p.kind === "shootout") this.go({ ...p, startedAt: p.startedAt + d });
     else if (p.kind === "result") this.go({ ...p, shownAt: p.shownAt + d });
+    else if (p.kind === "whoami" && p.clueAt !== undefined) this.go({ ...p, clueAt: p.clueAt + d });
   }
 }
