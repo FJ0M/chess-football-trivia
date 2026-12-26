@@ -601,8 +601,8 @@ button.htp-power:focus-visible, .htp-close:focus-visible { outline: 3px solid #1
 .board-wrap > .board-cover { z-index: 6; padding: 8px; box-sizing: border-box; background: rgba(10, 20, 30, .7); background: color-mix(in srgb, var(--drawer-bg, #0a141e) 88%, transparent); border-radius: 6px; }
 .board-wrap > .board-cover.peek { background: transparent; pointer-events: none; align-content: end; }
 .board-cover .peek-btn { justify-self: center; margin-top: 8px; pointer-events: auto; font: inherit; font-size: 14px; padding: 6px 14px; border-radius: 999px; border: 2px solid currentColor; background: var(--drawer-bg, #fff); color: inherit; cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,.25); }
-.board-wrap > .board-cover.late { animation: cover-late 1.4s steps(1, end) both; }
-@keyframes cover-late { from { opacity: 0; visibility: hidden; } to { opacity: 1; visibility: visible; } }
+/* While the cover waits out its delay (useCoverWait in matchHooks.ts) it's there but unseen and untappable. */
+.board-wrap > .board-cover.waiting { visibility: hidden; pointer-events: none; }
 .app-game .screen .controls { gap: 8px; }
 /* Nothing under the board changes size during play, so the board never jumps (playtest 2026-12-04).
    The commentary is always exactly two lines (a longer line is cut short; its full text is in the title).
@@ -722,8 +722,6 @@ button.htp-power:focus-visible, .htp-close:focus-visible { outline: 3px solid #1
 /* ---- Audit 2026-11-22: match screen */
 /* The king in check glows red (per Look: --check), and the mated king keeps it at full time. */
 .sq.check::after { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 0; box-shadow: inset 0 0 0 2px #fff, inset 0 0 0 5px var(--check, rgb(230, 30, 30)); background: radial-gradient(circle, var(--check, rgba(230, 30, 30, .85)) 0%, color-mix(in srgb, var(--check, rgb(230, 30, 30)) 45%, transparent) 45%, transparent 75%); }
-/* A capture's cards wait a moment, so the capture itself is seen before they cover the board. */
-.board-wrap > .board-cover.late-short { animation: cover-late .8s steps(1, end) both; }
 /* A bot's question: one line under the board instead of a cover over it. */
 .screen .bot-trivia { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 6px; padding: 8px 12px; border-radius: 10px; border: 2px solid currentColor; font-size: 14px; line-height: 1.3; }
 .screen .bot-trivia.good { border-color: #2e9d4f; }
