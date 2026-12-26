@@ -68,22 +68,26 @@ interface ViewProps extends Omit<Props, "setup" | "paused" | "resume"> {
   banner?: ReactNode;
   /** Online: more on the full-time panel (Rematch). */
   overExtra?: ReactNode;
+  /** Online: the counts so far for this match (kept on the phone between visits), and where to keep them. */
+  initialStats?: MatchStats;
+  onStats?: (stats: MatchStats) => void;
 }
 
-export function MatchView({ g, style, play, setup, view, motion = true, commentary = true, onPause, onExit, exitLabel, onFinish, onReplay, resume, me, onOfferDraw, banner, overExtra }: ViewProps) {
+export function MatchView({ g, style, play, setup, view, motion = true, commentary = true, onPause, onExit, exitLabel, onFinish, onReplay, resume, me, onOfferDraw, banner, overExtra, initialStats, onStats }: ViewProps) {
   const { game, phase } = g;
   const online = me !== undefined;
   // The clocks change the game state 5 times a second. Everything that only depends on the
   // position (legal moves, power-up targets, prices) works from this copy, which only changes
   // when something other than a clock does.
   const board0 = useStableGame(game);
-  const stats = useMatchStats(board0, phase, resume?.stats);
+  const stats = useMatchStats(board0, phase, resume?.stats ?? initialStats);
   const latest = useRef({ game, phase });
   latest.current = { game, phase };
   // Save the match after every finished turn, so a reload doesn't lose it.
   useEffect(() => {
     const save = setup && savable({ game, phase });
     if (save) saveMatch(setup, save, stats.current);
+    onStats?.(stats.current);
   }, [game.fen, game.step, game.outcome, phase.kind]); // eslint-disable-line react-hooks/exhaustive-deps
   // Leaving the app (a call, a text, the home screen) pauses the match, clocks and bots included.
   useEffect(() => {

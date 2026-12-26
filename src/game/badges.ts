@@ -1,4 +1,5 @@
-// Badges and trophies for the trophy cabinet. Only games against a bot count.
+// Badges and trophies for the trophy cabinet. Games against a bot count, and online games against a mate
+// (each phone counts its own side); Pass and Play doesn't, since two people share the device.
 // Badges are for doing something special (in one game, or over your career); trophies are
 // cups for beating each bot, read from the high scores so wins from before badges existed count.
 // Kept in browser storage, so they live on this device only.
@@ -39,7 +40,7 @@ export const BADGES: BadgeDef[] = [
   { id: "pawn-star", name: "Pawn Star", group: "chess", glyph: "♙", how: "Checkmate with a pawn" },
   { id: "penalty-hero", name: "Penalty Hero", group: "chess", glyph: "PEN", how: "Win a Penalty Shootout" },
   { id: "wanderer", name: "Chess960 Wanderer", group: "chess", glyph: "960", how: "Win 5 games of Chess960" },
-  { id: "pure-football", name: "Pure Football", group: "career", glyph: "⚽", how: "Beat a bot without using a power-up" },
+  { id: "pure-football", name: "Pure Football", group: "career", glyph: "⚽", how: "Win against a bot or a mate online without using a power-up" },
   { id: "full-squad", name: "Full Squad", group: "career", glyph: "XI", how: "Use every power-up at least once, over all your games" },
   { id: "invincibles", name: "Invincibles", group: "career", glyph: "W10", how: "10 wins in a row without a defeat (draws don't break it)" },
   { id: "giant-killer", name: "Giant Killer", group: "career", glyph: "↑300", how: "Beat a bot rated 300 or more above your best win before it" },
@@ -186,9 +187,9 @@ export function judge(info: FinishInfo, before: Cabinet): { awards: NewBadge[]; 
   return { awards, career };
 }
 
-/** Records a finished game against a bot and returns the badges it won. */
+/** Records a finished game against a bot, or online, and returns the badges it won. */
 export function awardBadges(info: FinishInfo, at = new Date(), storage: Store | undefined = safeStorage()): NewBadge[] {
-  if (info.game.options.mode !== "bot" || !info.game.outcome) return [];
+  if (info.game.options.mode === "local" || !info.game.outcome) return [];
   const before = loadCabinet(storage);
   const { awards, career } = judge(info, before);
   const when = at.toISOString();

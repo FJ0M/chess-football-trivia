@@ -2,6 +2,7 @@
 // online matches on this phone, and the invite link.
 
 import { seenKey } from "../game/trivia";
+import type { MatchStats } from "../game/history";
 import type { Color } from "../game/types";
 import type { PushSubscriptionJSON } from "./webpush";
 import type { FeedbackRequest } from "./feedback";
@@ -23,8 +24,10 @@ export interface MyGame {
   createdAt: number;
   /** Full time: kept for a while so you see the result, then dropped. */
   over?: boolean;
-  /** The result is in Game history (so opening the finished match again doesn't add it twice). */
+  /** The result is in Game history, and counted for your badges and trivia rating (so opening the finished match again doesn't count it twice). */
   recorded?: boolean;
+  /** What you've done in the match so far (answers, streaks, power-ups), for history and badges. Kept here, so it adds up over visits. */
+  stats?: MatchStats;
 }
 
 const KEY = "cft.online.v1";
