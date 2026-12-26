@@ -194,7 +194,13 @@ export type Action =
   | { type: "tick"; dt: number }
   /** The match was paused for this long: question timers carry on where they were. */
   | { type: "unpause"; pausedMs: number }
-  | { type: "note"; text: string };
+  | { type: "note"; text: string }
+  /**
+   * Ends the game if the side to move has no legal move at all (checkmate or stalemate). Sent when
+   * a saved match is resumed: older versions let a power-up leave its user with no move, which
+   * the game never noticed because it only looks for mate after a move.
+   */
+  | { type: "settle" };
 
 export type Effect =
   | { kind: "sfx"; sound: SfxName; delayMs?: number }
@@ -339,6 +345,7 @@ class Turn {
       case "tick": this.tick(a.dt); break;
       case "unpause": this.unpause(a.pausedMs); break;
       case "note": this.note(a.text); break;
+      case "settle": this.settle(); break;
     }
   }
 
@@ -381,6 +388,12 @@ class Turn {
     if (!notes.length) this.note(`${next.players[turnOf(next)].name} to move`);
     if (whistle && positionCheck(next)) this.sfx("check");
     this.go({ kind: "move" });
+  }
+
+  private settle() {
+    if (this.p.kind !== "move" || this.g.outcome) return;
+    const pos = positionOf(this.g.fen);
+    if (pos.isCheckmate() || pos.isStalemate()) this.endTurn(this.g);
   }
 
   // ---- moves

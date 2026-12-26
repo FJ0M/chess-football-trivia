@@ -335,6 +335,14 @@ describe("power-ups", () => {
     expect(legalMoves(sub).moves).not.toContain("a2b3");
     expect(legalMoves(sub).moves).toContain("a2a3");
   });
+  it("a power-up can't leave you with no legal move (Freddie's stuck game, 2026-12-26)", () => {
+    // Kh3's only way out is g2: Back from Injury there would be checkmate by your own hand.
+    let g = at("5rk1/7p/2p3n1/P7/1p5q/3P3K/8/8 w - - 0 46");
+    g = { ...g, captured: { white: ["p"], black: [] } };
+    expect(usePowerUp(g, "substitution", ["g2"]).error).toMatch(/no legal move/);
+    expect(powerTargets(g, "substitution")).not.toContain("g2");
+    expect(usePowerUp(g, "substitution", ["a2"]).error).toBeUndefined();
+  });
   it("Substitution, Super-Sub and Red Card edit the board", () => {
     let g = at("4k3/pppp4/8/8/8/8/1PPP4/4K3 w - - 0 1");
     g = { ...g, captured: { white: ["p"], black: [] } };

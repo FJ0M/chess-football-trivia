@@ -909,7 +909,11 @@ export function usePowerUp(state: GameState, id: PowerUpId, targets: string[] = 
       break;
   }
 
-  if (NO_CAPTURE_AFTER.includes(id) && legalMoves({ ...next, powerUsedId: id }).lifted && !legalMoves(next).lifted) {
+  // No own goals: a power-up must never leave you without a move (that would be checkmate or
+  // stalemate by your own hand, and the game only checks for those after a move).
+  const after = legalMoves({ ...next, powerUsedId: id });
+  if (!after.moves.length) return fail("You'd have no legal move left");
+  if (NO_CAPTURE_AFTER.includes(id) && after.lifted && !legalMoves(next).lifted) {
     return fail("You'd have no move left that isn't a capture");
   }
 
