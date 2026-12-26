@@ -21,7 +21,7 @@ import { useCommentary } from "../game/useCommentary";
 import { boardFrames } from "../game/replay";
 import { BoardFx, ScreenFx } from "./MatchFx";
 import { markTip, seenTips, tipFor, TIP_TEXT, type TipId } from "../game/tips";
-import { FILES, GLYPH, HotSpotIcon, MarkerArrow, ScoutEye, boardArray, checkedKing } from "./BoardArt";
+import { FILES, GLYPH, HotSpotIcon, MarkerArrow, ScoutEye, TvGlyph, boardArray, checkedKing } from "./BoardArt";
 import { BotTrivia, Panel } from "./MatchPanel";
 import { PlayerBar, Scoreline } from "./PlayerBar";
 import { PowerBar } from "./PowerBar";
@@ -290,11 +290,13 @@ export function MatchView({ g, style, play, setup, view, motion = true, commenta
         <div className="strip">
           <span>{game.options.chess960 ? `Chess960 · No. ${game.options.position}` : game.options.trivia ? <><em className="wide-only">Football </em>trivia</> : "Plain chess"}</span>
           <Scoreline game={game} score={mat.goals} />
-          {/* Flick back through the moves played so far (the board goes back to now by itself when you're needed). */}
+          {/* Action replay: flick back through the moves played so far, like the replay on TV (the board goes back
+              to live by itself when you're needed). The controls lie over the board while it's on. */}
           <span className="move-nav">
-            <button type="button" className="nav-back" aria-label="Previous move" disabled={!canLook || back === 0} onClick={lookBack}>{"\u2039"}</button>
-            <span className="now" aria-live="polite">Move {shown ? Math.max(1, Math.ceil(shown.ply / 2)) : Math.ceil((game.history.length + 1) / 2)}</span>
-            <button type="button" className="nav-on" aria-label={back === null ? "Next move" : back + 1 >= liveAt ? "Back to live" : "Next move"} disabled={!shown} onClick={lookOn}>{"\u203A"}</button>
+            <button type="button" className={`tv-replay${shown ? " on" : ""}`} aria-label={shown ? "Back to live" : "Action replay: look back at the moves"} aria-pressed={!!shown} disabled={!canLook} onClick={shown ? goLive : lookBack}>
+              <TvGlyph kind="rewind" /><span>Replay</span>
+            </button>
+            <span className="now">Move {Math.ceil((game.history.length + 1) / 2)}</span>
           </span>
         </div>
         {/* Flat on the table: the commentary sits on the far side, where there's room, facing the player who's waiting. */}
@@ -352,12 +354,8 @@ export function MatchView({ g, style, play, setup, view, motion = true, commenta
           {fx && !shown && <BoardFx events={g.events} now={g.now} orientation={orientation} />}
         </div>
         {/* Looking back: what this position was, and the way back to now (it lies over the board, so nothing moves). */}
-        {shown && (
-          <button type="button" className="live-pill" onClick={goLive}>
-            <span className="was">{shown.text}</span>
-            <span className="go">Back to live <span aria-hidden="true">{"\u23E9\uFE0E"}</span></span>
-          </button>
-        )}
+        {/* The TV replay sweep, once, as it starts. */}
+        {shown && fx && <div className="tv-wipe" aria-hidden="true"><span>Action replay</span></div>}
         {/* After a Hot Spot the cards wait a moment, so the Scorched Turf animation shows before they cover the board. */}
         {panelOnBoard && (
           <div className={`board-cover${coverWait ? " waiting" : ""}${peek ? " peek" : ""}`}>
@@ -386,6 +384,20 @@ export function MatchView({ g, style, play, setup, view, motion = true, commenta
               <div className="quiz idle slot-ghost" aria-hidden="true"><div className="meta"><span>Open play</span></div><p className="q small">&nbsp;<span className="ghost-2"><br />&nbsp;</span></p></div>
               {botTrivia ? <BotTrivia phase={phase} game={game} /> : phase.kind !== "whoami" && !panelOnBoard && <Panel g={g} phase={phase} game={game} humanToAct={humanToAct} onExit={onExit} onReplay={onReplay} exitLabel={exitLabel} overExtra={overExtra} />}
             </div>
+            {/* Action replay: the controls lie over the commentary and the question slot (not needed while you look back),
+                so the whole board stays in view and nothing moves. */}
+            {shown && (
+              <div className="tv-bar" role="group" aria-label="Action replay">
+                <button type="button" className="tv-btn" aria-label="Previous move" disabled={back === 0} onClick={lookBack}><TvGlyph kind="back" /></button>
+                <div className="tv-now" aria-live="polite">
+                  <span className="tv-tag"><i aria-hidden="true" />Replay</span>
+                  <b>{shown.text}</b>
+                  {shown.detail && <small>{shown.detail}</small>}
+                </div>
+                <button type="button" className="tv-btn" aria-label="Next move" onClick={lookOn}><TvGlyph kind="on" /></button>
+                <button type="button" className="tv-btn tv-live" onClick={goLive}><i aria-hidden="true" />Live</button>
+              </div>
+            )}
             {tip && (
               <div className="tip-bar" role="status">
                 <span>{TIP_TEXT[tip]}</span>
