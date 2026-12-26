@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { GameScreen } from "./components/GameScreen";
 import { SetupScreen } from "./components/SetupScreen";
 import { AchievementsHead, GAME_NAME, HistoryScreen, MainMenu, PauseMenu, PlayMenu, ScoresScreen, type AchievementsTab } from "./components/Menus";
@@ -8,7 +8,9 @@ import { BadgeToast, CabinetScreen } from "./components/Cabinet";
 import { botList, loadBots } from "./game/bots";
 import { loadTriviaRating, saveTriviaRating, updateTriviaRating } from "./game/triviaElo";
 import { loadChessRating, saveChessRating, updateChessRating } from "./game/chessElo";
-import { entryFor, recordHistory, usedAssist, type MatchStats } from "./game/history";
+import { entryFor, recordHistory, resultText, usedAssist, type MatchStats } from "./game/history";
+import { saveReplay, type SavedReplay } from "./game/replay";
+import { ReplayScreen } from "./components/ReplayScreen";
 import { seasonResult, type SetupChoice } from "./game/match";
 import type { GameState } from "./game/types";
 import { clearMatch, loadMatch, matchLabel, type SavedMatch } from "./game/savedMatch";
@@ -31,7 +33,11 @@ const BUZZ: Partial<Record<SfxName, number | number[]>> = { capture: 25, bigCapt
 export function App() {
   const [settings, setSettings] = useState<Settings>(() => loadSettings());
   const [open, setOpen] = useState(false);
-  const [screen, setScreen] = useState<"menu" | "play" | "setup" | "season" | "game" | "achievements" | "rules" | "daily">("menu");
+  const [screen, setScreen] = useState<"menu" | "play" | "setup" | "season" | "game" | "achievements" | "rules" | "daily" | "replay">("menu");
+  /** The replay being watched, and the screen to go back to. */
+  const [replay, setReplay] = useState<{ r: SavedReplay; back: () => void } | null>(null);
+  /** The match that just finished (its Game history date), for "Watch the replay". */
+  const lastReplay = useRef<SavedReplay | null>(null);
   const [tab, setTab] = useState<AchievementsTab>("cabinet");
   const [mode, setMode] = useState<"bot" | "local">("bot");
   const [setup, setSetup] = useState<SetupChoice | null>(null);
@@ -129,18 +135,25 @@ export function App() {
         const back = () => setScreen("menu");
         const head = <AchievementsHead tab={tab} onTab={setTab} onBack={back} />;
         if (tab === "scores") return <ScoresScreen onBack={back} head={head} />;
-        if (tab === "history") return <HistoryScreen onBack={back} head={head} />;
+        if (tab === "history") return <HistoryScreen onBack={back} head={head} onReplay={(r) => { setReplay({ r, back: () => setScreen("achievements") }); setScreen("replay"); }} />;
         return <CabinetScreen onBack={back} head={head} />;
       })()}
       {screen === "daily" && <DailyScreen styleId={style.id} play={play} onBack={() => setScreen("play")} />}
       {screen === "rules" && <RulesScreen onBack={() => setScreen("play")} />}
+      {screen === "replay" && replay && <ReplayScreen key={replay.r.at} replay={replay.r} styleId={style.id} play={play} onBack={replay.back} />}
       {screen === "game" && setup && (
         <GameScreen key={gameKey} resume={resume} style={style} play={play} setup={setup} view={settings.passAndPlayView} motion={!settings.reduceMotion} commentary={settings.commentary} paused={paused || open}
-          onPause={pause} onExit={leave} exitLabel={setup.season ? "Back to the season" : undefined}
+          onPause={pause} onExit={leave}
+          onReplay={() => { const r = lastReplay.current; if (r) { setReplay({ r, back: leave }); setScreen("replay"); } }} exitLabel={setup.season ? "Back to the season" : undefined}
           onFinish={async (g: GameState, stats: MatchStats) => {
             const human = g.players.white.kind === "human" ? "white" : "black";
             const entry = entryFor(g, stats, BOT_LEVEL);
-            if (entry) recordHistory(entry);
+            if (entry) {
+              recordHistory(entry);
+              const r: SavedReplay | null = g.replay?.length ? { at: entry.at, names: entry.names, ...(entry.you ? { you: entry.you } : {}), chess960: entry.chess960, result: resultText(entry), frames: g.replay } : null;
+              if (r) saveReplay(r);
+              lastReplay.current = r;
+            }
             if (g.options.mode !== "bot") { recordGame(g, BOT_LEVEL, stats.formEarned[human]); return; }
             // Your trivia Elo moves with your answers against bots (Pass and Play shares a device, so it doesn't count).
             if (stats.answers[human].length) saveTriviaRating(updateTriviaRating(loadTriviaRating(), stats.answers[human]));

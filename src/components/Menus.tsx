@@ -9,6 +9,7 @@ import type { Color } from "../game/types";
 import { BOT_NAMES, LADDER_BOT_IDS } from "../game/bots";
 import { markTip, seenTips } from "../game/tips";
 import { dayNumber, isDone, loadDaily, streakOf } from "../game/daily";
+import { clearReplays, loadReplays, type SavedReplay } from "../game/replay";
 
 const LEVEL = { low: "Easy", medium: "Medium", hard: "Hard" } as Record<string, string>;
 const BOT = BOT_NAMES;
@@ -267,7 +268,7 @@ function when(iso: string): string {
   return `${d.toLocaleDateString(undefined, { day: "numeric", month: "short", year: d.getFullYear() === new Date().getFullYear() ? undefined : "numeric" })}, ${d.toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit" })}`;
 }
 
-function HistoryRow({ e }: { e: HistoryEntry }) {
+function HistoryRow({ e, onReplay }: { e: HistoryEntry; onReplay?: () => void }) {
   const kind = resultKind(e);
   const them: Color | undefined = e.you ? (e.you === "white" ? "black" : "white") : undefined;
   const title = e.you && them ? `vs ${e.names[them]}${levelTag(e.botId, e.botLevel)}` : `${e.names.white} v ${e.names.black}`;
@@ -284,13 +285,15 @@ function HistoryRow({ e }: { e: HistoryEntry }) {
         <div className="hist-top"><b>{title}</b><time dateTime={e.at}>{when(e.at)}</time></div>
         <span>{facts.join(" · ")}</span>
         <small>{numbers}</small>
+        {onReplay && <button type="button" className="ghost hist-replay" onClick={onReplay}>▶ Watch the replay</button>}
       </div>
     </li>
   );
 }
 
-export function HistoryScreen({ onBack, head }: { onBack: () => void; head?: ReactNode }) {
+export function HistoryScreen({ onBack, head, onReplay }: { onBack: () => void; head?: ReactNode; onReplay?: (r: SavedReplay) => void }) {
   const [list, setList] = useState(loadHistory);
+  const [replays] = useState(() => new Map(loadReplays().map((r) => [r.at, r])));
   const [confirm, setConfirm] = useState(false);
   const bot = list.filter((e) => e.you);
   const record = { won: bot.filter((e) => resultKind(e) === "won").length, drawn: bot.filter((e) => resultKind(e) === "drawn").length, lost: bot.filter((e) => resultKind(e) === "lost").length };
@@ -300,14 +303,17 @@ export function HistoryScreen({ onBack, head }: { onBack: () => void; head?: Rea
       {list.length ? (
         <>
           <p className="muted">{list.length} game{list.length === 1 ? "" : "s"}{bot.length ? ` · vs bots: won ${record.won}, drawn ${record.drawn}, lost ${record.lost}` : ""}</p>
-          <ol className="hist-list">{list.map((e, i) => <HistoryRow key={`${e.at}-${i}`} e={e} />)}</ol>
+          <ol className="hist-list">{list.map((e, i) => {
+            const r = replays.get(e.at);
+            return <HistoryRow key={`${e.at}-${i}`} e={e} onReplay={r && onReplay ? () => onReplay(r) : undefined} />;
+          })}</ol>
         </>
       ) : <p className="muted">No finished games yet. Play one and it shows up here.</p>}
       <div className="row-btns">
         {list.length > 0 && (confirm ? (
           <>
             <span className="muted">Clear all {list.length}?</span>
-            <button type="button" className="ghost" onClick={() => { clearHistory(); setList([]); setConfirm(false); }}>Yes, clear</button>
+            <button type="button" className="ghost" onClick={() => { clearHistory(); clearReplays(); setList([]); setConfirm(false); }}>Yes, clear</button>
             <button type="button" className="ghost" onClick={() => setConfirm(false)}>No</button>
           </>
         ) : <button type="button" className="ghost" onClick={() => setConfirm(true)}>Clear history</button>)}

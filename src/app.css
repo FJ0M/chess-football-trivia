@@ -842,3 +842,66 @@ button.htp-power:focus-visible, .htp-close:focus-visible { outline: 3px solid #1
 .daily-done .kickoff { margin-top: 6px; }
 .daily-shared { white-space: pre-line; }
 .daily-rule { margin: 0; font-size: 13px; text-align: center; }
+
+/* ---------------------------------------------------------------- match replay
+   A whiteboard screen like the daily puzzle: the board takes the chosen Look, the rest is marker pen. */
+.quiz.result .over-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+.quiz.result .over-btns .cta { flex: 1 1 120px; }
+.screen .cta.ghost-cta { border-style: solid; }
+.hist-replay { justify-self: start; margin-top: 4px; font-size: 14px; padding: 2px 12px !important; }
+
+.replay { gap: 6px; }
+.replay h3 { margin: 0; font-size: 15px; }
+.replay-sub { margin: 0; font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.replay-form { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 14px; }
+.replay-form > span:nth-child(2) { font-size: 12px; opacity: .65; }
+.replay-form b { color: #c4302b; font-weight: 700; }
+.replay-form > span { display: flex; align-items: center; gap: 5px; min-width: 0; white-space: nowrap; }
+.replay [class^="dot-"] { display: inline-block; width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid #18304a; flex: none; margin-right: 5px; vertical-align: -1px; }
+.replay .dot-w { background: #fff; } .replay .dot-b { background: #18304a; } .replay .dot- { display: none; }
+.replay-form .dot-b { margin: 0 0 0 5px; }
+.replay-board[class*="style-"] { width: min(100%, 420px, calc(100dvh - 510px)); min-width: 200px; }
+.replay-board .sq { cursor: default; }
+.replay-card { display: grid; gap: 2px; padding: 6px 10px; min-height: 52px; align-content: center; background: #fff; border: 2px solid #18304a; border-radius: 14px 18px 12px 16px; }
+.replay-card b { font-size: 15px; line-height: 1.25; }
+.replay-card small { font-size: 13px; line-height: 1.25; opacity: .85; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.replay-card.good { border-color: #2e9d4f; background: #e6f5ea; }
+.replay-card.bad { border-color: #d1342f; background: #fbe9e8; }
+.replay-card.turn { background: #fff7a8; box-shadow: 0 4px 8px rgba(0,0,0,.12); }
+.replay-card .replay-turn { color: #c4302b; font-weight: 700; opacity: 1; }
+.replay-controls { display: flex; justify-content: center; gap: 8px; }
+.replay-controls button { font: inherit; font-size: 17px; min-width: 46px; height: 40px; cursor: pointer; color: #18304a; background: #fff; border: 2px solid #18304a; border-radius: 12px 14px 10px 13px; }
+.replay-controls button.play { background: #2e9d4f; color: #fff; box-shadow: 2px 2px 0 #18304a; min-width: 58px; }
+.replay-controls button:focus-visible { outline: 3px solid #1f5fbf; outline-offset: 2px; }
+.replay-graph { position: relative; display: grid; gap: 1px; }
+.replay-graph > span { font-size: 11px; opacity: .7; line-height: 1.1; }
+.replay-graph .rg-plot { position: relative; }
+.replay-graph svg { display: block; width: 100%; height: 48px; cursor: pointer; touch-action: manipulation; background: #fff; border: 1.5px solid #c9d1d4; border-radius: 8px; }
+.replay-graph .rg-up { fill: rgba(46,157,79,.28); } .replay-graph .rg-down { fill: rgba(209,52,47,.22); }
+.replay-graph .rg-mid { stroke: #18304a; stroke-width: 1; stroke-dasharray: 4 4; opacity: .35; vector-effect: non-scaling-stroke; }
+.replay-graph .rg-line { fill: none; stroke: #18304a; stroke-width: 1.6; vector-effect: non-scaling-stroke; }
+.replay-graph .rg-now { stroke: #1f5fbf; stroke-width: 2.5; vector-effect: non-scaling-stroke; }
+.replay-graph .rg-dot { position: absolute; width: 14px; height: 14px; margin: -7px 0 0 -7px; padding: 0; border-radius: 50%; border: 2px solid #fff; background: #c4302b; box-shadow: 0 1px 3px rgba(0,0,0,.4); cursor: pointer; }
+.replay-graph .rg-dot.on { background: #fff7a8; border-color: #c4302b; }
+.replay-points { display: grid; gap: 4px; }
+.replay-chips { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: thin; }
+.replay-chips .chip { flex: none; font: inherit; font-size: 13px; white-space: nowrap; cursor: pointer; padding: 4px 10px; border-radius: 999px; background: #fff; color: #18304a; border: 2px solid #c9d1d4; }
+.replay-chips .chip.up { border-color: #2e9d4f; } .replay-chips .chip.down { border-color: #d1342f; }
+.replay-chips .chip.on { background: #fff7a8; }
+.replay-points .muted { margin: 0; font-size: 13px; opacity: .7; }
+@media (max-height: 700px) {
+  .replay { gap: 4px; }
+  .replay-board[class*="style-"] { width: min(100%, 420px, calc(100dvh - 458px)); }
+  .replay-graph > span { display: none; }
+  .replay-graph .rg-dot { transform: none; }
+  .replay-graph .rg-plot { position: relative; }
+.replay-graph svg { height: 40px; }
+  .replay-controls button { height: 36px; }
+}
+@media (max-height: 640px) {
+  .replay-sub, .replay-points h3 { display: none; }
+  .replay-board[class*="style-"] { width: min(100%, 420px, calc(100dvh - 392px)); min-width: 176px; }
+  .replay-card { min-height: 44px; padding: 4px 8px; }
+  .replay-card small { -webkit-line-clamp: 1; }
+  .replay-controls button { height: 34px; }
+}

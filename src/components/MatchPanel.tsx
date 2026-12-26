@@ -7,13 +7,13 @@ import { cardLabel, RESULT_MS, RESULT_MS_HUMAN, type Phase } from "../game/match
 import { POWER_UP_BY_ID } from "../game/powerups";
 import { SET_PIECE_EVERY, PROMO_ORDER, PUSKAS_MISS_FORM, REWARD, promotionChoices, promotionStalemates, turnOf, WHO_AM_I_PIECES, ROLE_NAME } from "../game/rules";
 import { clubShort } from "../game/clubs";
-import { DRAW_WORDS } from "../game/history";
+import { outcomeText } from "../game/replay";
 import { TIMER_MS } from "../game/trivia";
-import type { Color, GameState, Outcome } from "../game/types";
+import type { Color, GameState } from "../game/types";
 
 type G = ReturnType<typeof useGame>;
 
-export function Panel({ g, phase, game, humanToAct, onExit, exitLabel }: { g: G; phase: Phase; game: GameState; humanToAct: boolean; onExit: () => void; exitLabel?: string }): ReactNode {
+export function Panel({ g, phase, game, humanToAct, onExit, onReplay, exitLabel }: { g: G; phase: Phase; game: GameState; humanToAct: boolean; onExit: () => void; onReplay?: () => void; exitLabel?: string }): ReactNode {
   const timerStyle = (startedAt: number, limit: number) => ({ "--left": `${Math.max(0, 1 - (g.now - startedAt) / limit) * 100}%` }) as CSSProperties;
 
   if (!g.ready && game.options.trivia) return <div className="quiz"><p className="q">Warming up the question bank…</p></div>;
@@ -133,7 +133,10 @@ export function Panel({ g, phase, game, humanToAct, onExit, exitLabel }: { g: G;
       <div className="quiz result">
         <div className="meta"><span>Full time</span></div>
         <p className="q">{outcomeText(game, game.outcome)}</p>
-        <button type="button" className="cta" onClick={onExit}>{exitLabel ?? "New game"}</button>
+        <div className="over-btns">
+          <button type="button" className="cta" onClick={onExit}>{exitLabel ?? "New game"}</button>
+          {onReplay && game.replay && game.replay.length > 1 && <button type="button" className="cta ghost-cta" onClick={onReplay}>Watch the replay</button>}
+        </div>
       </div>
     );
   }
@@ -224,15 +227,3 @@ export function BotTrivia({ phase, game }: { phase: Phase; game: GameState }): R
   );
 }
 
-function outcomeText(game: GameState, o: Outcome): string {
-  const n = (c: Color) => game.players[c].name;
-  // "You win", not "You wins".
-  const wins = (c: Color) => `${n(c)} ${n(c).trim().toLowerCase() === "you" ? "win" : "wins"}`;
-  switch (o.kind) {
-    case "checkmate": return `Checkmate! ${wins(o.winner)}.`;
-    case "resign": return `${wins(o.winner)} by resignation.`;
-    case "timeout": return `${wins(o.winner)} on time.`;
-    case "shootout": return `${wins(o.winner)} the Penalty Shootout ${o.score[o.winner]}-${o.score[o.winner === "white" ? "black" : "white"]}.`;
-    case "draw": return `It's a draw (${DRAW_WORDS[o.reason] ?? o.reason}).`;
-  }
-}

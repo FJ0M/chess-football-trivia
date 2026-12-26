@@ -1,5 +1,6 @@
 // Game history: a list of finished games, newest first, kept in browser storage on this device.
-// List only (no replays). Each game keeps the date, who played, the result, Form earned and the trivia score.
+// Each game keeps the date, who played, the result, Form earned and the trivia score. The
+// last 20 also have a replay, kept separately (replay.ts) and matched by the date.
 
 import type { Color, GameState, Outcome } from "./types";
 import type { Answer } from "./triviaElo";
