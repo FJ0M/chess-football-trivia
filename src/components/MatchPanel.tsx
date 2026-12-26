@@ -8,7 +8,6 @@ import { POWER_UP_BY_ID } from "../game/powerups";
 import { SET_PIECE_EVERY, PROMO_ORDER, PUSKAS_MISS_FORM, REWARD, promotionChoices, promotionStalemates, turnOf, WHO_AM_I_PIECES, ROLE_NAME } from "../game/rules";
 import { clubShort } from "../game/clubs";
 import { DRAW_WORDS } from "../game/history";
-import { CLUE_MS } from "../game/whoami";
 import { TIMER_MS } from "../game/trivia";
 import type { Color, GameState, Outcome } from "../game/types";
 
@@ -64,7 +63,7 @@ export function Panel({ g, phase, game, humanToAct, onExit, exitLabel }: { g: G;
   }
 
   if (phase.kind === "whoami") {
-    return <WhoAmIPanel g={g} phase={phase} game={game} humanToAct={humanToAct} timerStyle={timerStyle} />;
+    return <WhoAmIPanel g={g} phase={phase} game={game} humanToAct={humanToAct} />;
   }
 
   if (phase.kind === "promote") {
@@ -167,24 +166,22 @@ export function Panel({ g, phase, game, humanToAct, onExit, exitLabel }: { g: G;
 const PROMO_GLYPH_W: Record<string, string> = { q: "♕", r: "♖", b: "♗", n: "♘" };
 const PROMO_GLYPH_B: Record<string, string> = { q: "♛", r: "♜", b: "♝", n: "♞" };
 
-function WhoAmIPanel({ g, phase, game, humanToAct, timerStyle }: {
-  g: G; phase: Extract<Phase, { kind: "whoami" }>; game: GameState; humanToAct: boolean; timerStyle: (startedAt: number, limit: number) => React.CSSProperties;
+function WhoAmIPanel({ g, phase, game, humanToAct }: {
+  g: G; phase: Extract<Phase, { kind: "whoami" }>; game: GameState; humanToAct: boolean;
 }): ReactNode {
   const [text, setText] = useState("");
   const input = useRef<HTMLInputElement>(null);
   useEffect(() => { if (humanToAct) input.current?.focus(); }, [humanToAct]);
   const name = game.players[phase.color].name;
   const piece = WHO_AM_I_PIECES[phase.clues - 1];
-  const next = Math.max(0, Math.ceil((CLUE_MS - (g.now - phase.clueAt)) / 1000));
   const submit = (e: React.FormEvent) => { e.preventDefault(); if (text.trim()) g.guess(text); };
   return (
     <div className="quiz whoami">
       <div className="meta"><span>Promotion · Who am I?{phase.bonus ? ` · ${clubShort(game.players[phase.color].club)}` : ""}</span><span>{name} · guess now for a {ROLE_NAME[piece]}</span></div>
-      <p className="fine">The clock is paused and the board is hidden. Type the footballer's name.</p>
+      <p className="fine">The clock is paused and the board is hidden. No rush: type the footballer's name when you know it.</p>
       <ol className="clues">
         {phase.set.clues.slice(0, phase.clues).map((c, i) => <li key={i}>{c}</li>)}
       </ol>
-      <div className="timer live" style={timerStyle(phase.clueAt, CLUE_MS)} />
       {humanToAct ? (
         <form className="guess" onSubmit={submit}>
           <input
@@ -198,10 +195,10 @@ function WhoAmIPanel({ g, phase, game, humanToAct, timerStyle }: {
       )}
       {humanToAct && (
         <button type="button" className="cta" onClick={g.nextClue}>
-          {phase.clues < 5 ? `Next clue (${next}s): ${WHO_AM_I_PIECES[phase.clues] === piece ? "still" : "drops to"} a ${ROLE_NAME[WHO_AM_I_PIECES[phase.clues]]}` : `Last clue: ${next}s to guess`}
+          {phase.clues < 5 ? `Next clue: ${WHO_AM_I_PIECES[phase.clues] === piece ? "still" : "drops to"} a ${ROLE_NAME[WHO_AM_I_PIECES[phase.clues]]}` : "No idea? Give up and take a knight"}
         </button>
       )}
-      <small className="fine">One guess. Capitals and accents don't matter, the surname is enough, and a small typo is fine. Right: that piece or any lower one. Wrong or out of time: a knight, and your opponent gets +2 Form.</small>
+      <small className="fine">One guess. Capitals and accents don't matter, the surname is enough, and a small typo is fine. Right: that piece or any lower one. Wrong or give up: a knight, and your opponent gets +2 Form.</small>
     </div>
   );
 }

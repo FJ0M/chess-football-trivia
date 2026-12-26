@@ -17,9 +17,6 @@ export interface WhoAmI {
   source?: string;
 }
 
-/** Time before the next clue shows on its own (the chess clock is paused meanwhile). */
-export const CLUE_MS = 12000;
-
 const FOLD: Record<string, string> = { ø: "o", æ: "ae", œ: "oe", ß: "ss", đ: "d", ð: "d", ł: "l", þ: "th", ı: "i" };
 
 /** Lower case, accents and punctuation stripped, spaces squashed: "Ødegaard" -> "odegaard", "N'Golo Kanté" -> "ngolo kante". */

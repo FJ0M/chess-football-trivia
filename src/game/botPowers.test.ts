@@ -9,10 +9,11 @@ import { botPowerOptions } from "./botPowers";
 import { newGame, powerCost } from "./rules";
 import type { GameState } from "./types";
 
-function at(fen: string, form = 12): GameState {
+/** A bot to move with `form` Form and every power-up ready (Deadline Day too unless `signing` is false). */
+function at(fen: string, form = 12, signing = true): GameState {
   const g = newGame({ mode: "bot", trivia: true, timed: false, chess960: false, position: 518 },
     { white: { name: "Bot", kind: "bot", club: null }, black: { name: "You", kind: "human", club: null } }, () => 0.3);
-  const ready = (p: GameState["players"]["white"]) => ({ ...p, form, cooldowns: Object.fromEntries(Object.keys(p.cooldowns).map((k) => [k, 0])) as typeof p.cooldowns });
+  const ready = (p: GameState["players"]["white"]) => ({ ...p, form, cooldowns: Object.fromEntries(Object.keys(p.cooldowns).map((k) => [k, k === "signing" && !signing ? 5 : 0])) as typeof p.cooldowns });
   return { ...g, fen, hotSpots: [], players: { white: ready(g.players.white), black: ready(g.players.black) } };
 }
 
@@ -61,7 +62,13 @@ describe("power-up planner", () => {
     expect(powerCost(g, "white", "super-sub")).toBe(7);
     expect(await plan(g)).toBeNull();
     // ...but with Form at the cap it's use it or lose it.
-    expect((await plan(at(fen, 12)))?.choice).toEqual({ id: "super-sub", target: "d2" });
+    expect((await plan(at(fen, 12, false)))?.choice).toEqual({ id: "super-sub", target: "d2" });
+  });
+
+  it("with 10+ Form a whole new knight (Deadline Day) beats upgrading a pawn", async () => {
+    const pick = await plan(at("4k3/p7/8/8/8/8/3P3P/4K3 w - - 0 1", 12));
+    expect(pick?.choice.id).toBe("signing");
+    expect(pick?.choice.target).toMatch(/^[a-h]1$/);
   });
 
   it("stops planning when its time is up, and still picks from what it saw", async () => {
@@ -74,7 +81,7 @@ describe("power-up planner", () => {
   });
 
   it("the bot uses the planner when the game sends options", async () => {
-    const g = at("4k3/p7/8/8/8/8/3P3P/4K3 w - - 0 1", 12);
+    const g = at("4k3/p7/8/8/8/8/3P3P/4K3 w - - 0 1", 12, false);
     const bot = createBotWith("mo-mate", greedy, () => 0.5, profile);
     const available = [{ id: "super-sub", cost: 7 }];
     const pick = await bot.choosePowerUp({ fen: g.fen, form: 12, available, options: botPowerOptions(g) });

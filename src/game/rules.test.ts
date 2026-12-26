@@ -347,6 +347,30 @@ describe("power-ups", () => {
     const deep = at("4k3/8/8/8/8/p7/8/4K3 w - - 0 1");
     expect(usePowerUp(deep, "red-card", ["a3"]).error).toMatch(/6th or 7th/);
   });
+  it("Deadline Day signs a knight onto an empty back-rank square, never giving check, and that turn can't capture", () => {
+    const g = at("r3k3/8/8/8/8/8/8/R3K3 w - - 0 1");
+    expect(powerTargets(g, "signing").sort()).toEqual(["b1", "c1", "d1", "f1", "g1", "h1"]);
+    const r = usePowerUp(g, "signing", ["g1"]);
+    expect(r.error).toBeUndefined();
+    expect(r.state.fen.startsWith("r3k3/8/8/8/8/8/8/R3K1N1")).toBe(true);
+    expect(r.state.players.white.form).toBe(2);
+    expect(r.state.captured.white).toEqual([]);
+    // Not a used square, not off the back rank.
+    expect(usePowerUp(g, "signing", ["e1"]).error).toMatch(/back rank/);
+    expect(usePowerUp(g, "signing", ["c3"]).error).toMatch(/back rank/);
+    // The rook can't take on a8 this turn.
+    expect(legalMoves(r.state).moves).not.toContain("a1a8");
+    // A knight that would give check is refused.
+    const near = at("8/8/8/8/8/4k3/8/R6K w - - 0 1");
+    expect(usePowerUp(near, "signing", ["d1"]).error).toMatch(/check/);
+    expect(usePowerUp(near, "signing", ["f1"]).error).toMatch(/check/);
+    expect(usePowerUp(near, "signing", ["b1"]).error).toBeUndefined();
+    // Black's back rank is the 8th.
+    const b = at("r3k3/8/8/8/8/8/8/R3K3 b - - 0 1");
+    expect(usePowerUp(b, "signing", ["b8"]).state.fen.startsWith("rn2k3")).toBe(true);
+    // A full back rank blocks it.
+    expect(powerBlocked(at("4k3/8/8/8/8/8/8/RNBQKBNR w - - 0 1"), "signing")).toMatch(/No empty square/);
+  });
   it("Formation Change swaps two pieces, removes castling for a moved rook, never into check", () => {
     const g = at("r3k2r/8/8/8/8/8/8/RN2K2R w KQkq - 0 1");
     const s = usePowerUp(g, "formation-change", ["a1", "b1"]).state;

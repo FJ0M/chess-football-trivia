@@ -91,6 +91,7 @@ export const POWER_SFX: Record<PowerUpId, SfxName> = {
   "golden-boot": "coins",
   "formation-change": "shuffle",
   "super-sub": "subBoard",
+  signing: "subBoard",
   "red-card": "redCard",
   "extra-time": "doubleWhistle",
   "assistants-flag": "scan",

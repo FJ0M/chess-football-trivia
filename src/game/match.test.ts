@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { actorOf, endSound, savable, seasonResult, step, startMatch, shootoutWinner, RESULT_MS_HUMAN, RESULT_MS, KICK_PAUSE_MS, type Action, type Data, type Effect, type Env, type Match } from "./match";
 import { newGame, type PlayerInit } from "./rules";
 import { TIMER_MS, type Card } from "./trivia";
-import { CLUE_MS, type WhoAmI } from "./whoami";
+import type { WhoAmI } from "./whoami";
 import type { Color, GameOptions, GameState, Question } from "./types";
 
 const opts = (o: Partial<GameOptions> = {}): GameOptions => ({ mode: "local", trivia: true, timed: false, chess960: false, position: 518, ...o });
@@ -181,12 +181,16 @@ describe("match engine: Who am I?", () => {
     expect(m.game.fen.startsWith("R7")).toBe(true);
   });
 
-  it("clues come on the timer, and after the fifth it's time up (a knight)", () => {
+  it("no timer: clues wait for Next clue, and after the fifth the player can give up (a knight)", () => {
     let m = run(promo(), [[{ type: "move", uci: "a7a8q" }, 0]]).m;
-    for (let k = 1; k <= 4; k++) m = run(m, [[{ type: "tick", dt: 200 }, k * CLUE_MS]]).m;
+    m = run(m, [[{ type: "tick", dt: 200 }, 10 * 60_000]]).m;
+    expect(m.phase).toMatchObject({ kind: "whoami", clues: 1 });
+    for (let k = 1; k <= 4; k++) m = run(m, [{ type: "next-clue" }]).m;
     expect(m.phase).toMatchObject({ kind: "whoami", clues: 5 });
-    m = run(m, [[{ type: "tick", dt: 200 }, 5 * CLUE_MS]]).m;
-    expect(m.phase).toMatchObject({ kind: "result", correct: false, title: "Time's up!" });
+    m = run(m, [[{ type: "tick", dt: 200 }, 20 * 60_000]]).m;
+    expect(m.phase).toMatchObject({ kind: "whoami", clues: 5 });
+    m = run(m, [{ type: "next-clue" }]).m;
+    expect(m.phase).toMatchObject({ kind: "result", correct: false, title: "Ryan gave up" });
     expect(m.game.fen.startsWith("N7")).toBe(true);
   });
 

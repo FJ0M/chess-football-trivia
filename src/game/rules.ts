@@ -690,7 +690,7 @@ export function comebackShift(state: GameState, color: Color): -1 | 0 {
 }
 
 /** After using one of these, your move that turn can't capture (Freddie, 2026-11-09). */
-export const NO_CAPTURE_AFTER: readonly PowerUpId[] = ["formation-change", "tactical-foul", "super-sub", "substitution"];
+export const NO_CAPTURE_AFTER: readonly PowerUpId[] = ["formation-change", "tactical-foul", "super-sub", "substitution", "signing"];
 
 export function powerCost(state: GameState, color: Color, id: PowerUpId): number {
   // Comeback pricing: 1 Form cheaper when 3+ points down (never below 1).
@@ -721,8 +721,16 @@ export function powerBlocked(state: GameState, id: PowerUpId): string | null {
     return "No quiet move to start with";
   }
   if (id === "substitution" && !state.captured[color].includes("p")) return "No captured pawns to bring back";
+  if (id === "signing" && !emptyBackRank(state.fen, color).length) return "No empty square on your back rank";
   if (id === "golden-boot" && me.goldenBoot) return "Already laced up";
   return null;
+}
+
+/** Empty squares on a side's back rank (where Deadline Day's new knight can go). */
+function emptyBackRank(fen: string, color: Color): Square[] {
+  const board = setupOf(fen).board;
+  const rank = color === "white" ? 0 : 7;
+  return Array.from({ length: 8 }, (_, f) => rank * 8 + f).filter((sq) => !board.get(sq));
 }
 
 function varTarget(state: GameState): number | null {
@@ -754,7 +762,7 @@ export function powerTargets(state: GameState, id: PowerUpId, first?: string): s
       if (p && p.color === color && p.role !== "king") out.push(name);
       continue;
     }
-    if (!p && def.target !== "own-second-rank" && def.target !== "two-own-pieces") continue;
+    if (!p && def.target !== "own-second-rank" && def.target !== "own-back-rank" && def.target !== "two-own-pieces") continue;
     if (!usePowerUp(state, id, targets).error) out.push(name);
   }
   return out;
@@ -865,6 +873,15 @@ export function usePowerUp(state: GameState, id: PowerUpId, targets: string[] = 
       if (!fen) return fail("Can't give check");
       next = { ...next, fen };
       note = `Super-Sub: ${me.name}'s pawn on ${targets[0]} becomes a knight`;
+      break;
+    }
+    case "signing": {
+      if (sq === undefined || piece || squareRank(sq) !== (color === "white" ? 0 : 7)) return fail("Pick an empty square on your back rank");
+      s.board.set(sq, { role: "knight", color });
+      const fen = validFen(s);
+      if (!fen) return fail("Can't give check");
+      next = { ...next, fen };
+      note = `${def.name}! ${me.name} signs a new knight on ${targets[0]}`;
       break;
     }
     case "red-card": {
