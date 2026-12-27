@@ -6,6 +6,7 @@ import type { MatchStats } from "../game/history";
 import type { Color } from "../game/types";
 import type { PushSubscriptionJSON } from "./webpush";
 import type { FeedbackRequest } from "./feedback";
+import type { Saves } from "./transfer";
 import type { CreateReply, CreateRequest, JoinReply, JoinRequest, OnlineKind, RoomInfo, RoomStatus } from "./protocol";
 
 /** The server's address, set when the app is built (see .github/workflows/deploy.yml). Empty: online play is off. */
@@ -116,4 +117,6 @@ export const roomStatus = (g: MyGame) => call<RoomStatus>(`/rooms/${g.id}/status
 export const pushKey = () => call<{ key: string }>("/push-key");
 export const setRoomPush = (g: MyGame, body: { subscription: PushSubscriptionJSON } | { remove: string }) => call<{ ok: true }>(`/rooms/${g.id}/push?token=${encodeURIComponent(g.token)}`, body);
 export const sendFeedback = (req: FeedbackRequest) => call<{ ok: true }>("/feedback", req);
+export const sendSaves = (saves: Saves) => call<{ code: string }>("/transfer", { saves });
+export const fetchSaves = (code: string) => call<{ saves: Saves }>(`/transfer/${code}`);
 export const socketUrl = (g: MyGame) => `${SERVER.replace(/^http/, "ws")}/rooms/${g.id}/ws?token=${encodeURIComponent(g.token)}`;

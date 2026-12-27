@@ -1,4 +1,4 @@
-name: Deploy to GitHub Pages
+name: Deploy
 
 on:
   push:
@@ -43,12 +43,19 @@ jobs:
         run: |
           npx wrangler deploy | tee deploy.log
           echo "url=$(grep -o 'https://[a-z0-9.-]*workers\.dev' deploy.log | head -1)" >> "$GITHUB_OUTPUT"
+  # The game: Cloudflare Pages (the project "theythinkitscheckmate", made on the first run) is its home.
+  # The copy at the old GitHub Pages address asks players to move their saves there, but only once
+  # the new address is up: until then (no Pages permission on the token, say) it stays the full game.
   build:
     needs: server
     runs-on: ubuntu-latest
     env:
       # Where the app finds the online server (empty: online play is off).
       VITE_ONLINE_URL: ${{ needs.server.outputs.url }}
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      WRANGLER_SEND_METRICS: "false"
+      PAGES_PROJECT: theythinkitscheckmate
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -58,6 +65,27 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run build
+      - id: pages
+        if: env.CLOUDFLARE_API_TOKEN != ''
+        continue-on-error: true
+        run: |
+          npm ci --prefix server
+          wrangler=server/node_modules/.bin/wrangler
+          $wrangler pages project create "$PAGES_PROJECT" --production-branch=main || true
+          $wrangler pages deploy dist --project-name="$PAGES_PROJECT" --branch=main --commit-dirty=true
+          # The project's address (pages.dev names are first come, first served, so ask rather than assume).
+          sub=$(curl -fsS -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+            "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects/$PAGES_PROJECT" | jq -r .result.subdomain)
+          test -n "$sub" && test "$sub" != null
+          for i in 1 2 3 4 5 6; do curl -fsS -o /dev/null "https://$sub/" && break; sleep 20; done
+          curl -fsS -o /dev/null "https://$sub/"
+          echo "url=https://$sub/" >> "$GITHUB_OUTPUT"
+          echo "The game is at https://$sub/" >> "$GITHUB_STEP_SUMMARY"
+      - name: Build the copy for the old address
+        env:
+          BASE_PATH: /chess-football-trivia/
+          VITE_MOVED_TO: ${{ steps.pages.outputs.url }}
+        run: rm -rf dist && npx vite build
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

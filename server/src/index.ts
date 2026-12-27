@@ -10,6 +10,7 @@
 //   POST /rooms/:id/push?token=     your-move notifications for this seat: { subscription } or { remove: endpoint }
 //   GET  /push-key                  the server's public key, for phones subscribing to notifications
 //   /feedback                       players' feedback and the private inbox (see feedback.ts)
+//   /transfer                       moving saves to the game's new address (see transfer.ts)
 
 import { DurableObject } from "cloudflare:workers";
 import { Host, randomToken, type Content, type Notice, type Out, type RoomState } from "../../src/online/host";
@@ -22,6 +23,8 @@ import { CLUBS } from "../../src/game/clubs";
 import { randomPosition } from "../../src/game/chess960";
 import { handleFeedback, KEEP_FEEDBACK, PER_HOUR, type FeedbackStore } from "./feedback";
 import type { FeedbackEntry } from "../../src/online/feedback";
+import { handleTransfer, type TransferStore } from "./transfer";
+import { chunk, KEEP_TRANSFER_MS, makeCode, TRANSFERS_PER_HOUR } from "../../src/online/transfer";
 import questionsJson from "../../data/questions.json";
 import whoamiJson from "../../data/whoami.json";
 
@@ -77,6 +80,7 @@ export default {
     const parts = url.pathname.split("/").filter(Boolean);
     if (parts[0] === "push-key") return json({ key: (await vapidKeys(env)).publicKey });
     if (parts[0] === "feedback" && !parts[1]) return handleFeedback(request, url, env.LEDGER.get(env.LEDGER.idFromName("feedback")), env.FEEDBACK_KEY_HASH, json);
+    if (parts[0] === "transfer" && !parts[2]) return handleTransfer(request, parts[1], env.LEDGER.get(env.LEDGER.idFromName("transfers")), json);
     if (parts[0] !== "rooms") return json({ ok: true, name: "They Think It's Checkmate… online" });
     let id = parts[1];
     if (!id) {
@@ -389,7 +393,7 @@ export class Room extends DurableObject<Env> {
 }
 
 /** Things kept once for the whole server: the notification keys, each pair of players' running score, and players' feedback. */
-export class Ledger extends DurableObject<Env> implements FeedbackStore {
+export class Ledger extends DurableObject<Env> implements FeedbackStore, TransferStore {
   async tally(key: string): Promise<Tally | null> {
     return (await this.ctx.storage.get<Tally>(`h2h:${key}`)) ?? null;
   }
@@ -427,5 +431,41 @@ export class Ledger extends DurableObject<Env> implements FeedbackStore {
   }
   async deleteFeedback(id: string): Promise<void> {
     await this.ctx.storage.delete(`fb:${id}`);
+  }
+
+  /** Saves are kept in parts: "txh:CODE" says when and how many, "txp:CODE:0"... hold the text. */
+  async putTransfer(text: string, who: string): Promise<string | null> {
+    const at = Date.now();
+    const hour = Math.floor(at / 3600_000);
+    const rateKey = `txr:${who}`;
+    const rate = await this.ctx.storage.get<{ hour: number; n: number }>(rateKey);
+    const n = rate?.hour === hour ? rate.n : 0;
+    if (n >= TRANSFERS_PER_HOUR) return null;
+    await this.dropOldTransfers(at);
+    await this.ctx.storage.put(rateKey, { hour, n: n + 1 });
+    const code = makeCode();
+    const parts = chunk(text, 300_000);
+    const entries: Record<string, unknown> = { [`txh:${code}`]: { at, n: parts.length } };
+    parts.forEach((p, i) => { entries[`txp:${code}:${i}`] = p; });
+    await this.ctx.storage.put(entries);
+    return code;
+  }
+  async getTransfer(code: string): Promise<string | null> {
+    const head = await this.ctx.storage.get<{ at: number; n: number }>(`txh:${code}`);
+    if (!head || Date.now() - head.at > KEEP_TRANSFER_MS) return null;
+    const keys = Array.from({ length: head.n }, (_, i) => `txp:${code}:${i}`);
+    const got = await this.ctx.storage.get<string>(keys);
+    return keys.map((k) => got.get(k) ?? "").join("");
+  }
+  /** Codes past their 30 days, and older hours' rate counts, are deleted when a new code is made. */
+  private async dropOldTransfers(now: number) {
+    const gone: string[] = [];
+    for (const [k, v] of await this.ctx.storage.list<{ at: number; n: number }>({ prefix: "txh:" })) {
+      if (now - v.at > KEEP_TRANSFER_MS) gone.push(k, ...Array.from({ length: v.n }, (_, i) => `txp:${k.slice(4)}:${i}`));
+    }
+    for (const [k, v] of await this.ctx.storage.list<{ hour: number }>({ prefix: "txr:" })) {
+      if (v.hour !== Math.floor(now / 3600_000)) gone.push(k);
+    }
+    for (let i = 0; i < gone.length; i += 128) await this.ctx.storage.delete(gone.slice(i, i + 128));
   }
 }

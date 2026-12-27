@@ -991,3 +991,11 @@ button.htp-power:focus-visible, .htp-close:focus-visible { outline: 3px solid #1
 .feedback-error { margin: 0; color: #c4302b; font-size: 14px; }
 .feedback-sent { margin: 8px 0 16px; font-size: 17px; }
 .sheet .feedback-btn { justify-self: start; margin-top: 4px; }
+
+/* The game's move to a new address (MoveSheets.tsx). */
+.moved p { margin: 0; }
+.move-code-label { font-size: 13px; color: var(--sheet-muted); }
+.move-code { font-family: "Permanent Marker", "Kalam", cursive; font-size: 34px; letter-spacing: 3px; text-align: center; user-select: all; -webkit-user-select: all; }
+.move-go { display: block; text-align: center; text-decoration: none; }
+.move-steps { margin: 0; padding-left: 20px; display: grid; gap: 4px; font-size: 14px; }
+.bring-saves input { text-transform: uppercase; letter-spacing: 2px; }
