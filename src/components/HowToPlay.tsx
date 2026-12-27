@@ -29,7 +29,7 @@ export function RulesScreen({ onBack }: { onBack: () => void }) {
       <ol className="htp-flow" aria-label="A turn">
         <li><span className="htp-big">♞</span><b>Move</b><small>Normal chess</small></li>
         <li><span className="htp-big htp-q">?</span><b>Answer</b><small>Some moves ask a question</small></li>
-        <li><span className="htp-big"><PowerIcon id="golden-boot" className="htp-ic" /></span><b>Spend</b><small>Right answers earn Form</small></li>
+        <li><span className="htp-big"><PowerIcon id="pressing" className="htp-ic" /></span><b>Spend</b><small>Right answers earn Form</small></li>
       </ol>
 
       <h3>What asks a question</h3>

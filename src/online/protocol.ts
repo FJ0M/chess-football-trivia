@@ -63,7 +63,7 @@ export interface RoomStatus {
 
 export type ClientMessage =
   | { t: "act"; a: Action }
-  /** The engine on this phone answered a Manager's Tip or Scout Report. */
+  /** The engine on this phone answered a Manager's Tip. */
   | { t: "lookup"; best: string | null | "error" }
   /** Offer a draw, or answer your mate's offer. */
   | { t: "draw"; op: "offer" | "accept" | "decline" }
@@ -124,7 +124,7 @@ export function fromSide(t: Tally | null, you: string, them: string): HeadToHead
 
 export type ServerMessage =
   | { t: "state"; view: View; fx: Effect[] }
-  /** Your Manager's Tip or Scout Report: ask the engine on your phone. */
+  /** Your Manager's Tip: ask the engine on your phone. */
   | { t: "lookup"; e: Extract<Effect, { kind: "lookup" }> }
   | { t: "error"; message: string }
   | { t: "pong" };

@@ -235,7 +235,7 @@ export function useGame(setup: SetupChoice, play: (s: SfxName) => void, paused =
       if (!still()) return;
       let g = live().game;
       let managersTip = false;
-      const available = POWER_UPS.filter((d) => !powerBlocked(g, d.id) && d.id !== "scout-report" && d.id !== "assistants-flag")
+      const available = POWER_UPS.filter((d) => !powerBlocked(g, d.id))
         .map((d) => ({ id: d.id, cost: powerCost(g, color, d.id) }));
       if (available.length) {
         const choice = await bot.choosePowerUp({

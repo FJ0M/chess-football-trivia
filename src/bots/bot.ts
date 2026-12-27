@@ -1,9 +1,9 @@
 import type { Analyser } from "./engine";
 import { legalMoves, moveFeatures, normaliseUci, pickMove, positionFromFen, type Rng } from "./movePicker";
 import { BOT_PROFILES } from "./profiles";
-import { FORM_CP, planPowerUp } from "./planner";
+import { planPowerUp } from "./planner";
 import { Talker } from "./talk";
-import { answerQuestion, chooseCard, expectedQuestionForm } from "./trivia";
+import { answerQuestion, chooseCard } from "./trivia";
 import type {
   AnswerRequest,
   AnswerResult,
@@ -55,7 +55,7 @@ export type PowerUpRules = (
   req: PowerUpRequest,
   rng: Rng,
   lastMoveLossCp: number,
-  ctx: { bootForm?: number },
+  ctx: Record<string, never>,
 ) => PowerUpChoice | null;
 
 export function createBotWith(
@@ -145,9 +145,7 @@ export function createBotWith(
       const swing = expectedCp !== null && evalCp !== undefined ? expectedCp - evalCp : 0;
       const drop = req.lastMoveEvalDrop ?? Math.max(lastLossCp, swing);
       const full = { ...req, evalCp, lastMoveEvalDrop: drop };
-      // Golden Boot doubles the next right answer, so it's worth about one question's Form.
-      const bootForm = expectedQuestionForm(trivia);
-      const fallback = () => powerUpRules?.(profile, full, rng, lastLossCp, { bootForm }) ?? null;
+      const fallback = () => powerUpRules?.(profile, full, rng, lastLossCp, {}) ?? null;
       if (!req.options) return fallback();
 
       // The game gave us every option: try them all with the engine and buy the best value.
@@ -158,8 +156,6 @@ export function createBotWith(
       const tip = cost("managers-tip");
       const mistakes = Math.min(1, chess.blunderRate * 2 + chess.temperatureCp / 200);
       if (tip !== undefined && onlyMoveGap > 0) extra.push({ id: "managers-tip", gainCp: Math.round(onlyMoveGap * mistakes), cost: tip });
-      const boot = cost("golden-boot");
-      if (boot !== undefined) extra.push({ id: "golden-boot", gainCp: Math.round(bootForm * FORM_CP), cost: boot });
       try {
         const planned = await planPowerUp(engine, profile, chess, { form: req.form, base: req.options.base, options: req.options.options }, rng, extra);
         return planned?.choice ?? null;

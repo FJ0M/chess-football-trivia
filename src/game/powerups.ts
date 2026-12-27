@@ -33,9 +33,6 @@ export interface PowerUpDef {
   stars: 1 | 2 | 3 | 4 | 5;
 }
 
-/** Golden Boot multiplies the next right answer's own Form (not its bonuses) by this. */
-export const GOLDEN_BOOT_MULTIPLIER = 2;
-
 export const POWER_UPS: PowerUpDef[] = [
   { id: "fergie-time", name: "Fergie Time", kind: "football", cost: 2, cooldown: 8, stars: 2, effect: "Adds a tenth of your starting time to your clock", target: "none", timedOnly: true },
   { id: "tactical-foul", name: "Tactical Foul", kind: "football", cost: 5, cooldown: 10, stars: 2, effect: "Freeze one enemy piece for their next turn", rule: "Not the king, the queen, or a piece giving check. Your move this turn can't capture", target: "enemy-piece" },
@@ -43,15 +40,14 @@ export const POWER_UPS: PowerUpDef[] = [
   { id: "var-review", name: "VAR Review", kind: "chess", cost: 6, cooldown: 15, stars: 5, effect: "Undo your last move and the opponent's reply", rule: "Form, cooldowns, streaks and freezes go back too, and the cost comes out of the Form you had before that move", target: "none" },
   { id: "counter-attack", name: "Counter-Attack", kind: "chess", cost: 3, cooldown: 8, stars: 1, effect: "One pawn moves two squares from anywhere", rule: "Path must be clear; can't reach the 7th rank or skip past an enemy pawn", target: "own-pawn" },
   { id: "substitution", name: "Back from Injury", kind: "chess", cost: 4, cooldown: 12, stars: 3, effect: "Bring a captured pawn back on your 2nd rank", rule: "Your move this turn can't capture", target: "own-second-rank" },
-  { id: "golden-boot", name: "Golden Boot", kind: "football", cost: 2, cooldown: 8, stars: 1, effect: "Your next right answer earns double Form", rule: "Doubles the question's own Form, not the bonuses. Lasts until you get one right", target: "none" },
   { id: "formation-change", name: "Formation Change", kind: "chess", cost: 6, cooldown: 12, stars: 2, effect: "Swap two of your pieces (not the king)", rule: "Not while in check, not a frozen piece, no pawn past its 5th rank, and can't give check. Your move this turn can't capture", target: "two-own-pieces" },
   { id: "super-sub", name: "Super-Sub", kind: "football", cost: 7, cooldown: 15, stars: 4, effect: "Upgrade a pawn to a knight", rule: "Your move this turn can't capture", target: "own-pawn" },
-  // Deadline Day (Freddie, 2026-12-26): a brand-new knight for 10 Form. Name and piece still to be confirmed.
-  { id: "signing", name: "Deadline Day", kind: "football", cost: 10, cooldown: 20, stars: 5, effect: "Sign a new knight onto an empty square on your back rank", rule: "It can't land giving check, and your move this turn can't capture", target: "own-back-rank" },
+  // Deadline Day (Freddie, 2026-12-26): a brand-new piece for 10 Form. A bishop since Ryan's feedback (2026-12-27).
+  { id: "signing", name: "Deadline Day", kind: "football", cost: 10, cooldown: 20, stars: 5, effect: "Sign a new bishop onto an empty square on your back rank", rule: "It can't land giving check, and your move this turn can't capture", target: "own-back-rank" },
   { id: "red-card", name: "Red Card", kind: "football", cost: 5, cooldown: 15, stars: 3, effect: "Send off one enemy pawn", rule: "Not a pawn on its 6th or 7th rank", target: "enemy-pawn" },
+  // Pressing (Ryan's idea, 2026-12-27). It lifts when they're in check or have no backward move, so it can never cause a mate or stalemate.
+  { id: "pressing", name: "Pressing", kind: "football", cost: 6, cooldown: 14, stars: 4, effect: "On their next turn, the opponent can only move pieces backwards", rule: "Lifted if they're in check or have no backward move. Your move this turn can't capture", target: "none" },
   { id: "extra-time", name: "Extra Time", kind: "chess", cost: 6, cooldown: 14, stars: 3, effect: "The piece you move gets a second move this turn", rule: "Neither move can capture, and the second can't give check", target: "none" },
-  { id: "assistants-flag", name: "Video Analysis", kind: "hint", cost: 1, cooldown: 3, stars: 1, effect: "Shows every square the opponent attacks", target: "none" },
-  { id: "scout-report", name: "Scout Report", kind: "hint", cost: 2, cooldown: 4, stars: 1, effect: "Shows the piece the opponent will most likely move next", target: "none", engine: true },
   { id: "managers-tip", name: "Manager's Tip", kind: "hint", cost: 4, cooldown: 10, stars: 2, effect: "Shows the best move", target: "none", engine: true },
 ];
 

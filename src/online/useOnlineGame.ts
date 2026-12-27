@@ -51,7 +51,7 @@ export function useOnlineGame(entry: MyGame, play: (s: SfxName) => void): { g: M
     else setError("Not connected: trying again…");
   }, []);
 
-  // The engine (for Manager's Tip, Scout Report and the commentator) runs on the phone.
+  // The engine (for Manager's Tip and the commentator) runs on the phone.
   useEffect(() => { loadBots().then((m) => { modRef.current = m; setMod(m); }, () => {}); }, []);
 
   // ------------------------------------------------------------ the socket

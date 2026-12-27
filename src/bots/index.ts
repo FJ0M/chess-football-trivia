@@ -21,7 +21,7 @@ export function createBot(id: BotId, engine?: Analyser): Bot {
 
 /**
  * Stockfish's best move for the side to move (UCI, chessops convention), for
- * Manager's Tip and Scout Report. Returns null if there is no legal move.
+ * Manager's Tip. Returns null if there is no legal move.
  */
 export async function bestMove(fen: string, chess960 = false, depth = 14, searchMoves?: string[]): Promise<string | null> {
   const pos = positionFromFen(fen);

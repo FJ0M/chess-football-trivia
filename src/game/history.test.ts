@@ -34,9 +34,9 @@ describe("game history", () => {
 
   it("marks a game where you used Manager's Tip or VAR Review as assisted", () => {
     const stats = emptyStats();
-    stats.feats!.white.powerUps = ["golden-boot"];
+    stats.feats!.white.powerUps = ["pressing"];
     expect(entryFor(game("bot", { kind: "checkmate", winner: "white" }), stats, "medium")!.assisted).toBeUndefined();
-    stats.feats!.white.powerUps = ["golden-boot", "managers-tip"];
+    stats.feats!.white.powerUps = ["pressing", "managers-tip"];
     expect(entryFor(game("bot", { kind: "checkmate", winner: "white" }), stats, "medium")!.assisted).toBe(true);
     // The bot's own use doesn't count against you.
     const botOnly = emptyStats();

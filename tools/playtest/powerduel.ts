@@ -43,7 +43,7 @@ async function play(sides: Record<Color, Side>, rng: () => number) {
     const side = sides[color];
     if (ply === 40) edgeAt20 = materialEdge(g, "white");
     if (g.step === "normal") {
-      const available = POWER_UPS.filter((d) => !powerBlocked(g, d.id) && d.id !== "scout-report" && d.id !== "assistants-flag" && d.id !== side.ban)
+      const available = POWER_UPS.filter((d) => !powerBlocked(g, d.id) && d.id !== side.ban)
         .map((d) => ({ id: d.id, cost: powerCost(g, color, d.id) }));
       if (available.length) {
         const t0 = Date.now();

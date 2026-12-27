@@ -31,7 +31,6 @@ const STANDARD = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";
 const POWER_UPS: Record<string, { cost: number; cooldown: number }> = {
   "tactical-foul": { cost: 5, cooldown: 10 },
   "var-review": { cost: 6, cooldown: 15 },
-  "golden-boot": { cost: 2, cooldown: 8 },
   "managers-tip": { cost: 4, cooldown: 10 },
   "super-sub": { cost: 7, cooldown: 15 },
   "red-card": { cost: 5, cooldown: 15 },
@@ -84,7 +83,7 @@ async function makeFullPlayer(name: string, seed: number): Promise<FullPlayer> {
   const profile: BotProfile = {
     ...base,
     // A neutral spender for custom players; real bots keep their own habits.
-    ...(name.includes("+") ? { favouritePowerUps: ["tactical-foul", "red-card", "golden-boot", "super-sub", "extra-time", "managers-tip"], saveFor: undefined } : {}),
+    ...(name.includes("+") ? { favouritePowerUps: ["tactical-foul", "red-card", "super-sub", "extra-time", "managers-tip"], saveFor: undefined } : {}),
     club: "test-club",
     trivia,
   };
@@ -98,8 +97,6 @@ interface Side {
   streak: number;
   cooldown: Record<string, number>;
   frozen: Square | null;
-  /** Golden Boot laced up: the next right answer's Form is doubled. */
-  goldenBoot: boolean;
   skipNext: boolean;
   lastEval: number;
   stats: { questions: number; right: number; formEarned: number; powerUps: Record<string, number> };
@@ -111,7 +108,6 @@ const newSide = (): Side => ({
   streak: 0,
   cooldown: Object.fromEntries(Object.entries(POWER_UPS).map(([k, v]) => [k, v.cooldown])),
   frozen: null,
-  goldenBoot: false,
   skipNext: false,
   lastEval: 0,
   stats: { questions: 0, right: 0, formEarned: 0, powerUps: {} },
@@ -236,8 +232,6 @@ export async function playFullGame(white: FullPlayer, black: FullPlayer, startFe
       side.streak++;
       const base = REWARD[pick.puskas ? "puskas" : card.difficulty];
       let n = base * (bonus ? 2 : 1);
-      // Golden Boot: the question's own Form again, once.
-      if (side.goldenBoot) { n += base; side.goldenBoot = false; }
       if (ans.delayMs < 5000 && (pick.puskas || card.difficulty === "hard")) n++;
       if (side.streak % 3 === 0) n += 2;
       award(side, n);
@@ -309,9 +303,6 @@ export async function playFullGame(white: FullPlayer, black: FullPlayer, startFe
             break;
           case "managers-tip":
             tip = true;
-            break;
-          case "golden-boot":
-            side.goldenBoot = true;
             break;
           case "extra-time":
             extraTime = true;

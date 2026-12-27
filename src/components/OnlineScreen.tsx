@@ -199,7 +199,7 @@ function NewMatch({ onOpen, onBack }: { onOpen: (g: MyGame) => void; onBack: () 
           <button type="button" className="ghost" onClick={() => setPosition(randomPosition())}>Reroll</button>
         </div>
       )}
-      {trivia && <p className="fine">Online, "Who am I?" has a timer: a new clue every 15 seconds.</p>}
+      {trivia && <p className="fine">Online, "Who am I?" has a timer: a new clue every minute.</p>}
       {error && <p className="why" role="alert">{error}</p>}
       <button type="button" className="kickoff" onClick={create} disabled={busy}>{busy ? "Making the link…" : "Get the invite link"}</button>
     </section>

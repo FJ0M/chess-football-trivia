@@ -62,9 +62,8 @@ export function answerQuestion(profile: BotProfile, skill: TriviaSkill, req: Ans
 const CARD_FORM: Record<"easy" | "medium" | "hard", number> = { easy: 1, medium: 2, hard: 3 };
 
 /**
- * The Form a bot expects from its next question, before bonuses. This is what Golden Boot
- * (double the next right answer's Form) is worth to it: a weak quizzer waits longer for the
- * right answer, which counts against it.
+ * The Form a bot expects from its next question, before bonuses: a weak quizzer waits longer
+ * for the right answer, which counts against it.
  */
 export function expectedQuestionForm(skill: TriviaSkill): number {
   const w = skill.cardWeights;

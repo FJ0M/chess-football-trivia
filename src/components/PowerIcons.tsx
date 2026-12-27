@@ -60,13 +60,6 @@ const ICONS: Record<string, ReactNode> = {
       <path d="M16 4v15M12 15l4 4 4-4" />
     </>
   ),
-  // A football boot.
-  "golden-boot": (
-    <>
-      <path d="M5 3.5h5.5v6.5c3 .5 6.5 1.2 8.8 3 1.2.9 1.7 2 1.7 3.5H4c-.6 0-1-.4-1-1z" />
-      <path d="M6 16.5v2.5M10 16.5v2.5M15 16.5v2.5M19 16.5v2.5M10.5 11.5l1.5-1.5M13 12l1.5-1.5" />
-    </>
-  ),
   // Two players swapping places.
   "formation-change": (
     <>
@@ -97,26 +90,16 @@ const ICONS: Record<string, ReactNode> = {
       <path d="M19.5 2v6M16.5 5h6" />
     </>
   ),
+  // Pressing: two chevrons pushing the opponent back onto their own line.
+  pressing: (
+    <>
+      <path d="M5 4l7 6 7-6M5 10l7 6 7-6M4 20.5h16" />
+    </>
+  ),
   // Fast-forward: one piece moves twice in one turn.
   "extra-time": (
     <>
       <path d="M3 6l8 6-8 6zM12 6l8 6-8 6z" />
-    </>
-  ),
-  // The linesman's chequered flag.
-  "assistants-flag": (
-    <>
-      <path d="M6 21V3" />
-      <path d="M6 4h12v9H6z" />
-      <path d="M6 4h4v3H6zM14 4h4v3h-4zM10 7h4v3h-4zM6 10h4v3H6zM14 10h4v3h-4z" style={F} />
-    </>
-  ),
-  // Binoculars.
-  "scout-report": (
-    <>
-      <circle cx="6.5" cy="15" r="3.5" />
-      <circle cx="17.5" cy="15" r="3.5" />
-      <path d="M10 14.5h4M4 12.5l2-7h3l1 6M20 12.5l-2-7h-3l-1 6" />
     </>
   ),
   // A tactics clipboard with an arrow.
