@@ -4,7 +4,46 @@ import { positionCheck } from "../game/match";
 import { turnOf } from "../game/rules";
 import type { Color, GameState } from "../game/types";
 
-export const GLYPH: Record<string, string> = { k: "♚", q: "♛", r: "♜", b: "♝", n: "♞", p: "♟" };
+
+// The pieces are drawn, not typed: the chess characters (♚ ♛ …) come out in a different font, size and
+// even colour on each device (a tablet showed every piece black, phones every piece white: Freddie,
+// 2026-12-27), so the board uses these shapes instead. Fill is currentColor, outline is --pstroke.
+const BASE = "M9 39.5h27v-4h-27z M12 35.5v-3h21v3z";
+const SHAPES: Record<string, string[]> = {
+  p: [
+    "M22.5 6.5a5.5 5.5 0 0 1 3.4 9.8h2.1v3h-3c0 5 2.5 9 6.5 13h-18c4-4 6.5-8 6.5-13h-3v-3h2.1a5.5 5.5 0 0 1 3.4-9.8z",
+    "M10 39.5h25v-4c0-1.6-1.4-3-3-3h-19c-1.6 0-3 1.4-3 3z",
+  ],
+  r: [BASE, "M14 32.5l1.5-15.5h14l1.5 15.5z M12.5 17v-8h4.5v3.5h3.5v-3.5h4v3.5h3.5v-3.5h4.5v8z"],
+  b: [
+    BASE,
+    "M15.5 32.5c-3-6-2-13.5 7-20.5c9 7 10 14.5 7 20.5z M25.5 16.5l-4.5 7.5l2 1.2l4.5-7.5z",
+    "M25 9.5a2.5 2.5 0 1 1-5 0a2.5 2.5 0 1 1 5 0z",
+  ],
+  n: [
+    BASE,
+    "M13 32.5c0-6.5 4.5-9.5 7.5-13c-3 1-6 2-8 4c-2 .8-4-.8-3.5-3c1.5-4 5.5-8 8-11l-.5-4l3 2.5l1.5-3l2 3.5c7 1 11.5 7.5 10.5 24z M19.6 14.5a1.3 1.3 0 1 0-2.6 0a1.3 1.3 0 1 0 2.6 0z",
+  ],
+  q: [
+    BASE,
+    "M12 32.5l-3.5-18l6.5 9.5l.5-12.5l4.5 12l2.5-13.5l2.5 13.5l4.5-12l.5 12.5l6.5-9.5l-3.5 18z",
+    "M10.7 12.5a2.2 2.2 0 1 1-4.4 0a2.2 2.2 0 1 1 4.4 0z M17.7 10.5a2.2 2.2 0 1 1-4.4 0a2.2 2.2 0 1 1 4.4 0z M24.7 8.5a2.2 2.2 0 1 1-4.4 0a2.2 2.2 0 1 1 4.4 0z M31.7 10.5a2.2 2.2 0 1 1-4.4 0a2.2 2.2 0 1 1 4.4 0z M38.7 12.5a2.2 2.2 0 1 1-4.4 0a2.2 2.2 0 1 1 4.4 0z",
+  ],
+  k: [
+    BASE,
+    "M12.5 32.5c-4.5-6.5-4.5-14 1.5-15.5c4-1 7 2.5 8.5 6c1.5-3.5 4.5-7 8.5-6c6 1.5 6 9 1.5 15.5z",
+    "M19.5 21c0-3 1.3-5 3-5.5c1.7.5 3 2.5 3 5.5l-3 4z M21.2 4h2.6v10h-2.6z M18 6.8h9v2.6h-9z",
+  ],
+};
+
+/** One chess piece, drawn. Sized by the font size (1em), coloured by the CSS around it (see .pc in themes.css). */
+export function PieceArt({ role }: { role: string }) {
+  return (
+    <svg className="pcs" viewBox="0 0 45 45" aria-hidden="true" focusable="false">
+      {(SHAPES[role] ?? SHAPES.p).map((d, i) => <path key={i} d={d} />)}
+    </svg>
+  );
+}
 export const FILES = "abcdefgh";
 
 /** The square of the king in check (the side to move's), or null. */

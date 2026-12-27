@@ -315,7 +315,7 @@ describe("power-ups", () => {
     g = move(g, "e2e4");
     g = move(g, "e7e5");
     g = { ...g, players: { ...g.players, white: { ...g.players.white, form: 12 } } };
-    expect(powerBlocked(g, "var-review")).toMatch(/from before that move/);
+    expect(powerBlocked(g, "var-review")).toMatch(/Before your last move you had 2 Form\. VAR costs 6/);
   });
   it("Counter-Attack lets a pawn move two squares from anywhere, but not onto the 7th rank or past an enemy pawn", () => {
     const g = at("4k3/8/8/8/3P4/8/8/4K3 w - - 0 1");
@@ -433,6 +433,29 @@ describe("power-ups", () => {
     expect(legalMoves(g).moves).not.toContain("e4d5");
     expect(legalMoves(g).moves).toContain("e4e5");
     expect(powerBlocked(at("4k3/8/8/8/8/8/8/4K3 w - - 0 1"), "extra-time")).toBeNull();
+  });
+  it("Red Card: your move that turn can't capture (sending off a pawn, then taking what it guarded, was too strong)", () => {
+    const g = at("4k3/8/p7/1r6/8/8/8/1R2K3 w - - 0 1");
+    const sent = usePowerUp(g, "red-card", ["a6"]).state;
+    expect(legalMoves(sent).moves).not.toContain("b1b5");
+    expect(legalMoves(sent).moves).toContain("b1b4");
+  });
+  it("No power-up limits: captures straight after a power-up, and Extra Time's moves can capture and check", () => {
+    const g = at("4k3/8/p7/1r6/8/8/8/1R2K3 w - - 0 1", { noLimits: true });
+    expect(legalMoves(usePowerUp(g, "red-card", ["a6"]).state).moves).toContain("b1b5");
+    let et = at("4k3/8/8/3p4/4P3/8/8/4K3 w - - 0 1", { noLimits: true });
+    et = usePowerUp(et, "extra-time").state;
+    expect(legalMoves(et).moves).toContain("e4d5");
+    // The second move may give check.
+    let two = at("3k4/8/8/8/8/8/8/R3K3 w - - 0 1", { noLimits: true });
+    two = usePowerUp(two, "extra-time").state;
+    two = move(two, "a1a2");
+    expect(two.step).toBe("extra-time");
+    expect(legalMoves(two).moves).toContain("a2d2");
+    // Placing a piece that gives check is still refused: it's still your move, so the king could be taken.
+    const sign = at("7k/8/8/8/8/8/8/4K3 w - - 0 1", { noLimits: true });
+    expect(powerTargets(sign, "signing")).not.toContain("a1");
+    expect(powerTargets(sign, "signing")).toContain("b1");
   });
   it("Extra Time gives a second, quiet move", () => {
     let g = at("4k3/pppppppp/8/8/8/8/PPPPPPPP/4K3 w - - 0 1");

@@ -335,7 +335,9 @@ export function legalMoves(state: GameState): MoveFilter {
   const extraFrom = state.step === "extra-time" && state.lastMove ? state.lastMove[1] : null;
   // Extra Time: the first move can't capture either (it may give check, which cancels the second move).
   // Formation Change, Tactical Foul, Super-Sub and Back from Injury: no capture on the turn you use one.
-  const noCapture = restricted || state.extraTimePending || (!!state.powerUsedId && NO_CAPTURE_AFTER.includes(state.powerUsedId));
+  // "No power-up limits" lifts all of these (the extra move still can't check if that would be illegal).
+  const free = !!state.options.noLimits;
+  const noCapture = !free && (restricted || state.extraTimePending || (!!state.powerUsedId && NO_CAPTURE_AFTER.includes(state.powerUsedId)));
   const bus = state.parkTheBus === opposite(turn) ? state.parkTheBus : null;
   const busRanks = bus === "white" ? [0, 1] : bus === "black" ? [6, 7] : [];
 
@@ -347,7 +349,7 @@ export function legalMoves(state: GameState): MoveFilter {
     const cap = capturedSquare(setup, m);
     if (cap !== null && busRanks.includes(squareRank(cap))) return false;
     if (noCapture && cap !== null) return false;
-    if (restricted && givesCheck(fen, m)) return false;
+    if (restricted && !free && givesCheck(fen, m)) return false;
     return true;
   };
   let filtered = raw.filter(ok).map(makeUci);
@@ -659,7 +661,7 @@ export function finishTurn(state: GameState): TurnInfo {
       if (flipped) {
         const candidate: GameState = { ...next, fen: flipped, step: "extra-time" };
         if (legalMoves(candidate).moves.length) {
-          notes.push(`Extra Time: ${state.players[mover].name} moves the same piece again (no captures or checks)`);
+          notes.push(`Extra Time: ${state.players[mover].name} moves the same piece again${state.options.noLimits ? "" : " (no captures or checks)"}`);
           return { state: candidate, notes };
         }
       }
@@ -702,8 +704,11 @@ export function comebackShift(state: GameState, color: Color): -1 | 0 {
   return materialEdge(state, color) <= -COMEBACK_EDGE ? -1 : 0;
 }
 
-/** After using one of these, your move that turn can't capture (Freddie, 2026-11-09). */
-export const NO_CAPTURE_AFTER: readonly PowerUpId[] = ["formation-change", "tactical-foul", "super-sub", "substitution", "signing", "pressing"];
+/**
+ * After using one of these, your move that turn can't capture (Freddie, 2026-11-09). Red Card joined on
+ * 2026-12-27: sending off a pawn and then taking a rook with the piece it was guarding was too strong.
+ */
+export const NO_CAPTURE_AFTER: readonly PowerUpId[] = ["formation-change", "tactical-foul", "super-sub", "substitution", "signing", "pressing", "red-card"];
 
 export function powerCost(state: GameState, color: Color, id: PowerUpId): number {
   // Comeback pricing: 1 Form cheaper when 3+ points down (never below 1).
@@ -728,9 +733,10 @@ export function powerBlocked(state: GameState, id: PowerUpId): string | null {
     const i = varTarget(state);
     if (i === null) return "Nothing to review yet";
     // The cost comes out of the Form you had before the move being reviewed.
-    if (state.snapshots[i].snap.players[color].form < cost) return `Needs ${cost} Form from before that move`;
+    const had = state.snapshots[i].snap.players[color].form;
+    if (had < cost) return `Before your last move you had ${had} Form. VAR costs ${cost}`;
   }
-  if (id === "extra-time" && !legalMoves({ ...state, extraTimePending: true }).moves.some((m) => capturedSquare(state.fen, parseUci(m) as NormalMove) === null)) {
+  if (id === "extra-time" && !state.options.noLimits && !legalMoves({ ...state, extraTimePending: true }).moves.some((m) => capturedSquare(state.fen, parseUci(m) as NormalMove) === null)) {
     return "No quiet move to start with";
   }
   if (id === "substitution" && !state.captured[color].includes("p")) return "No captured pawns to bring back";

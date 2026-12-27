@@ -123,7 +123,7 @@ export function cleanSettings(raw: Partial<OnlineSettings> | undefined): OnlineS
   const minutes = (TIME_CONTROLS as readonly number[]).includes(Number(s.minutes)) ? Number(s.minutes) : 10;
   const position = Number.isInteger(s.position) && Number(s.position) >= 0 && Number(s.position) < 960 ? Number(s.position) : 518;
   const kind = s.kind === "turns" ? "turns" : "live";
-  return { kind, trivia: s.trivia !== false, timed: kind === "live" && !!s.timed, minutes, chess960: !!s.chess960, position: s.chess960 ? position : 518 };
+  return { kind, trivia: s.trivia !== false, timed: kind === "live" && !!s.timed, minutes, chess960: !!s.chess960, position: s.chess960 ? position : 518, noLimits: s.trivia !== false && !!s.noLimits };
 }
 
 export class Host {
@@ -289,7 +289,7 @@ export class Host {
 
   view(color: Color, now: number): View {
     return {
-      you: color, kind: this.s.settings.kind, match: this.s.match ? redact(this.s.match) : null,
+      you: color, kind: this.s.settings.kind, match: this.s.match ? redact(this.s.match, color) : null,
       connected: { white: this.connected.white > 0, black: this.connected.black > 0 }, running: this.running(), serverNow: now,
       drawOffer: this.s.drawOffer ?? null, rematchWant: this.s.rematch?.want ?? [],
       // In the rematch the colours swap: your seat there is the other colour.

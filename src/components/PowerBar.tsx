@@ -3,7 +3,7 @@
 import { memo, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import type { SfxName } from "../audio/sfx";
 import type { Phase } from "../game/match";
-import { FORM_CAP, POWER_UPS, POWER_UP_BY_ID, fergieMs, fmtSeconds, type PowerUpDef } from "../game/powerups";
+import { FORM_CAP, POWER_UPS, POWER_UP_BY_ID, fergieMs, fmtSeconds, powerRule, type PowerUpDef } from "../game/powerups";
 import { comebackShift, powerBlocked, powerCost, powerTargets, turnOf } from "../game/rules";
 import { PowerIcon } from "./PowerIcons";
 import type { Color, GameState, PowerUpId } from "../game/types";
@@ -101,7 +101,7 @@ export const PowerBar = memo(function PowerBar({ game, phase, color, enabled, on
                   setPending((cur) => (cur === p.id ? null : p.id));
                 };
                 return (
-                  <button key={p.id} type="button" title={`${powerEffect(game, p)}${p.rule ? `. ${p.rule}` : ""}`} className={`pw${faded ? " faded" : ""}${blocked || !enabled ? " locked" : ""}${on || pending === p.id ? " on" : ""}${me.form >= cost ? " afford" : ""}`} onClick={tap}>
+                  <button key={p.id} type="button" title={`${powerEffect(game, p)}${powerRule(game, p) ? `. ${powerRule(game, p)}` : ""}`} className={`pw${faded ? " faded" : ""}${blocked || !enabled ? " locked" : ""}${on || pending === p.id ? " on" : ""}${me.form >= cost ? " afford" : ""}`} onClick={tap}>
                     <PowerIcon id={p.id} className="pw-icon" />
                     <span>{p.name}</span>
                     <Stars n={p.stars} />
@@ -114,7 +114,7 @@ export const PowerBar = memo(function PowerBar({ game, phase, color, enabled, on
             {def && (
               <div className="confirm" role="dialog" aria-label={`Use ${def.name}?`}>
                 <div className="confirm-head"><PowerIcon id={def.id} className="pw-icon big" /><b>{def.name}</b><Stars n={def.stars} /><span className="cost">{pendingCost} Form</span></div>
-                <p>{powerEffect(game, def)}{def.rule ? `. ${def.rule}.` : "."}</p>
+                <p>{powerEffect(game, def)}{powerRule(game, def) ? `. ${powerRule(game, def)}.` : "."}</p>
                 {pendingBlocked ? <p className="why">{pendingBlocked}</p> : <p className="fine">Once you confirm it can't be cancelled{def.target !== "none" ? ": you'll have to pick a target" : ""}.</p>}
                 <div className="row-btns">
                   <button type="button" className="go" disabled={!!pendingBlocked} onClick={() => { const id = pending!; close(); onPick(id); }}>Confirm</button>

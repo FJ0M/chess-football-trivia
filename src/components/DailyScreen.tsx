@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { loadGeneral } from "virtual:questions";
 import { GAME_NAME, ScreenHead } from "./Menus";
-import { FILES, GLYPH, MarkerArrow, boardArray } from "./BoardArt";
+import { FILES, MarkerArrow, PieceArt, boardArray } from "./BoardArt";
 import {
   applyUci, checkMove, dateOf, dayNumber, isDone, legalDests, loadDaily, loadDailyData, msToNext, puzzleFor, puzzleTitle, questionFor, recordDay,
   shareText, streakOf, turnOfFen, type DailyData, type DailyPuzzle, type DailyRecord, type DayResult,
@@ -57,7 +57,7 @@ function PuzzleBoard({ puzzle, styleId, step, fen, last, solved, hint, onMove }:
           return (
             <button key={sq} type="button" className={cls} data-sq={sq} onClick={() => tap(sq)}
               aria-label={`${sq}${p ? ` ${p.color} ${p.role}` : ""}${hint?.from === sq ? " (hint: move this piece)" : ""}${hint?.to === sq ? " (hint: move it here)" : ""}${isDest ? (p ? " (can capture here)" : " (can move here)") : ""}`}>
-              {p && <span className={`pc ${p.color === "white" ? "w" : "b"}`}>{GLYPH[p.role]}{"\uFE0E"}</span>}
+              {p && <span className={`pc ${p.color === "white" ? "w" : "b"}`}><PieceArt role={p.role} /></span>}
               {isDest && <span className={p ? "dot cap" : "dot"} />}
               {c === cols[0] && <span className="coord rank" aria-hidden="true">{r + 1}</span>}
               {r === rows[7] && <span className="coord file" aria-hidden="true">{FILES[c]}</span>}

@@ -44,7 +44,7 @@ export const POWER_UPS: PowerUpDef[] = [
   { id: "super-sub", name: "Super-Sub", kind: "football", cost: 7, cooldown: 15, stars: 4, effect: "Upgrade a pawn to a knight", rule: "Your move this turn can't capture", target: "own-pawn" },
   // Deadline Day (Freddie, 2026-12-26): a brand-new piece for 10 Form. A bishop since Ryan's feedback (2026-12-27).
   { id: "signing", name: "Deadline Day", kind: "football", cost: 10, cooldown: 20, stars: 5, effect: "Sign a new bishop onto an empty square on your back rank", rule: "It can't land giving check, and your move this turn can't capture", target: "own-back-rank" },
-  { id: "red-card", name: "Red Card", kind: "football", cost: 5, cooldown: 15, stars: 3, effect: "Send off one enemy pawn", rule: "Not a pawn on its 6th or 7th rank", target: "enemy-pawn" },
+  { id: "red-card", name: "Red Card", kind: "football", cost: 5, cooldown: 15, stars: 3, effect: "Send off one enemy pawn", rule: "Not a pawn on its 6th or 7th rank. Your move this turn can't capture", target: "enemy-pawn" },
   // Pressing (Ryan's idea, 2026-12-27). It lifts when they're in check or have no backward move, so it can never cause a mate or stalemate.
   { id: "pressing", name: "Pressing", kind: "football", cost: 6, cooldown: 14, stars: 4, effect: "On their next turn, the opponent can only move pieces backwards", rule: "Lifted if they're in check or have no backward move. Your move this turn can't capture", target: "none" },
   { id: "extra-time", name: "Extra Time", kind: "chess", cost: 6, cooldown: 14, stars: 3, effect: "The piece you move gets a second move this turn", rule: "Neither move can capture, and the second can't give check", target: "none" },
@@ -76,4 +76,11 @@ export function fergieMs(minutes: number = DEFAULT_MINUTES): number {
 export function fmtSeconds(ms: number): string {
   const s = Math.round(ms / 1000);
   return s < 60 ? `${s} seconds` : `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+}
+
+/** A power-up's small print for this game: "No power-up limits" takes the capture and check limits out. */
+export function powerRule(game: { options: { noLimits?: boolean } }, def: PowerUpDef): string | undefined {
+  if (!def.rule || !game.options.noLimits) return def.rule;
+  if (def.id === "extra-time") return undefined;
+  return def.rule.replace(/(\.\s*|,\s*and\s*)?[Yy]our move this turn can't capture/, "").trim() || undefined;
 }

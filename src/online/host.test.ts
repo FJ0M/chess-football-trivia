@@ -233,6 +233,20 @@ describe("online: what each player can see", () => {
     expect(p.kind === "whoami" && (p.set.name ?? p.set.options.join(""))).toBe("");
   });
 
+  it("your mate's question result says only whether they were right, never what they picked", () => {
+    const base = online();
+    const m: Match = { ...base, phase: {
+      kind: "result", color: "white", correct: false, title: "A got it wrong", lines: ["B gets +2 Form"], options: ["w", "x", "y", "z"], answer: 2,
+      choice: 1, explanation: "It was y", next: base.game, auto: false, shownAt: 0,
+    } };
+    const theirs = redact(m, "black").phase;
+    expect(theirs.kind === "result" && [theirs.correct, theirs.options, theirs.answer, theirs.choice, theirs.explanation]).toEqual([false, [], -1, null, undefined]);
+    expect(theirs.kind === "result" && theirs.lines).toEqual(["B gets +2 Form"]);
+    // The player who answered still sees everything.
+    const mine = redact(m, "white").phase;
+    expect(mine.kind === "result" && [mine.answer, mine.choice]).toEqual([2, 1]);
+  });
+
   it("online, the next Who am I? clue comes by itself", () => {
     const m: Match = { ...online(), phase: { kind: "whoami", color: "white", set: SET, square: "e8", clues: 1, bonus: false, clueAt: 0 } };
     const banks = { white: { bank: {} as never, whoami: { draw: () => SET, check: () => false } }, black: { bank: {} as never, whoami: { draw: () => SET, check: () => false } } };

@@ -3,14 +3,14 @@
 import { useEffect, type KeyboardEvent } from "react";
 import { loadAllFonts } from "../theme/fonts";
 import { STYLES, type GameStyle, type StyleId } from "../theme/themes";
-import { MarkerArrow } from "./BoardArt";
+import { MarkerArrow, PieceArt } from "./BoardArt";
 
 // A capture has just happened: the white knight took a pawn, b1 to c3.
 const SCENE: Array<Array<[string, "w" | "b"] | null>> = [
-  [["♜", "b"], null, null, ["♚", "b"]],
-  [null, ["♟", "b"], ["♞", "w"], null],
+  [["r", "b"], null, null, ["k", "b"]],
+  [null, ["p", "b"], ["n", "w"], null],
   [null, null, null, null],
-  [["♙", "w"], ["♘", "w"], null, ["♔", "w"]],
+  [["p", "w"], ["n", "w"], null, ["k", "w"]],
 ];
 const FILES = "abcd";
 const LAST = ["b1", "c3"];
@@ -31,7 +31,7 @@ function StylePreview({ style }: { style: GameStyle }) {
           const light = (r + f) % 2 === 0;
           return (
             <span key={sq} className={`sq${light ? " l" : ""}${LAST.includes(sq) ? " last" : ""}`}>
-              {p && <span className={`pc ${p[1]}`}>{p[0]}{"\uFE0E"}</span>}
+              {p && <span className={`pc ${p[1]}`}><PieceArt role={p[0]} /></span>}
             </span>
           );
         }))}

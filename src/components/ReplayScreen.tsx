@@ -3,7 +3,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ScreenHead } from "./Menus";
-import { FILES, GLYPH, MarkerArrow, TvGlyph, boardArray } from "./BoardArt";
+import { FILES, MarkerArrow, PieceArt, TvGlyph, boardArray } from "./BoardArt";
 import { loadBots } from "../game/bots";
 import { edgeLine, turningPoints, type SavedReplay, type TurningPoint } from "../game/replay";
 import type { Color, ReplayFrame } from "../game/types";
@@ -52,7 +52,7 @@ function ReplayBoard({ frame, styleId, orientation }: { frame: ReplayFrame; styl
           const cls = ["sq", (r + c) % 2 === 1 ? "l" : "", last && (last[0] === sq || last[1] === sq) ? "last" : ""].join(" ");
           return (
             <div key={sq} className={cls}>
-              {p && <span className={`pc ${p.color === "white" ? "w" : "b"}`}>{GLYPH[p.role]}{"\uFE0E"}</span>}
+              {p && <span className={`pc ${p.color === "white" ? "w" : "b"}`}><PieceArt role={p.role} /></span>}
               {c === cols[0] && <span className="coord rank" aria-hidden="true">{r + 1}</span>}
               {r === rows[7] && <span className="coord file" aria-hidden="true">{FILES[c]}</span>}
             </div>

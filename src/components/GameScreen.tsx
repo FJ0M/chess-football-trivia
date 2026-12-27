@@ -21,7 +21,7 @@ import { useCommentary } from "../game/useCommentary";
 import { boardFrames } from "../game/replay";
 import { BoardFx, ScreenFx } from "./MatchFx";
 import { markTip, seenTips, tipFor, TIP_TEXT, type TipId } from "../game/tips";
-import { FILES, GLYPH, HotSpotIcon, MarkerArrow, TvGlyph, boardArray, checkedKing } from "./BoardArt";
+import { FILES, HotSpotIcon, PieceArt, MarkerArrow, TvGlyph, boardArray, checkedKing } from "./BoardArt";
 import { BotTrivia, Panel } from "./MatchPanel";
 import { PlayerBar, Scoreline } from "./PlayerBar";
 import { PowerBar } from "./PowerBar";
@@ -239,7 +239,8 @@ export function MatchView({ g, style, play, setup, view, motion = true, commenta
   useEffect(() => { setDucked(thinking); }, [thinking]);
   useEffect(() => () => setDucked(false), []);
   // A bot's question is a one-line summary under the board, never a cover over it, so you can see what it just did.
-  const botTrivia = !humanToAct && (phase.kind === "cards" || phase.kind === "question" || phase.kind === "result");
+  // Online, your mate's question is shown in full (without their pick) like your own, so you can play along.
+  const botTrivia = !humanToAct && (phase.kind === "cards" || (!online && (phase.kind === "question" || phase.kind === "result")));
   const panelOnBoard = (flipMode || !twoColumns) && !botTrivia && (phase.kind === "cards" || phase.kind === "question" || phase.kind === "result" || phase.kind === "shootout");
   // You can look back whenever the board is on show: not under a question, a "Who am I?", penalties or full time
   // (that has the full replay).
@@ -338,7 +339,7 @@ export function MatchView({ g, style, play, setup, view, motion = true, commenta
               <button key={sq} type="button" className={`${cls}${drag?.from === sq ? " drag-from" : ""}`} data-sq={sq} onClick={() => tap(sq)} aria-label={`${sq}${p ? ` ${p.color} ${ROLE_NAME[p.role]}` : ""}${states.length ? ` (${states.join(", ")})` : ""}`}>
                 {hotSpots.includes(sq) && <HotSpotIcon />}
                 {p && <span className={`pc ${p.color === "white" ? "w" : "b"}${slide && last && last[1] === sq ? " slide" : ""}${drag?.from === sq ? " held" : ""}`}
-                  style={drag?.from === sq ? { transform: `translate(${drag.dx}px, ${drag.dy}px) scale(1.15)` } : slide && last && last[1] === sq ? slide : undefined}>{GLYPH[p.role]}{"︎"}</span>}
+                  style={drag?.from === sq ? { transform: `translate(${drag.dx}px, ${drag.dy}px) scale(1.15)` } : slide && last && last[1] === sq ? slide : undefined}><PieceArt role={p.role} /></span>}
                 {isDest && <span className={p ? "dot cap" : "dot"} />}
                 {rankMark && <span className="coord rank" aria-hidden="true">{rankMark}</span>}
                 {fileMark && <span className="coord file" aria-hidden="true">{fileMark}</span>}

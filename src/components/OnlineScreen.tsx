@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { ClubPicker } from "./ClubPicker";
 import { ScreenHead } from "./Menus";
 import { MatchView } from "./GameScreen";
+import { NoLimitsSwitch } from "./SetupScreen";
 import type { GameStyle } from "../theme/themes";
 import type { SfxName } from "../audio/sfx";
 import type { PassAndPlayView } from "../settings/settings";
@@ -135,6 +136,7 @@ function NewMatch({ onOpen, onBack }: { onOpen: (g: MyGame) => void; onBack: () 
   const [timed, setTimed] = useState(false);
   const [minutes, setMinutes] = useState(DEFAULT_MINUTES);
   const [chess960, setChess960] = useState(false);
+  const [noLimits, setNoLimits] = useState(false);
   const [position, setPosition] = useState(() => randomPosition());
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -146,7 +148,7 @@ function NewMatch({ onOpen, onBack }: { onOpen: (g: MyGame) => void; onBack: () 
     saveOnlineName(me);
     try {
       const r = await createRoom({
-        settings: { kind, trivia, timed: kind === "live" && timed, minutes, chess960, position: chess960 ? position : STANDARD_POSITION },
+        settings: { kind, trivia, timed: kind === "live" && timed, minutes, chess960, position: chess960 ? position : STANDARD_POSITION, noLimits: trivia && noLimits },
         side, name: me, club, seen: seenIds(me),
       });
       const g: MyGame = { id: r.id, token: r.token, color: r.color, kind, name: me, opponent: null, createdAt: Date.now() };
@@ -199,6 +201,7 @@ function NewMatch({ onOpen, onBack }: { onOpen: (g: MyGame) => void; onBack: () 
           <button type="button" className="ghost" onClick={() => setPosition(randomPosition())}>Reroll</button>
         </div>
       )}
+      {trivia && <NoLimitsSwitch checked={noLimits} onChange={setNoLimits} />}
       {trivia && <p className="fine">Online, "Who am I?" has a timer: a new clue every minute.</p>}
       {error && <p className="why" role="alert">{error}</p>}
       <button type="button" className="kickoff" onClick={create} disabled={busy}>{busy ? "Making the link…" : "Get the invite link"}</button>
@@ -238,7 +241,7 @@ function JoinScreen({ id, onOpen, onBack }: { id: string; onOpen: (g: MyGame) =>
   }
 
   const s = info?.settings;
-  const rules = s ? [KIND_TEXT[s.kind], s.trivia ? "football trivia" : "plain chess", s.timed ? `${s.minutes} minutes each` : "", s.chess960 ? `Chess960 No. ${s.position}` : ""].filter(Boolean).join(" · ") : "";
+  const rules = s ? [KIND_TEXT[s.kind], s.trivia ? "football trivia" : "plain chess", s.timed ? `${s.minutes} minutes each` : "", s.chess960 ? `Chess960 No. ${s.position}` : "", s.noLimits ? "no power-up limits" : ""].filter(Boolean).join(" · ") : "";
   return (
     <section className="setup online" aria-labelledby="online-title">
       <ScreenHead id="online-title" title="You've been invited" onBack={onBack} />
