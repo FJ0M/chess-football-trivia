@@ -22,6 +22,7 @@ import { SettingsPanel } from "./components/SettingsPanel";
 import { OnlineLobby, OnlineMatch } from "./components/OnlineScreen";
 import { loadGames, onlineAvailable, takeLink, updateGame, type MyGame } from "./online/client";
 import { FeedbackSheet, type FeedbackContext } from "./components/FeedbackSheet";
+import { BringSavesSheet, MOVED_TO, MovedSheet, takeMoveCode } from "./components/MoveSheets";
 import type { Color } from "./game/types";
 import { getStyle } from "./theme/themes";
 import { loadStyleFonts } from "./theme/fonts";
@@ -33,6 +34,8 @@ import { playSfx, type SfxName } from "./audio/sfx";
 
 /** A match from the address the app was opened with: an invite (?join=...) or a notification (?open=...). Read once. */
 const LINK = takeLink();
+/** A code for bringing saves from the game's old address (?move=...). Read once. */
+const MOVE_CODE = takeMoveCode();
 const OPEN = LINK.open ? loadGames().find((g) => g.id === LINK.open) ?? null : null;
 
 /** Vibration patterns (ms) for the moments that matter. */
@@ -73,6 +76,10 @@ export function App() {
   /** Send feedback is open (on top of whatever else is). */
   const [feedback, setFeedback] = useState<FeedbackContext | null>(null);
   const canFeedback = onlineAvailable();
+  /** The copy at the game's old address asks you to move (see MoveSheets). */
+  const [moved, setMoved] = useState(!!MOVED_TO);
+  /** Bring my saves is open, with the code from the address if there was one. */
+  const [bring, setBring] = useState<string | null | undefined>(MOVE_CODE ?? undefined);
   /** A match saved before the page was reloaded, offered on the main menu. */
   const [saved, setSaved] = useState<SavedMatch | null>(() => loadMatch());
   const [resume, setResume] = useState<SavedMatch | undefined>(undefined);
@@ -249,8 +256,11 @@ export function App() {
         <BadgeToast badges={newBadges} onOpen={() => { setNewBadges([]); setPaused(false); setTab("cabinet"); setScreen("achievements"); }} onClose={() => setNewBadges([])} />
       )}
       {open && <SettingsPanel settings={settings} onChange={setSettings} onClose={() => setOpen(false)} play={play}
-        onFeedback={canFeedback ? () => setFeedback({ from: `settings (${screen})`, look: settings.style }) : undefined} />}
+        onFeedback={canFeedback ? () => setFeedback({ from: `settings (${screen})`, look: settings.style }) : undefined}
+        onBringSaves={canFeedback && !MOVED_TO ? () => { setOpen(false); setBring(null); } : undefined} />}
       {feedback && <FeedbackSheet context={feedback} onClose={() => setFeedback(null)} />}
+      {bring !== undefined && <BringSavesSheet initialCode={bring} onClose={() => setBring(undefined)} />}
+      {moved && <MovedSheet onClose={() => setMoved(false)} />}
     </div>
   );
 }

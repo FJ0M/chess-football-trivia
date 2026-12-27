@@ -21,4 +21,4 @@ const out = new URL("../../src/xmas/sealed.ts", import.meta.url);
 const src = readFileSync(out, "utf8").replace(/export const SEALED = ".*";/, `export const SEALED = "${sealed}";`);
 writeFileSync(out, src);
 console.log(`sealed ${text.length} chars. Key: ${b64(keyBytes)}`);
-console.log(`Link: https://fj0m.github.io/chess-football-trivia/xmas/#k=${b64(keyBytes)}`);
+console.log(`Link: https://theythinkitscheckmate.pages.dev/xmas/#k=${b64(keyBytes)}`);

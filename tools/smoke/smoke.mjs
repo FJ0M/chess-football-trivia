@@ -16,7 +16,7 @@ import { spawn } from "node:child_process";
 import { chromium } from "playwright";
 
 const PORT = 4178;
-const URL = `http://localhost:${PORT}/chess-football-trivia/`;
+const URL = `http://localhost:${PORT}/`;
 const LADDER = [
   "Pawny Dribbles", "Lenny Longball", "Eezy Peasy", "Billy Chillwall", "Sal Safehands",
   "Gambit Gary", "Mo Mate", "Barry Bubbles", "Florence Knightingale", "Ragnar Rookland",

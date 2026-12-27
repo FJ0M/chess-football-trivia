@@ -12,9 +12,11 @@ interface Props {
   play: (s: SfxName) => void;
   /** Opens Send feedback (left out when the app has no server to send it to). */
   onFeedback?: () => void;
+  /** Opens Bring my saves (from the game's old address). */
+  onBringSaves?: () => void;
 }
 
-export function SettingsPanel({ settings, onChange, onClose, play, onFeedback }: Props) {
+export function SettingsPanel({ settings, onChange, onClose, play, onFeedback, onBringSaves }: Props) {
   const set = <K extends keyof Settings>(k: K, v: Settings[K]) => onChange({ ...settings, [k]: v });
   const matchName = TRACKS.find((t) => t.id === getStyle(settings.style).music)?.name;
 
@@ -109,6 +111,14 @@ export function SettingsPanel({ settings, onChange, onClose, play, onFeedback }:
             <h3>Feedback</h3>
             <p className="sheet-note">Found a bug, or got an idea? Only the game's maker reads it.</p>
             <button type="button" className="ghost feedback-btn" onClick={onFeedback}>Send feedback</button>
+          </>
+        )}
+
+        {onBringSaves && (
+          <>
+            <h3>Moving from the old address?</h3>
+            <p className="sheet-note">Bring your ratings, trophies and history over with the code from the old app.</p>
+            <button type="button" className="ghost feedback-btn" onClick={onBringSaves}>Bring my saves</button>
           </>
         )}
 
