@@ -56,28 +56,10 @@ function assetList(): Plugin {
   };
 }
 
-/**
- * The copy built for the game's old address (GitHub Pages, until the repo goes private) sends
- * the Christmas page on to the new address. The game itself asks players to move (MoveSheets.tsx).
- */
-function movedXmas(to: string | undefined): Plugin {
-  return {
-    name: "moved-xmas",
-    apply: "build",
-    transformIndexHtml(html, ctx) {
-      if (!to || !ctx.path.includes("xmas")) return html;
-      const dest = JSON.stringify(`${to.replace(/\/?$/, "/")}xmas/`);
-      return html.replace("<head>", `<head>\n    <script>location.replace(${dest} + location.search + location.hash);</script>`);
-    },
-  };
-}
-
 // Cloudflare Pages serves the app from the root of its address. The copy for the old GitHub Pages
 // address is built with BASE_PATH=/chess-football-trivia/ (see .github/workflows/deploy.yml).
 export default defineConfig({
   base: process.env.BASE_PATH || "/",
-  plugins: [react(), splitQuestions(), assetList(), movedXmas(process.env.VITE_MOVED_TO)],
-  // The Christmas shootout (xmas/) is a page of its own next to the game.
-  build: { rollupOptions: { input: { index: fileURLToPath(new URL("./index.html", import.meta.url)), xmas: fileURLToPath(new URL("./xmas/index.html", import.meta.url)) } } },
+  plugins: [react(), splitQuestions(), assetList()],
   test: { environment: "jsdom" },
 } as never);
