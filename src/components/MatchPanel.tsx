@@ -7,6 +7,7 @@ import { cardLabel, ONLINE_CLUE_MS, RESULT_MS, RESULT_MS_HUMAN, type Phase } fro
 import { POWER_UP_BY_ID } from "../game/powerups";
 import { SET_PIECE_EVERY, PROMO_ORDER, PUSKAS_MISS_FORM, REWARD, promotionChoices, promotionStalemates, turnOf, WHO_AM_I_PIECES, ROLE_NAME } from "../game/rules";
 import { clubShort } from "../game/clubs";
+import { PieceArt } from "./BoardArt";
 import { outcomeText } from "../game/replay";
 import { TIMER_MS } from "../game/trivia";
 import type { Color, GameState } from "../game/types";
@@ -51,6 +52,7 @@ export function Panel({ g, phase, game, humanToAct, onExit, onReplay, exitLabel,
         <div className="meta"><span>{phase.label}</span><span>{name} · {left}s</span></div>
         <p className="q">{phase.q.question}</p>
         <div className="timer live" style={timerStyle(phase.startedAt, phase.limitMs)} />
+        {!humanToAct && <p className="fine watching">{name} is answering. You'll see if they get it right, but not what they pick.</p>}
         <div className="answers">
           {phase.q.options.map((o, k) => (
             <button key={k} type="button" disabled={!humanToAct} onClick={() => g.answer(k)}>
@@ -79,7 +81,7 @@ export function Panel({ g, phase, game, humanToAct, onExit, onReplay, exitLabel,
             const stale = ok && promotionStalemates(game, phase.square, r);
             return (
               <button key={r} type="button" disabled={!ok || !humanToAct} className={stale ? "warn" : ""} onClick={() => g.promote(r)}>
-                <span className="glyph" aria-hidden="true">{(phase.color === "white" ? PROMO_GLYPH_W : PROMO_GLYPH_B)[r]}</span>
+                <span className={`glyph ${phase.color === "white" ? "w" : "b"}`} aria-hidden="true"><PieceArt role={r} /></span>
                 <b>{ROLE_NAME[r][0].toUpperCase() + ROLE_NAME[r].slice(1)}</b>
                 {stale && <small>Stalemate!</small>}
               </button>
@@ -102,7 +104,7 @@ export function Panel({ g, phase, game, humanToAct, onExit, onReplay, exitLabel,
         <ul className="lines">{phase.lines.map((l) => <li key={l}>{l}</li>)}</ul>
         {phase.explanation && <p className="explain">{phase.explanation}</p>}
         <div className="timer live" style={timerStyle(phase.shownAt, phase.auto ? RESULT_MS : RESULT_MS_HUMAN)} />
-        {!phase.auto && <button type="button" className="cta" onClick={g.continueOn}>Play on</button>}
+        {!phase.auto && humanToAct && <button type="button" className="cta" onClick={g.continueOn}>Play on</button>}
       </div>
     );
   }
@@ -160,14 +162,12 @@ export function Panel({ g, phase, game, humanToAct, onExit, onReplay, exitLabel,
         <span>{game.step === "free-kick" ? "Free Kick" : game.step === "extra-time" ? "Extra Time" : phase.kind === "target" ? POWER_UP_BY_ID[phase.power].name : "Open play"}</span>
         <span>{mover.name} to move</span>
       </div>
-      <p className={`q small${phase.kind === "move" && mover.kind === "human" && game.step === "normal" ? " explainer" : ""}`}>{phase.kind === "target" ? `Pick a target to finish ${POWER_UP_BY_ID[phase.power].name}.` : mover.kind === "bot" ? `${mover.name} is thinking…` : game.step === "extra-time" ? "Second move for the same piece: no captures or checks. You can skip it if it would hurt you." : game.options.trivia ? `Questions on captures, every ${SET_PIECE_EVERY}th quiet move and Hot Spots (from move 4).` : "Plain chess: no trivia this game."}</p>
+      <p className={`q small${phase.kind === "move" && mover.kind === "human" && game.step === "normal" ? " explainer" : ""}`}>{phase.kind === "target" ? `Pick a target to finish ${POWER_UP_BY_ID[phase.power].name}.` : mover.kind === "bot" ? `${mover.name} is thinking…` : game.step === "extra-time" ? `Second move for the same piece${game.options.noLimits ? "" : ": no captures or checks"}. You can skip it if it would hurt you.` : game.options.trivia ? `Questions on captures, every ${SET_PIECE_EVERY}th quiet move and Hot Spots (from move 4).` : "Plain chess: no trivia this game."}</p>
       {game.step === "extra-time" && humanToAct && phase.kind === "move" && <button type="button" className="cta" onClick={g.skipExtra}>Skip the second move</button>}
     </div>
   );
 }
 
-const PROMO_GLYPH_W: Record<string, string> = { q: "♕", r: "♖", b: "♗", n: "♘" };
-const PROMO_GLYPH_B: Record<string, string> = { q: "♛", r: "♜", b: "♝", n: "♞" };
 
 function WhoAmIPanel({ g, phase, game, humanToAct }: {
   g: G; phase: Extract<Phase, { kind: "whoami" }>; game: GameState; humanToAct: boolean;

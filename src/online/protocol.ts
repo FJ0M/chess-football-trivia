@@ -18,6 +18,8 @@ export interface OnlineSettings {
   minutes: number;
   chess960: boolean;
   position: number;
+  /** "No power-up limits" (GameOptions.noLimits): one setting for both players. Missing in older matches. */
+  noLimits?: boolean;
 }
 
 export interface CreateRequest {
@@ -138,7 +140,7 @@ export const PLAYER_ACTIONS: ReadonlySet<Action["type"]> = new Set<Action["type"
 export function onlineOptions(s: OnlineSettings): GameOptions {
   return {
     mode: "online", online: s.kind, trivia: s.trivia, timed: s.kind === "live" && s.timed, minutes: s.minutes,
-    chess960: s.chess960, position: s.position, handicap: null,
+    chess960: s.chess960, position: s.position, handicap: null, noLimits: s.trivia && !!s.noLimits,
   };
 }
 
@@ -147,14 +149,25 @@ export function onlineOptions(s: OnlineSettings): GameOptions {
  * is still open, no clues that haven't been read out, and until full time only the board part
  * of the replay (the positions to flick back through, without the questions' details).
  */
-export function redact(m: Match): Match {
+export function redact(m: Match, viewer?: Color): Match {
   const p = m.phase;
   let phase = p;
+  // Your mate's question: you see it, and then only whether they got it right, never what they picked
+  // (or the right answer, which would give away their pick when they were right). Freddie, 2026-12-27.
+  if (p.kind === "result" && viewer && p.color !== viewer) {
+    const lines = p.lines.filter((l) => !l.startsWith('"'));
+    phase = { ...p, lines, options: [], answer: -1, choice: null, explanation: undefined, next: { ...p.next, replay: undefined } };
+    return finish(m, phase);
+  }
   if (p.kind === "question") phase = { ...p, q: { ...p.q, answer: -1, explanation: undefined, source: undefined } };
   else if (p.kind === "shootout" && p.choice === null) phase = { ...p, q: { ...p.q, answer: -1, explanation: undefined, source: undefined } };
   else if (p.kind === "whoami") {
     phase = { ...p, set: { id: p.set.id, clues: p.set.clues.slice(0, p.clues), options: [], answer: -1, club: p.set.club, verified: true } };
   } else if (p.kind === "result") phase = { ...p, next: { ...p.next, replay: undefined } };
+  return finish(m, phase);
+}
+
+function finish(m: Match, phase: Match["phase"]): Match {
   const game = m.game.outcome ? m.game : { ...m.game, replay: m.game.replay && boardFrames(m.game.replay).map((f) => ({ ...f, detail: undefined })) };
   return { ...m, phase, game };
 }

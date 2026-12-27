@@ -110,6 +110,12 @@ export interface GameOptions {
   position: number;
   /** Pass and Play only: piece odds and a Form boost for the weaker player. */
   handicap?: Handicap | null;
+  /**
+   * "No power-up limits": power-ups don't stop you capturing on the same turn, and Extra Time's moves can
+   * capture and check. Off unless someone turns it on (Freddie, 2026-12-27). Limits that keep the position
+   * legal stay (a power-up still can't put a king in check while it's your move).
+   */
+  noLimits?: boolean;
 }
 
 export interface GameState {

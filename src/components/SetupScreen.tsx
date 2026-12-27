@@ -20,13 +20,15 @@ interface Saved {
   timed: boolean;
   minutes: number;
   chess960: boolean;
+  /** "No power-up limits" (see GameOptions.noLimits). */
+  noLimits: boolean;
   handicap: HandicapChoice;
 }
 
 const KEY = "cft.setup.v1";
 const DEFAULTS: Saved = {
   mode: "bot", botId: "pawny", side: "white", names: ["You", "Player 2"], clubs: ["west-ham", "brighton"],
-  trivia: true, timed: false, minutes: DEFAULT_MINUTES, chess960: false, handicap: NO_HANDICAP,
+  trivia: true, timed: false, minutes: DEFAULT_MINUTES, chess960: false, noLimits: false, handicap: NO_HANDICAP,
 };
 
 function loadSaved(): Saved {
@@ -60,7 +62,7 @@ export function SetupScreen({ mode, onStart, onBack }: { mode: "bot" | "local"; 
     const side: Color = s.side === "random" ? (Math.random() < 0.5 ? "white" : "black") : s.side;
     const hc = s.handicap;
     const handicap = s.mode === "local" && hc.weaker !== "none" ? { weaker: hc.weaker, odds: hc.odds, formBoost: s.trivia ? hc.formBoost : 1 } : null;
-    const options = { mode: s.mode, trivia: s.trivia, timed: s.timed, minutes: s.minutes, chess960: s.chess960, position: s.chess960 ? position : STANDARD_POSITION, handicap };
+    const options = { mode: s.mode, trivia: s.trivia, timed: s.timed, minutes: s.minutes, chess960: s.chess960, position: s.chess960 ? position : STANDARD_POSITION, handicap, noLimits: s.trivia && s.noLimits };
     const human = (i: 0 | 1) => ({ name: s.names[i].trim() || `Player ${i + 1}`, kind: "human" as const, club: s.clubs[i] || null });
     let players: SetupChoice["players"];
     if (s.mode === "bot" && bot) {
@@ -155,6 +157,8 @@ export function SetupScreen({ mode, onStart, onBack }: { mode: "bot" | "local"; 
         </div>
       )}
 
+      {s.trivia && <NoLimitsSwitch checked={s.noLimits} onChange={(v) => set("noLimits", v)} />}
+
       {s.mode === "local" && (
         <>
           <h3>Handicap</h3>
@@ -164,5 +168,15 @@ export function SetupScreen({ mode, onStart, onBack }: { mode: "bot" | "local"; 
 
       <button type="button" className="kickoff" onClick={start} disabled={s.mode === "bot" && !bot}>Kick off</button>
     </section>
+  );
+}
+
+/** The "No power-up limits" switch, here and when inviting a mate online. */
+export function NoLimitsSwitch({ checked, onChange }: { checked: boolean; onChange: (v: boolean) => void }) {
+  return (
+    <label className="switch">
+      <input type="checkbox" checked={checked} onChange={(e) => onChange(e.target.checked)} />
+      <span>No power-up limits <small>Capture straight after any power-up</small></span>
+    </label>
   );
 }

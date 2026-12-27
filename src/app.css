@@ -37,7 +37,8 @@ body { margin: 0; background: var(--chrome-bg); color: var(--chrome-fg); transit
 .screen .quiz .promo-picks button { font: inherit; color: inherit; display: grid; justify-items: center; gap: 2px; padding: 8px 4px; border-radius: 10px; border: 2px solid currentColor; background: transparent; cursor: pointer; }
 .screen .quiz .promo-picks button:disabled { opacity: .35; cursor: default; }
 .screen .quiz .promo-picks button.warn { border-style: dashed; }
-.screen .quiz .promo-picks .glyph { font-size: 30px; line-height: 1; }
+.screen .quiz .promo-picks .glyph { font-size: 30px; line-height: 1; color: inherit; --pstroke: currentColor; }
+.screen .quiz .promo-picks .glyph.w .pcs path { fill: #fff; stroke-width: 2.5; }
 .screen .quiz .promo-picks small { font-size: 11px; color: #d1342f; }
 .screen .hint { margin: 0; font-size: 13px; opacity: .8; text-align: center; min-height: 1.3em; }
 
@@ -334,7 +335,8 @@ body { margin: 0; background: var(--chrome-bg); color: var(--chrome-fg); transit
 .screen .player .who-text { display: grid; min-width: 0; }
 .screen .bench { display: flex; flex-wrap: wrap; align-items: center; min-height: 15px; line-height: 1; font-size: 14px; }
 .screen .bench .bp { font-family: "DejaVu Sans", "Segoe UI Symbol", "Apple Symbols", "Noto Sans Symbols 2", sans-serif; margin-right: -2px; -webkit-text-stroke: .7px #111; paint-order: stroke fill; }
-.screen .bench .bp.w { color: #fff; } .screen .bench .bp.b { color: #111; -webkit-text-stroke-color: #fff; }
+.screen .bench .bp.w { color: #fff; --pstroke: #111; } .screen .bench .bp.b { color: #111; --pstroke: #fff; }
+.screen .bench .bp .pcs { display: inline-block; width: 1.1em; height: 1.1em; vertical-align: -.2em; }
 .screen .bench .lead { margin-left: 6px; font-size: 11px; font-family: system-ui, sans-serif; }
 .screen .ebk-mini { width: 16px; height: 16px; vertical-align: -3px; margin-left: 4px; }
 .screen .strip .scoreline { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }

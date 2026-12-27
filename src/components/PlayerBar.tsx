@@ -8,7 +8,8 @@ import { ODDS_NAME } from "../game/handicap";
 import type { Color, GameState } from "../game/types";
 import type { BenchRole } from "../game/material";
 import { EbkBadge } from "./MatchFx";
-import { GLYPH } from "./BoardArt";
+import { PieceArt } from "./BoardArt";
+import { FORM_CAP } from "../game/powerups";
 
 /** Pass and Play handicap, shown on each player's bar: "Gave a knight" / "x1.5 Form". */
 function handicapTag(game: GameState, color: Color): string {
@@ -43,14 +44,19 @@ export function PlayerBar({ game, color, active, ticking, bubble, bench, lead, e
           <span>{p.name}{ebk && <EbkBadge className="ebk-mini" />} <span className="tag">{status.length ? `${status.join(", ")} · ` : ""}{sideName(color, style)} · {clubShort(p.club)}{p.kind === "bot" ? " · Bot" : ""}</span></span>
           {/* The bench: the opponent's pieces this player has taken (they're the other colour). */}
           <span className="bench" aria-label={bench.length ? `Taken: ${bench.map((r) => ROLE_NAME[r]).join(", ")}` : "Nothing taken yet"}>
-            {bench.map((r, i) => <span key={i} className={`bp ${color === "white" ? "b" : "w"}`}>{GLYPH[r]}{"︎"}</span>)}
+            {bench.map((r, i) => <span key={i} className={`bp ${color === "white" ? "b" : "w"}`}><PieceArt role={r} /></span>)}
             {lead > 0 && <b className="lead">+{lead}</b>}
           </span>
         </span>
       </div>
       {bubble?.color === color && <span className="bubble" role="status">{bubble.text}</span>}
       <span className="form">
-        {game.options.trivia && <>Form {p.form}</>}
+        {/* Big enough to read at a glance, the opponent's especially: it says which power-ups they can afford (Freddie, 2026-12-27). */}
+        {game.options.trivia && (
+          <span className="form-chip" aria-label={`Form ${p.form} of ${FORM_CAP}`}>
+            <small>Form</small><b key={p.form}>{p.form}</b>
+          </span>
+        )}
         {p.clockMs !== null && <StadiumClock ms={p.clockMs} running={ticking === color && !game.outcome} />}
       </span>
     </div>
