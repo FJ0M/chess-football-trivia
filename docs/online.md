@@ -7,7 +7,7 @@ Two people play on their own phones. One taps **Play → Play online → Invite 
 - **Live**: both at once, with a chess clock if you like. If a phone locks, loses signal or leaves the match, the clocks and question timers stop until it's back ("Waiting for Ryan to come back").
 - **Taking turns**: no chess clock. Make a move whenever you're free; the match waits. **Play online** lists your matches with "Your move" first. Timers only run while the player whose turn it is has the match open.
 
-Online only, a "Who am I?" has a timer again: a new clue every 15 seconds (`ONLINE_CLUE_MS` in `src/game/match.ts`), and after the fifth it's a knight. Otherwise one player could hold the other up for ever.
+Online only, a "Who am I?" has a timer again: a new clue every minute (`ONLINE_CLUE_MS` in `src/game/match.ts`), and after the fifth it's a knight. Otherwise one player could hold the other up for ever.
 
 ## How it works
 
@@ -15,7 +15,7 @@ Online only, a "Who am I?" has a timer again: a new clue every 15 seconds (`ONLI
 - `src/online/host.ts`: the match as the server runs it (no Cloudflare code, so it's unit tested in `host.test.ts`). It runs the same match engine as every other game (`step()` in `match.ts`), checks every action is from the player whose turn it is, and handles pausing.
 - `src/online/protocol.ts`: the messages, and `redact()`: each phone gets the match **without the right answer** while a question, penalty or "Who am I?" is open, and without clues not yet read out. The server deals the questions and checks the answers, so nobody can peek.
 - `src/online/useOnlineGame.ts`: the app side, with the same shape as `useGame`, so the match screen (`MatchView` in `GameScreen.tsx`) is shared. It reconnects by itself (ping every 10 seconds; a line silent for 30 seconds is dropped and reopened).
-- Manager's Tip and Scout Report need the chess engine, which runs on the phone of whoever used them: the server asks that phone and waits.
+- Manager's Tip needs the chess engine, which runs on the phone of whoever used them: the server asks that phone and waits.
 - Questions you've already had on your phone are sent when you make or join a match, so they don't come up again.
 
 ## Your-move notifications

@@ -21,7 +21,7 @@ import { useCommentary } from "../game/useCommentary";
 import { boardFrames } from "../game/replay";
 import { BoardFx, ScreenFx } from "./MatchFx";
 import { markTip, seenTips, tipFor, TIP_TEXT, type TipId } from "../game/tips";
-import { FILES, GLYPH, HotSpotIcon, MarkerArrow, ScoutEye, TvGlyph, boardArray, checkedKing } from "./BoardArt";
+import { FILES, GLYPH, HotSpotIcon, MarkerArrow, TvGlyph, boardArray, checkedKing } from "./BoardArt";
 import { BotTrivia, Panel } from "./MatchPanel";
 import { PlayerBar, Scoreline } from "./PlayerBar";
 import { PowerBar } from "./PowerBar";
@@ -320,8 +320,6 @@ export function MatchView({ g, style, play, setup, view, motion = true, commenta
               frozen.some((f) => f.square === sq) ? "frozen" : "",
               !shown && targets.has(sq) ? "target" : "",
               !shown && phase.kind === "target" && phase.first === sq ? "sel" : "",
-              !shown && g.overlay.attacked?.includes(sq) ? "flagged" : "",
-              !shown && g.overlay.scout === sq ? "scout" : "",
               checkSq === sq ? "check" : "",
             ].join(" ");
             const isDest = !!sel && !!dests.get(sel)?.includes(sq);
@@ -344,12 +342,10 @@ export function MatchView({ g, style, play, setup, view, motion = true, commenta
                 {isDest && <span className={p ? "dot cap" : "dot"} />}
                 {rankMark && <span className="coord rank" aria-hidden="true">{rankMark}</span>}
                 {fileMark && <span className="coord file" aria-hidden="true">{fileMark}</span>}
-                {!shown && g.overlay.scout === sq && <span className="scout-tag" aria-hidden="true"><ScoutEye /></span>}
               </button>
             );
           }))}
-          {/* No last-move arrow while a Scout Report is showing, so the only marking is the scouted piece. */}
-          {style.id === "tactics" && drawnLast && (shown || !g.overlay.scout) && <MarkerArrow from={drawnLast[0]} to={drawnLast[1]} orientation={orientation} color="#fff7a8" id="ah" />}
+          {style.id === "tactics" && drawnLast && <MarkerArrow from={drawnLast[0]} to={drawnLast[1]} orientation={orientation} color="#fff7a8" id="ah" />}
           {!shown && g.overlay.tip && <MarkerArrow from={g.overlay.tip[0]} to={g.overlay.tip[1]} orientation={orientation} color="#ff2d95" id="tip" outline />}
           {fx && !shown && <BoardFx events={g.events} now={g.now} orientation={orientation} />}
         </div>

@@ -26,7 +26,6 @@ export type PowerUpId =
   | "var-review"
   | "counter-attack"
   | "substitution"
-  | "golden-boot"
   | "formation-change"
   | "super-sub"
   | "signing"
@@ -34,8 +33,7 @@ export type PowerUpId =
   | "extra-time"
   | "fergie-time"
   | "managers-tip"
-  | "scout-report"
-  | "assistants-flag";
+  | "pressing";
 
 /** How the bot plays chess. */
 export interface ChessStrength {

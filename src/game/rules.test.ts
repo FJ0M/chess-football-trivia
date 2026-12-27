@@ -355,12 +355,12 @@ describe("power-ups", () => {
     const deep = at("4k3/8/8/8/8/p7/8/4K3 w - - 0 1");
     expect(usePowerUp(deep, "red-card", ["a3"]).error).toMatch(/6th or 7th/);
   });
-  it("Deadline Day signs a knight onto an empty back-rank square, never giving check, and that turn can't capture", () => {
+  it("Deadline Day signs a bishop onto an empty back-rank square, never giving check, and that turn can't capture", () => {
     const g = at("r3k3/8/8/8/8/8/8/R3K3 w - - 0 1");
     expect(powerTargets(g, "signing").sort()).toEqual(["b1", "c1", "d1", "f1", "g1", "h1"]);
     const r = usePowerUp(g, "signing", ["g1"]);
     expect(r.error).toBeUndefined();
-    expect(r.state.fen.startsWith("r3k3/8/8/8/8/8/8/R3K1N1")).toBe(true);
+    expect(r.state.fen.startsWith("r3k3/8/8/8/8/8/8/R3K1B1")).toBe(true);
     expect(r.state.players.white.form).toBe(2);
     expect(r.state.captured.white).toEqual([]);
     // Not a used square, not off the back rank.
@@ -368,14 +368,14 @@ describe("power-ups", () => {
     expect(usePowerUp(g, "signing", ["c3"]).error).toMatch(/back rank/);
     // The rook can't take on a8 this turn.
     expect(legalMoves(r.state).moves).not.toContain("a1a8");
-    // A knight that would give check is refused.
+    // A bishop that would give check is refused.
     const near = at("8/8/8/8/8/4k3/8/R6K w - - 0 1");
-    expect(usePowerUp(near, "signing", ["d1"]).error).toMatch(/check/);
-    expect(usePowerUp(near, "signing", ["f1"]).error).toMatch(/check/);
+    expect(usePowerUp(near, "signing", ["c1"]).error).toMatch(/check/);
+    expect(usePowerUp(near, "signing", ["g1"]).error).toMatch(/check/);
     expect(usePowerUp(near, "signing", ["b1"]).error).toBeUndefined();
     // Black's back rank is the 8th.
     const b = at("r3k3/8/8/8/8/8/8/R3K3 b - - 0 1");
-    expect(usePowerUp(b, "signing", ["b8"]).state.fen.startsWith("rn2k3")).toBe(true);
+    expect(usePowerUp(b, "signing", ["b8"]).state.fen.startsWith("rb2k3")).toBe(true);
     // A full back rank blocks it.
     expect(powerBlocked(at("4k3/8/8/8/8/8/8/RNBQKBNR w - - 0 1"), "signing")).toMatch(/No empty square/);
   });
@@ -395,23 +395,37 @@ describe("power-ups", () => {
     expect(usePowerUp(frozen, "formation-change", ["a2", "b5"]).error).toMatch(/frozen/);
     expect(powerBlocked(at("4k3/8/8/1N6/8/8/P7/r3K3 w - - 0 1"), "formation-change")).toMatch(/check/);
   });
-  it("Golden Boot doubles the next right answer's own Form, then it's used up", () => {
-    let g = at("4k3/8/8/8/8/8/PPPP4/4K3 w - - 0 1");
-    g = { ...g, players: { ...g.players, white: { ...g.players.white, form: 2 } } };
-    g = usePowerUp(g, "golden-boot").state;
-    expect(g.players.white.form).toBe(0);
-    expect(g.players.white.goldenBoot).toBe(true);
-    expect(powerBlocked({ ...g, powerUsed: false, players: { ...g.players, white: { ...g.players.white, form: 5, cooldowns: { ...g.players.white.cooldowns, "golden-boot": 0 } } } }, "golden-boot")).toMatch(/laced/);
-    const ctx = { color: "white" as const, difficulty: "medium" as const, puskas: false, bonus: false, ms: 9000, landed: null };
-    // A wrong answer doesn't use it up.
-    const wrong = applyAnswer(g, { ...ctx, correct: false }).state;
-    expect(wrong.players.white.goldenBoot).toBe(true);
-    const right = applyAnswer(wrong, { ...ctx, correct: true }).state;
-    expect(right.players.white.form).toBe(4);
-    expect(right.players.white.goldenBoot).toBe(false);
-    // Bonuses aren't doubled: a quick Screamer is 3 doubled plus 1.
-    expect(applyAnswer(g, { ...ctx, difficulty: "hard", correct: true, ms: 2000 }).state.players.white.form).toBe(7);
-    expect(applyAnswer(right, { ...ctx, correct: true }).state.players.white.form).toBe(6);
+  it("Pressing: the opponent's next turn is backward moves only, and the presser can't capture that turn", () => {
+    let g = at("4k3/8/b1n5/8/3p4/8/8/R3K3 w - - 0 1");
+    g = { ...g, players: { ...g.players, white: { ...g.players.white, form: 6, cooldowns: { ...g.players.white.cooldowns, pressing: 0 } } } };
+    const r = usePowerUp(g, "pressing");
+    expect(r.error).toBeUndefined();
+    expect(r.state.pressing).toBe("white");
+    expect(r.state.players.white.form).toBe(0);
+    // White's own move this turn can't capture.
+    expect(legalMoves(r.state).moves).not.toContain("a1a6");
+    expect(legalMoves(g).moves).toContain("a1a6");
+    const black = move(r.state, "a1a2");
+    expect(black.pressing).toBe("white");
+    const moves = legalMoves(black).moves;
+    // Only moves towards Black's own back rank: no pawn moves, no sideways king steps.
+    expect(moves.length).toBeGreaterThan(0);
+    expect(moves.every((u) => Number(u[3]) > Number(u[1]))).toBe(true);
+    expect(moves).toContain("c6b8");
+    expect(moves).not.toContain("d4d3");
+    expect(moves).not.toContain("e8d8");
+    // It's over once Black has moved.
+    const done = move(black, "c6b8");
+    expect(done.pressing).toBeNull();
+    expect(legalMoves(move(done, "a2a3")).moves).toContain("d4d3");
+  });
+  it("Pressing is lifted in check or when there's no backward move", () => {
+    // Black in check: every legal move is allowed.
+    const check = { ...at("4k3/8/8/8/8/8/8/4R1K1 b - - 0 1"), pressing: "white" as const };
+    expect(legalMoves(check).moves).toContain("e8d8");
+    // King on its back rank and only a pawn: nothing goes backwards, so it plays as normal.
+    const none = { ...at("4k3/8/8/8/8/3p4/8/6K1 b - - 0 1"), pressing: "white" as const };
+    expect(legalMoves(none).moves.sort()).toEqual(legalMoves({ ...none, pressing: null }).moves.sort());
   });
   it("Extra Time: neither move can capture", () => {
     let g = at("4k3/8/8/3p4/4P3/8/8/4K3 w - - 0 1");
@@ -496,17 +510,13 @@ describe("power-ups", () => {
     const g = at("4k3/pppp4/8/8/8/8/PPPP4/R3K3 w - - 0 1");
     expect(powerCost(g, "white", "red-card")).toBe(5);
     expect(powerCost(g, "black", "red-card")).toBe(4);
-    expect(powerCost(g, "black", "assistants-flag")).toBe(1);
+    expect(powerCost(g, "black", "fergie-time")).toBe(1);
     const level = at("4k3/pppp4/8/8/8/8/PPPP4/4K3 w - - 0 1");
     expect(powerCost(level, "white", "red-card")).toBe(5);
     const cd = (st: GameState) => ({ ...st, players: { white: { ...st.players.white, cooldowns: { ...st.players.white.cooldowns, "red-card": 5 } }, black: { ...st.players.black, cooldowns: { ...st.players.black.cooldowns, "red-card": 5 } } } });
     const after = move(move(cd(g), "e1f1"), "e8f8");
     expect(after.players.white.cooldowns["red-card"]).toBe(4);
     expect(after.players.black.cooldowns["red-card"]).toBe(4);
-  });
-  it("Scout Report can't be used when it would do nothing", () => {
-    const check = at("4k3/8/8/8/8/8/4r3/4K3 w - - 0 1");
-    expect(powerBlocked(check, "scout-report")).toMatch(/check/);
   });
   it("lists valid targets", () => {
     const g = at("4k3/pppp4/8/8/8/8/PPPP4/4K3 w - - 0 1");

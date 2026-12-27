@@ -58,7 +58,7 @@ export interface RoomState {
   pausedAt: number | null;
   /** When the clocks last moved on. */
   lastTick: number;
-  /** A Manager's Tip or Scout Report waiting on the engine on that player's phone. */
+  /** A Manager's Tip waiting on the engine on that player's phone. */
   lookup: Lookup | null;
   createdAt: number;
   updatedAt: number;

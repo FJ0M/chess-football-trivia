@@ -13,7 +13,7 @@ import { POWER_SFX, type SfxName } from "../audio/sfx";
 import type { TalkMoment } from "./bots";
 import { POWER_UP_BY_ID } from "./powerups";
 import {
-  addIncrement, applyAnswer, attackedSquares, earnedPiece, endInDraw, finishTurn, flipTurn, legalMoves, playMove, positionOf,
+  addIncrement, applyAnswer, earnedPiece, endInDraw, finishTurn, legalMoves, playMove, positionOf,
   powerBlocked, resign as resignRule, resolveMove, resolvePromotion, safePromotion, setClock, skipExtraTime, timeout, turnOf,
   usePowerUp, withClocksFrom, type MoveResult,
 } from "./rules";
@@ -38,7 +38,7 @@ export interface SetupChoice {
 export type Phase =
   | { kind: "move" }
   | { kind: "target"; power: PowerUpId; first?: string }
-  /** Waiting on the engine for Manager's Tip or Scout Report. */
+  /** Waiting on the engine for Manager's Tip. */
   | { kind: "thinking"; power: PowerUpId }
   | { kind: "cards"; color: Color; cards: Card[]; bonus: boolean; landed: string | null; label: string }
   | {
@@ -74,9 +74,7 @@ export type GameEvent = { id: number; at: number } & (
 export type NewEvent = GameEvent extends infer E ? E extends GameEvent ? Omit<E, "id" | "at"> : never : never;
 
 export interface Overlay {
-  attacked?: string[];
   tip?: [string, string];
-  scout?: string;
 }
 
 /** Everything about a match in progress that the rules decide. */
@@ -105,7 +103,7 @@ export interface Env {
   now: number;
   /** The question banks, or null while they're still downloading (moves then trigger nothing). */
   banks: Data | null;
-  /** The chess engine has loaded (needed for Manager's Tip and Scout Report). */
+  /** The chess engine has loaded (needed for Manager's Tip). */
   engineReady: boolean;
 }
 
@@ -115,8 +113,8 @@ export const EBK_RUN = 10;
 export const RESULT_MS = 1500;
 /** A person gets longer to read the answer and its explanation ("Play on" moves on sooner). */
 export const RESULT_MS_HUMAN = 5000;
-/** Online, a "Who am I?" can't hold the other player up for ever: the next clue comes by itself after this long. */
-export const ONLINE_CLUE_MS = 15000;
+/** Online, a "Who am I?" can't hold the other player up for ever: the next clue comes by itself after this long (a minute since Ryan's feedback, 2026-12-27; it was 15 seconds). */
+export const ONLINE_CLUE_MS = 60000;
 /** After a penalty, the shootout waits this long before the next kick. */
 export const KICK_PAUSE_MS = 1800;
 /** Difficulty names, as goals: Tap-in, Highlight, Screamer, and the Puskás (the top-tier upgrade of a Screamer). */
@@ -170,7 +168,7 @@ export type Action =
   | { type: "power"; id: PowerUpId }
   /** A person taps a square while picking a power-up target. */
   | { type: "target"; square: string }
-  /** The engine answered for Manager's Tip or Scout Report: its move, null if it had none, or "error". */
+  /** The engine answered for Manager's Tip: its move, null if it had none, or "error". */
   | { type: "lookup-done"; id: PowerUpId; color: Color; targets: string[]; best: string | null | "error" }
   /** A bot uses a power-up (bots plan their own, so there's no engine lookup or overlay). */
   | { type: "bot-power"; color: Color; id: PowerUpId; targets: string[] }
@@ -467,12 +465,10 @@ class Turn {
     if (check.error) { this.sfx("locked"); this.note(check.error); return check.error; }
     if (!POWER_UP_BY_ID[id].engine) {
       this.commitPower(me, id, targets);
-      if (id === "assistants-flag") this.overlay({ attacked: attackedSquares(g.fen, opposite(me)) });
       return null;
     }
     if (!this.env.engineReady) { this.sfx("locked"); this.note("The engine is still warming up. Try again in a moment"); return "engine"; }
-    const fen = id === "scout-report" ? flipTurn(g.fen) : g.fen;
-    if (!fen) { this.sfx("locked"); this.note("The scouts can't read the game right now"); return "engine"; }
+    const fen = g.fen;
     this.go({ kind: "thinking", power: id });
     this.note(`${POWER_UP_BY_ID[id].name}: thinking…`);
     // Manager's Tip only looks at moves the game allows right now (a frozen piece or Park the Bus can rule out the engine's favourite).
@@ -483,18 +479,13 @@ class Turn {
 
   private lookupDone(a: Extract<Action, { type: "lookup-done" }>) {
     if (a.best === "error") { this.go({ kind: "move" }); this.note("The engine didn't answer, so no Form spent"); return; }
-    const legal = a.best ? (a.id === "scout-report" ? a.best : resolveMove(this.g, a.best)) : null;
+    const legal = a.best ? resolveMove(this.g, a.best) : null;
     const name = POWER_UP_BY_ID[a.id].name;
     if (!legal) { this.go({ kind: "move" }); this.note(`${name}: the gaffer's stumped, so no Form spent`); return; }
     this.commitPower(a.color, a.id, a.targets);
     this.go({ kind: "move" });
-    if (a.id === "managers-tip") {
-      this.overlay({ tip: [legal.slice(0, 2), legal.slice(2, 4)] });
-      this.note(`Manager's Tip: ${legal.slice(0, 2)} to ${legal.slice(2, 4)}`);
-    } else {
-      this.overlay({ scout: legal.slice(0, 2) });
-      this.note(`Scout Report: watch the piece on ${legal.slice(0, 2)}`);
-    }
+    this.overlay({ tip: [legal.slice(0, 2), legal.slice(2, 4)] });
+    this.note(`Manager's Tip: ${legal.slice(0, 2)} to ${legal.slice(2, 4)}`);
   }
 
   private botPower(color: Color, id: PowerUpId, targets: string[]) {

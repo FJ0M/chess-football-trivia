@@ -27,14 +27,12 @@ export type PowerUpId =
   | "var-review"
   | "counter-attack"
   | "substitution"
-  | "golden-boot"
   | "formation-change"
   | "super-sub"
   | "signing"
   | "red-card"
   | "extra-time"
-  | "assistants-flag"
-  | "scout-report"
+  | "pressing"
   | "managers-tip";
 
 
@@ -52,8 +50,6 @@ export interface PlayerState {
   kickoffCount: number;
   rightStreak: number;
   wrongStreak: number;
-  /** Golden Boot is laced up: the next right answer earns double Form. */
-  goldenBoot: boolean;
   clockMs: number | null;
 }
 
@@ -83,6 +79,8 @@ export interface Snapshot {
   hotSpots: string[];
   frozen: Frozen[];
   parkTheBus: Color | null;
+  /** Pressing: this side used it, so the other side can only move backwards on its next turn. Missing in older saves. */
+  pressing?: Color | null;
   captured: Record<Color, string[]>;
   history: MoveRecord[];
   repetition: Record<string, number>;
@@ -122,6 +120,8 @@ export interface GameState {
   frozen: Frozen[];
   /** The side whose back two ranks are protected during the opponent's next turn. */
   parkTheBus: Color | null;
+  /** Pressing: this side used it, so the other side can only move backwards on its next turn. Missing in older saves. */
+  pressing?: Color | null;
   /** Pieces of each colour that have been captured, as role letters. */
   captured: Record<Color, string[]>;
   history: MoveRecord[];

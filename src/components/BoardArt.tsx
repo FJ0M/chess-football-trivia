@@ -33,15 +33,6 @@ export function boardArray(fen: string): Array<Array<{ role: string; color: Colo
   return out;
 }
 
-export function ScoutEye() {
-  return (
-    <svg viewBox="0 0 24 24">
-      <path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6S2 12 2 12z" fill="#fff" stroke="#14532d" strokeWidth="2" />
-      <circle cx="12" cy="12" r="3.2" fill="#14532d" />
-    </svg>
-  );
-}
-
 /** A marker-pen arrow between two squares. `n` is the board size (8, or 4 for the Settings preview). */
 export function MarkerArrow({ from, to, orientation, color, id, outline, n = 8 }: { from: string; to: string; orientation: Color; color: string; id: string; outline?: boolean; n?: number }) {
   const xy = (sq: string) => {

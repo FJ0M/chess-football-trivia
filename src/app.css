@@ -108,13 +108,6 @@ body { margin: 0; background: var(--chrome-bg); color: var(--chrome-fg); transit
 .sq .dot.cap { width: 86%; height: 86%; background: transparent; border: 3px solid var(--dot); box-sizing: border-box; }
 .sq.frozen::before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(45deg, rgba(120,200,255,.45) 0 4px, rgba(255,255,255,.25) 4px 8px); }
 .sq.target::after { content: ""; position: absolute; inset: 6%; border: 3px dashed #d1342f; border-radius: 50%; box-sizing: border-box; z-index: 2; pointer-events: none; }
-.sq.flagged::before { content: ""; position: absolute; inset: 0; background: rgba(255, 140, 0, .5); box-shadow: inset 0 0 0 2px rgba(255, 220, 0, .9); }
-/* Scout Report: the scouted piece is highlighted (a pulsing green ring and an eye tag), never an arrow. */
-.sq.scout::after { content: ""; position: absolute; inset: 0; box-shadow: inset 0 0 0 4px #2e9d4f, inset 0 0 14px 4px rgba(46,157,79,.75); z-index: 2; pointer-events: none; animation: scout-pulse 1.4s ease-in-out infinite; }
-.sq.scout .pc { filter: drop-shadow(0 0 4px #7dff9e) drop-shadow(0 0 2px #2e9d4f); }
-.sq .scout-tag { position: absolute; top: 2%; right: 2%; width: 34%; height: 34%; z-index: 3; pointer-events: none; display: grid; place-items: center; border-radius: 50%; background: #2e9d4f; box-shadow: 0 1px 2px rgba(0,0,0,.4); }
-.sq .scout-tag svg { width: 80%; height: 80%; }
-@keyframes scout-pulse { 50% { box-shadow: inset 0 0 0 4px #2e9d4f, inset 0 0 4px 1px rgba(46,157,79,.4); } }
 
 /* Coordinates inside the edge squares: white with a dark outline, so they read on every style's squares. */
 .sq .coord { position: absolute; z-index: 2; pointer-events: none; font-family: system-ui, sans-serif; font-weight: 700; font-size: clamp(8px, 2.3vw, 12px); line-height: 1; color: rgba(255,255,255,.92); -webkit-text-stroke: 2.5px rgba(0,0,0,.6); paint-order: stroke fill; font-style: normal; letter-spacing: 0; text-transform: none; }
@@ -427,7 +420,7 @@ body { margin: 0; background: var(--chrome-bg); color: var(--chrome-fg); transit
 .ebk-stamp b { font-family: "Permanent Marker", "Kalam", cursive; font-weight: 400; font-size: clamp(20px, 6vw, 30px); line-height: 1.05; text-transform: uppercase; }
 .ebk-stamp small { color: #fff; font-family: system-ui, sans-serif; font-size: 13px; }
 @keyframes stamp-in { from { transform: rotate(-12deg) scale(2); opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .fx-board, .fx-screen, .sq.scout::after { animation: none !important; } .fx-board, .fx-screen { display: none; } .screen .commentary span { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .fx-board, .fx-screen { animation: none !important; } .fx-board, .fx-screen { display: none; } .screen .commentary span { animation: none; } }
 
 /* ---------------------------------------------------------------- screen-size fixes (8-size test)
    Broadcast's notes ticker bleeds to the card's bottom edge, which put it under the Resign/Menu row. */

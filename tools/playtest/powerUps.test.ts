@@ -42,14 +42,6 @@ describe("rule-of-thumb power-ups (playtest only)", () => {
     expect(choosePowerUp(BOT_PROFILES.chillwall, { fen, form: 9, inCheck: true, available: [{ id: "tactical-foul", cost: 3 }] }, always, 0)).toBeNull();
   });
 
-  it("only buys Golden Boot when its next answer should be worth the cost", () => {
-    const fen = "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3";
-    const req = { fen, form: 6, available: [{ id: "golden-boot", cost: 2 }] };
-    expect(choosePowerUp(BOT_PROFILES.eezy, req, () => 0, 0)).toBeNull();
-    expect(choosePowerUp(BOT_PROFILES.eezy, req, () => 0, 0, { bootForm: 1.2 })).toBeNull();
-    expect(choosePowerUp(BOT_PROFILES.eezy, req, () => 0, 0, { bootForm: 2.2 })).toEqual({ id: "golden-boot" });
-  });
-
   it("looks at the position before a power-up, so Park the Bus fires when it's losing (bug 10)", async () => {
     const fen = "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3";
     const losing = fakeEngine([{ uci: "b1c3", scoreCp: -400, depth: 8, multipv: 1 }]);

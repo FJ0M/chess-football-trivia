@@ -24,7 +24,7 @@ export interface PowerUpOption {
 }
 
 /** Power-ups with no board effect to measure: the bot judges these itself (src/bots/bot.ts). */
-const SKIP: PowerUpId[] = ["scout-report", "assistants-flag", "managers-tip", "golden-boot", "fergie-time"];
+const SKIP: PowerUpId[] = ["managers-tip", "fergie-time"];
 /** Formation Change has up to ~100 pairs; only the most promising ones are tried. */
 const MAX_FORMATION_PAIRS = 16;
 

@@ -29,10 +29,10 @@ export function PlayerBar({ game, color, active, ticking, bubble, bench, lead, e
   game: GameState; color: Color; active: Color; ticking: Color | null; bubble: { color: Color; text: string } | null; bench: BenchRole[]; lead: number; ebk: boolean; style: GameStyle;
 }): ReactNode {
   const p = game.players[color];
-  // Yellow card and Golden Boot come first: the bar is one line during a match, so anything that doesn't fit is cut off at the end.
+  // Yellow card and Pressing come first: the bar is one line during a match, so anything that doesn't fit is cut off at the end.
   const status = [
     p.wrongStreak >= 2 ? "Yellow card" : "",
-    p.goldenBoot ? "Golden Boot: next right answer x2" : "",
+    game.pressing && game.pressing !== color ? "Pressed: backwards moves only" : "",
     handicapTag(game, color),
   ].filter(Boolean);
   return (

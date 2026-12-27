@@ -12,7 +12,7 @@ import type { NormalMove, Role, Square } from "chessops/types";
 import { startFen } from "./chess960";
 import { ODDS_POINTS, applyOdds, boostForm, isActive } from "./handicap";
 import {
-  DEFAULT_MINUTES, FORM_CAP, GOLDEN_BOOT_MULTIPLIER, POWER_UP_BY_ID, fergieMs, fmtSeconds, startingCooldowns,
+  DEFAULT_MINUTES, FORM_CAP, POWER_UP_BY_ID, fergieMs, fmtSeconds, startingCooldowns,
 } from "./powerups";
 import type {
   Color, Difficulty, DrawReason, Frozen, GameOptions, GameState, MoveRecord, PlayerState, PowerUpId, PromoRole, Snapshot, Trigger,
@@ -92,7 +92,6 @@ function newPlayer(p: PlayerInit, timed: boolean, minutes: number): PlayerState 
     kickoffCount: 0,
     rightStreak: 0,
     wrongStreak: 0,
-    goldenBoot: false,
     clockMs: timed ? minutes * 60 * 1000 : null,
   };
 }
@@ -108,6 +107,7 @@ export function newGame(options: GameOptions, players: Record<Color, PlayerInit>
     hotSpots: [],
     frozen: [],
     parkTheBus: null,
+    pressing: null,
     captured: { white: [], black: [] },
     history: [],
     repetition: { [repetitionKey(fen)]: 1 },
@@ -350,14 +350,25 @@ export function legalMoves(state: GameState): MoveFilter {
     if (restricted && givesCheck(fen, m)) return false;
     return true;
   };
-  const filtered = raw.filter(ok).map(makeUci);
+  let filtered = raw.filter(ok).map(makeUci);
   if (state.counterAttack && !restricted) {
     const ca = counterAttackMove(fen, state.counterAttack);
     if (ca && !frozen.has(state.counterAttack)) filtered.push(makeUci(ca));
   }
+  // Pressing: backward moves only, unless in check or there's no backward move (then it's lifted).
+  if (state.pressing === opposite(turn) && !positionOf(fen).isCheck()) {
+    const back = filtered.filter((u) => isBackward(u, turn));
+    if (back.length) filtered = back;
+  }
   if (filtered.length || restricted) return { moves: filtered, lifted: false };
   // Safety rule: if the penalties leave no legal move, they're lifted.
   return { moves: raw.map(makeUci), lifted: raw.length > 0 };
+}
+
+/** A move towards the mover's own back rank (Pressing). Sideways doesn't count. */
+export function isBackward(uci: string, color: Color): boolean {
+  const from = Number(uci[1]), to = Number(uci[3]);
+  return color === "white" ? to < from : to > from;
 }
 
 /** Destination squares per piece for the board UI. Includes the g1/c1 castling targets in normal chess. */
@@ -414,8 +425,8 @@ export interface MoveResult {
 }
 
 function snapshotOf(state: GameState): Snapshot {
-  const { fen, hotSpots, frozen, parkTheBus, captured, history, repetition, lastMove, players } = state;
-  return { fen, hotSpots, frozen, parkTheBus, captured, history, repetition, lastMove, players };
+  const { fen, hotSpots, frozen, parkTheBus, pressing = null, captured, history, repetition, lastMove, players } = state;
+  return { fen, hotSpots, frozen, parkTheBus, pressing, captured, history, repetition, lastMove, players };
 }
 
 function withPlayer(state: GameState, color: Color, patch: Partial<PlayerState>): GameState {
@@ -501,6 +512,8 @@ export function playMove(state: GameState, uci: string, rng: Rng = Math.random):
   });
   // Park the Bus protected the other side during this (the mover's) turn.
   if (next.parkTheBus === opposite(mover)) next.parkTheBus = null;
+  // Pressing lasts the pressed side's whole turn (an Extra Time second move included), then it's done.
+  if (next.pressing === opposite(mover) && !(state.step === "normal" && state.extraTimePending)) next.pressing = null;
 
   const me = next.players[mover];
   const patch: Partial<PlayerState> = {};
@@ -690,7 +703,7 @@ export function comebackShift(state: GameState, color: Color): -1 | 0 {
 }
 
 /** After using one of these, your move that turn can't capture (Freddie, 2026-11-09). */
-export const NO_CAPTURE_AFTER: readonly PowerUpId[] = ["formation-change", "tactical-foul", "super-sub", "substitution", "signing"];
+export const NO_CAPTURE_AFTER: readonly PowerUpId[] = ["formation-change", "tactical-foul", "super-sub", "substitution", "signing", "pressing"];
 
 export function powerCost(state: GameState, color: Color, id: PowerUpId): number {
   // Comeback pricing: 1 Form cheaper when 3+ points down (never below 1).
@@ -710,7 +723,7 @@ export function powerBlocked(state: GameState, id: PowerUpId): string | null {
   const cost = powerCost(state, color, id);
   if (me.form < cost) return `Needs ${cost} Form`;
   const pos = positionOf(state.fen);
-  if ((id === "park-the-bus" || id === "scout-report" || id === "formation-change") && pos.isCheck()) return "Not while in check";
+  if ((id === "park-the-bus" || id === "formation-change") && pos.isCheck()) return "Not while in check";
   if (id === "var-review") {
     const i = varTarget(state);
     if (i === null) return "Nothing to review yet";
@@ -722,11 +735,10 @@ export function powerBlocked(state: GameState, id: PowerUpId): string | null {
   }
   if (id === "substitution" && !state.captured[color].includes("p")) return "No captured pawns to bring back";
   if (id === "signing" && !emptyBackRank(state.fen, color).length) return "No empty square on your back rank";
-  if (id === "golden-boot" && me.goldenBoot) return "Already laced up";
   return null;
 }
 
-/** Empty squares on a side's back rank (where Deadline Day's new knight can go). */
+/** Empty squares on a side's back rank (where Deadline Day's new bishop can go). */
 function emptyBackRank(fen: string, color: Color): Square[] {
   const board = setupOf(fen).board;
   const rank = color === "white" ? 0 : 7;
@@ -834,10 +846,6 @@ export function usePowerUp(state: GameState, id: PowerUpId, targets: string[] = 
       note = `Back from Injury: ${me.name} brings a pawn back on ${targets[0]}`;
       break;
     }
-    case "golden-boot":
-      next = withPlayer(next, color, { goldenBoot: true });
-      note = `${me.name} laced up the Golden Boot: their next right answer earns double Form`;
-      break;
     case "formation-change": {
       const sq2 = targets[1] !== undefined ? parseSquare(targets[1]) : undefined;
       const p2 = sq2 !== undefined ? s.board.get(sq2) : undefined;
@@ -877,11 +885,11 @@ export function usePowerUp(state: GameState, id: PowerUpId, targets: string[] = 
     }
     case "signing": {
       if (sq === undefined || piece || squareRank(sq) !== (color === "white" ? 0 : 7)) return fail("Pick an empty square on your back rank");
-      s.board.set(sq, { role: "knight", color });
+      s.board.set(sq, { role: "bishop", color });
       const fen = validFen(s);
       if (!fen) return fail("Can't give check");
       next = { ...next, fen };
-      note = `${def.name}! ${me.name} signs a new knight on ${targets[0]}`;
+      note = `${def.name}! ${me.name} signs a new bishop on ${targets[0]}`;
       break;
     }
     case "red-card": {
@@ -903,8 +911,10 @@ export function usePowerUp(state: GameState, id: PowerUpId, targets: string[] = 
       next = { ...next, extraTimePending: true };
       note = `${me.name} is playing Extra Time: the piece they move goes again`;
       break;
-    case "assistants-flag":
-    case "scout-report":
+    case "pressing":
+      next = { ...next, pressing: color };
+      note = `${me.name} pressed high: ${state.players[enemy].name} can only move backwards next turn`;
+      break;
     case "managers-tip":
       break;
   }
@@ -927,7 +937,7 @@ export function usePowerUp(state: GameState, id: PowerUpId, targets: string[] = 
   return { state: next, note };
 }
 
-/** Squares the given side attacks (Video Analysis). */
+/** Squares the given side attacks. */
 export function attackedSquares(fen: string, by: Color): string[] {
   const pos = positionOf(fen);
   const out: string[] = [];
@@ -980,8 +990,6 @@ export function applyAnswer(state: GameState, a: AnswerCtx): AnswerOutcome {
     const base = a.puskas && a.bonus ? HOT_SPOT_PUSKAS : REWARD[a.puskas ? "puskas" : a.difficulty];
     gained = base;
     lines.push(`+${base} Form`);
-    // Golden Boot doubles the question's own Form, then it's used up.
-    if (me.goldenBoot) { gained += base * (GOLDEN_BOOT_MULTIPLIER - 1); lines.push(`Golden Boot: +${base * (GOLDEN_BOOT_MULTIPLIER - 1)} Form`); }
     if (a.ms < QUICK_MS && (a.puskas || a.difficulty === "hard")) { gained += 1; lines.push("+1 quick answer"); }
     let streak = me.rightStreak + 1;
     if (streak >= 3) { gained += HAT_TRICK_BONUS; streak = 0; lines.push(`Hat-trick! +${HAT_TRICK_BONUS} Form`); }
@@ -996,7 +1004,7 @@ export function applyAnswer(state: GameState, a: AnswerCtx): AnswerOutcome {
       gained = boosted.gained;
       carry = boosted.carry;
     }
-    next = withPlayer(next, a.color, { form: addForm(me.form, gained), formCarry: carry, rightStreak: streak, wrongStreak: 0, goldenBoot: false });
+    next = withPlayer(next, a.color, { form: addForm(me.form, gained), formCarry: carry, rightStreak: streak, wrongStreak: 0 });
   } else {
     if (a.puskas && a.bonus) {
       // A Hot Spot's Puskás is a free shot (Freddie, 2026-11-14): no penalty, and it doesn't count towards a card.
